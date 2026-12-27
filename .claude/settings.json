@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/tools/before-done.mjs\" start", "timeout": 60 }] }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/tools/before-done.mjs\" finish bash tests/quick.sh",
+            "timeout": 1200,
+            "statusMessage": "Checking that it still works"
+          }
+        ]
+      }
+    ]
+  }
+}

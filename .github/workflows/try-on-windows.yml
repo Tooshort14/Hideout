@@ -1,0 +1,78 @@
+name: Try on Windows
+
+# Builds the installer the way tools/release.sh does, only unsigned and without the friends board and updates, puts it on
+# one of GitHub's Windows PCs, and clicks through it next to a pretend game (tests/windows/try.mjs). It gives nothing to
+# anybody: publishing is a workflow of its own, and this one may only read. tools/try-on-windows.mjs fetches the pictures.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['app/**', 'crates/**', 'data/**', 'ui/**', 'vendor/**', 'Cargo.*', 'tests/windows/**', 'tests/ui/walk.mjs', 'tests/ui/desk.mjs', 'tools/build-windows.sh', 'tools/win-env.sh', '.github/workflows/try-on-windows.yml']
+
+concurrency:
+  group: try-on-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262      # v4
+        with:
+          persist-credentials: false
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830      # v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target/x86_64-pc-windows-gnu/release
+            target/release
+          key: windows-${{ hashFiles('Cargo.lock') }}-${{ github.run_id }}
+          restore-keys: windows-${{ hashFiles('Cargo.lock') }}-
+      - run: sudo apt-get update && sudo apt-get install -y mingw-w64 nsis
+      - run: rustup component add rust-src
+      - run: npm ci
+        working-directory: ui
+      - run: bash tools/build-windows.sh
+      # The pretend game.
+      - run: . tools/win-env.sh && cargo build --release --target x86_64-pc-windows-gnu -p hideout-devserver
+      - run: cp target/x86_64-pc-windows-gnu/release/hideout-devserver.exe out/
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4      # v5
+        with:
+          name: program
+          path: out/*.exe
+          retention-days: 3
+
+  try:
+    needs: build
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262      # v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53      # v6
+        with:
+          name: program
+          path: out
+      - run: npm install -g --ignore-scripts playwright@1.63.0
+      - run: Set-DisplayResolution -Width 1920 -Height 1080 -Force
+        continue-on-error: true
+      - name: try
+        shell: bash
+        run: NODE_PATH="$(npm root -g)" node tests/windows/try.mjs
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4      # v5
+        if: always()
+        with:
+          name: pictures
+          path: out/windows
+          retention-days: 14
+      # The pictures again, as text: the log can be read where files can't be fetched.
+      - name: pictures
+        if: always()
+        shell: bash
+        run: node tests/windows/print-pictures.mjs
