@@ -53,7 +53,11 @@ pub struct Craft {
 impl Craft {
     /// Whether a screen of the game is its crafter: ForgeV2 in season 14.
     pub fn is_crafter(&self, screen: &str) -> bool {
-        screen.contains("Forge") || self.screen.as_deref() == Some(screen)
+        Craft::known(screen) || self.screen.as_deref() == Some(screen)
+    }
+
+    fn known(screen: &str) -> bool {
+        screen.contains("Forge")
     }
 }
 
@@ -149,6 +153,8 @@ impl Settings {
         for (at, size) in [(&mut self.bar.at, self.bar.size), (&mut self.craft.at, self.craft.size), (&mut self.helpers.at, self.helpers.size)] {
             *at = at.filter(|_| size.is_some());
         }
+        // Learned from you before everybody's app knew it by heart.
+        self.craft.screen = self.craft.screen.filter(|s| !Craft::known(s));
         self.helpers.shelley = self.helpers.shelley.clamp(1, 6);
         self.helpers.skip.sort();
         self.helpers.skip.dedup();
@@ -201,5 +207,13 @@ mod tests {
         assert_eq!((tiny.text, tiny.bar.text, huge.text, huge.bar.text), (0.7, 0.5, 2.0, 3.0));
         std::fs::write(&f, "{ broken").unwrap();
         assert_eq!(Settings::load(&f), Settings::default());
+    }
+
+    #[test]
+    fn a_crafter_everybody_knows_isnt_one_you_taught_it() {
+        let learned = |name: &str| Settings::default().patched(&json!({ "craft": { "screen": name } })).unwrap().craft;
+        assert_eq!(learned("ForgeV2").screen, None);
+        assert!(learned("ForgeV2").is_crafter("ForgeV2"));
+        assert_eq!(learned("NewSmithy").screen.as_deref(), Some("NewSmithy"));
     }
 }
