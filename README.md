@@ -75,6 +75,8 @@ bash tests/all.sh
 
 That's all of them: the Rust ones, the friends board, the pages in a browser, and the real app with its windows over a pretend game. On top of Rust and Node they need Playwright's Chrome, Xvfb, openbox, xdotool and a log from `tests/ui/make-night.mjs`. Some need pictures and lists from the game that aren't part of this project (a folder `samples`); the Rust ones skip themselves without them.
 
+`bash tests/quick.sh` is the short one, under a minute once everything was built, and needs no `samples`. Claude can't finish while it fails. On a push to a branch `claude/...`, GitHub also installs the app on a Windows PC, clicks through it next to a pretend game and takes pictures: `node tools/try-on-windows.mjs` fetches them.
+
 Building the installer, on Linux: `tools/build-windows.sh`. What it needs is explained at its top.
 
 ## Licence
