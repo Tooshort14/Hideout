@@ -1,7 +1,8 @@
 name: Publish
 
 # Gives everybody the version that waits on the branch "next" (`tools/release.sh next` puts it there): built, signed and
-# tried on a real PC before. Only by hand: Actions, Publish, Run workflow. Every open Hideout finds it within an hour.
+# tried on a real PC before. Only when the project's owner said yes to that version: with Run workflow under Actions,
+# Publish, or with `tools/release.sh publish`. Every open Hideout finds it within an hour.
 on:
   workflow_dispatch:
 

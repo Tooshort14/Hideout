@@ -8,5 +8,5 @@ A Windows app for Torchlight: Infinite, made for a group of friends. Read `docs/
 - **Words** are short and plain, the way friends talk. No jargon, no exclamation marks. What things are called in the game, they're called here.
 - **Big enough to read**: at least 18 px, high contrast, and a sign or a word next to every color. `tests/ui/contrast.mjs` and `sizes.mjs` check it.
 - **Nothing personal goes in here.** The project is public. Notes about anybody's PC, character or name stay out, and so does the key that updates are signed with.
-- **A new version** goes on the branch `next` with `tools/release.sh`, after it was tried on a real PC. Only the project's owner publishes it, by pressing Run workflow under Actions, Publish.
+- **A new version** goes on the branch `next` with `tools/release.sh`, after it was tried on a real PC. Publishing gives it to everybody, so ask the project's owner first: one yes is for one version. Then `tools/release.sh publish <version>`, or the owner presses Run workflow under Actions, Publish.
 - **The friends board** in `server` runs on the owner's Cloudflare account. A change there reaches people the moment it's deployed, also those with an older app: keep old apps working.

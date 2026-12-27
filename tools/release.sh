@@ -3,10 +3,11 @@
 #
 #   KEY=<file with the project's private key> tools/release.sh build
 #   tools/release.sh next
+#   tools/release.sh publish <version>
 #
 # `build` makes out/Hideout-setup.exe and out/latest.json. Install that one on a real PC and look at it. `next` puts the
-# same file on the branch "next", and from there the project's owner publishes it: on GitHub under Actions, Publish, Run
-# workflow. Every app that's open finds it within an hour.
+# same file on the branch "next", where it waits. `publish` gives it to everybody, within an hour: only after the project's
+# owner said yes to that very version. It's the same as pressing Run workflow on GitHub, under Actions, Publish.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 place=https://github.com/Tooshort14/Hideout
@@ -42,5 +43,21 @@ case ${1:-} in
     git -C "$dir" push -q --force "$place" next
     echo "Hideout $version waits for its owner: $place/actions/workflows/publish.yml"
     ;;
-  *) sed -n '2,9p' "$0"; exit 1 ;;
+  publish)
+    [ -n "${2:-}" ] || { echo "Which version did the owner say yes to? tools/release.sh publish <version>"; exit 1; }
+    api=repos/${place#https://github.com/}
+    waits=$(gh api -H 'Accept: application/vnd.github.raw' "$api/contents/latest.json?ref=next" --jq .version)
+    [ "$waits" = "$2" ] || { echo "$waits waits there, not $2"; exit 1; }
+    last() { gh api "$api/actions/workflows/publish.yml/runs?per_page=1" --jq '.workflow_runs[0] | "\(.id) \(.status) \(.conclusion)"'; }
+    before=$(last | cut -d' ' -f1)
+    gh api -X POST "$api/actions/workflows/publish.yml/dispatches" -f ref=main
+    for _ in {1..60}; do
+      sleep "${PAUSE:-5}"
+      read -r id state result < <(last)
+      [ "$id" != "$before" ] && [ "$state" = completed ] && break
+    done
+    [ "$id" != "$before" ] && [ "$result" = success ] && [ "$(gh api "$api/releases/latest" --jq .tag_name)" = "v$2" ] || { echo "It isn't out. What happened: $place/actions/workflows/publish.yml"; exit 1; }
+    echo "Hideout $2 is out."
+    ;;
+  *) sed -n '2,10p' "$0"; exit 1 ;;
 esac

@@ -76,4 +76,59 @@ test('the signature is for one version only', () => refused({ change: (w) => { w
 
 test('apps have to find it where it will be', () => refused({ change: (w) => { w.url = w.url.replace('1.2.3', '1.2.2'); } }, /looks in the wrong place/));
 
-test("a version that's out already isn't touched", () => refused({ out: 'v1.2.3' }, /out already/));
+test("a version that's out already isn't touched, and pressing twice is no problem", () => {
+  const r = press({ out: 'v1.2.3' });
+  assert.ok(r.ok, r.said);
+  assert.deepEqual(r.made, []);
+  assert.match(r.said, /out already/);
+});
+
+/** The same button pressed from here, after the owner said yes to a version. `waits` is the one on the branch "next". */
+function pressFromHere(yes, { waits = '1.2.3', ends = 'success', out = 'v1.2.3' } = {}) {
+  const dir = mkdtempSync(join(tmpdir(), 'publish-'));
+  try {
+    writeFileSync(join(dir, 'gh'), `#!/bin/bash
+printf '%s\\n' "$*" >> ${dir}/asked
+case "$*" in
+  *contents/latest.json*) echo ${waits} ;;
+  *dispatches*) touch ${dir}/pressed ;;
+  *publish.yml/runs*) [ -e ${dir}/pressed ] && echo "8 completed ${ends}" || echo "7 completed success" ;;
+  *releases/latest*) echo ${out} ;;
+esac
+`, { mode: 0o755 });
+    const r = spawnSync('bash', [join(here, 'tools/release.sh'), 'publish', ...yes], { encoding: 'utf8', env: { ...process.env, PATH: `${dir}:${process.env.PATH}`, PAUSE: '0' } });
+    const asked = existsSync(`${dir}/asked`) ? readFileSync(`${dir}/asked`, 'utf8') : '';
+    return { ok: r.status === 0, said: r.stdout + r.stderr, pressed: asked.split('\n').filter((l) => l.includes('dispatches')).length };
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+test('after a yes the button is pressed once, and it says so when the version is out', () => {
+  const r = pressFromHere(['1.2.3']);
+  assert.ok(r.ok, r.said);
+  assert.equal(r.pressed, 1);
+  assert.match(r.said, /Hideout 1\.2\.3 is out/);
+});
+
+test('a yes is for one version: another one that waits stays in', () => {
+  const r = pressFromHere(['1.2.3'], { waits: '1.2.4' });
+  assert.equal(r.ok, false);
+  assert.equal(r.pressed, 0);
+  assert.match(r.said, /1\.2\.4 waits/);
+});
+
+test('without a version nothing happens', () => {
+  const r = pressFromHere([]);
+  assert.equal(r.ok, false);
+  assert.equal(r.pressed, 0);
+  assert.match(r.said, /which version/i);
+});
+
+test("it never says a version is out when it isn't", () => {
+  for (const what of [{ ends: 'failure' }, { out: 'v1.2.2' }]) {
+    const r = pressFromHere(['1.2.3'], what);
+    assert.equal(r.ok, false, r.said);
+    assert.match(r.said, /isn't out/);
+  }
+});

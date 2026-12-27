@@ -66,7 +66,7 @@ A Cloudflare Worker with a database, in `server`. It has room for 40 groups and 
 
 ## A new version
 
-The version is in `app/tauri.conf.json`, what's new in `docs/whats-new.md`. `tools/release.sh` builds and signs it and puts it on the branch `next`. The project's owner publishes it from there, by hand: on GitHub under Actions, Publish, Run workflow. The app looks for a new version every hour, and right away when you ask it to in Setup. It shows what's new and updates with one click. It only takes one that was signed with the project's key, which isn't in here.
+The version is in `app/tauri.conf.json`, what's new in `docs/whats-new.md`. `tools/release.sh` builds and signs it and puts it on the branch `next`. There it waits until the project's owner says yes to it. Then `tools/release.sh publish <version>` gives it to everybody, or the button on GitHub does: Actions, Publish, Run workflow. The app looks for a new version every hour, and right away when you ask it to in Setup. It shows what's new and updates with one click. It only takes one that was signed with the project's key, which isn't in here.
 
 The installer isn't signed with a Windows certificate, so Windows warns the first time.
 
