@@ -6,8 +6,9 @@ let b;
 before(async () => { b = await board(); });
 after(() => b.stop());
 
+// A connection for each question: after something too big the server hangs up, and the next one must not go out on that.
 const ask = async (method, path, body, key) => {
-  const r = await fetch(b.url + path, { method, headers: key ? { authorization: `Bearer ${key}` } : {}, body: body === undefined ? undefined : typeof body === 'string' ? body : JSON.stringify(body) });
+  const r = await fetch(b.url + path, { method, headers: { connection: 'close', ...(key ? { authorization: `Bearer ${key}` } : {}) }, body: body === undefined ? undefined : typeof body === 'string' ? body : JSON.stringify(body) });
   return { status: r.status, ...(await r.json()) };
 };
 const start = async (group = 'The Hideout', name = 'Moose') => (await ask('POST', '/start', { group, name })).key;
