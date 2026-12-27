@@ -3,7 +3,7 @@ import { useState } from 'preact/hooks';
 import { call, inApp, words } from '../bridge';
 import { NAME } from '../name';
 import { Dialog, Do, Tick } from '../parts';
-import { act, change, keyTrouble, settings, status } from '../store';
+import { act, change, keyTrouble, lookForUpdate, settings, status, update, updates } from '../store';
 import type { Settings } from '../types';
 import { Mini } from './Mini';
 import { HelperSwitch } from './Minigames';
@@ -100,6 +100,13 @@ export function Size({ value, set, name, least = 0.7, most = 2 }: { value: numbe
   return <span class="row"><Do go={() => step(-1)} disabled={value <= least} aria-label={`Smaller text ${name}`}>Smaller</Do><span style={{ minWidth: '3.4rem', textAlign: 'center' }}>{Math.round(value * 100)}%</span><Do go={() => step(1)} disabled={value >= most} aria-label={`Bigger text ${name}`}>Bigger</Do></span>;
 }
 
+/** Looks for a new version now. It also looks by itself, now and then. */
+function Newest() {
+  const [none, setNone] = useState(false);
+  if (none) return <span role="status">You have the newest one.</span>;
+  return <Do class="small" go={async () => { await lookForUpdate(); if (update.value) scrollTo({ top: 0 }); else setNone(true); }}>Look for a new version</Do>;
+}
+
 export function Setup() {
   const [stuck, setStuck] = useState(false);
   const s = status.value, set = settings.value;
@@ -140,7 +147,7 @@ export function Setup() {
         <HelperSwitch />
         {KEYS.map(([k, label]) => <Key key={k} name={k} label={label} />)}
       </div>
-      <p class="dust">Version {s.version}. <a href="#/credits">Who made the parts of this</a></p>
+      <div class="row dust"><span>Version {s.version}.</span>{updates.value && <Newest />}<a href="#/credits">Who made the parts of this</a></div>
     </>
   );
 }

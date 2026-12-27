@@ -16,6 +16,10 @@ export const nightsChanged = signal(0);
 export const said = signal<{ text: string; good: boolean } | null>(null);
 /** A newer Hideout, ready to install. */
 export const update = signal<{ version: string; notes: string | null } | null>(null);
+/** This copy can update itself. */
+export const updates = signal(false);
+/** The new version you don't want to hear about right now. */
+export const later = signal('');
 /** Hotkeys that another program already has. */
 export const keyTrouble = signal<string[]>([]);
 /** The clock, for everything that ticks. */
@@ -42,7 +46,7 @@ export async function start(): Promise<void> {
   await Promise.all(['settings', 'status', 'farm', 'bag', 'builds', 'craft', 'friends', 'minigame'].map(async (t) => topics[t](await call(t))));
   void call('said').then((v) => { if (v) topics.say(v); });
   // Only the app knows about new versions, not the test server.
-  void call('update').then(topics.update, () => undefined);
+  void call<{ can: boolean; next: { version: string; notes: string | null } | null }>('update').then((u) => { updates.value = u.can; update.value = u.next; }, () => undefined);
   setInterval(() => { now.value = Date.now(); }, 1000);
 }
 
@@ -50,6 +54,12 @@ export async function start(): Promise<void> {
 export async function act(cmd: string, args: object = {}, topic?: string): Promise<void> {
   const value = await call(cmd, args);
   if (topic) topics[topic](value);
+}
+
+/** Looks for a newer Hideout right now. */
+export async function lookForUpdate(): Promise<void> {
+  later.value = '';
+  update.value = await call('update.look');
 }
 
 export const change = (patch: object): Promise<void> => act('settings.set', patch, 'settings');

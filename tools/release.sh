@@ -2,10 +2,11 @@
 # A new version for everybody who has the app: the one in app/tauri.conf.json, with what's new from docs/whats-new.md.
 #
 #   KEY=<file with the project's private key> tools/release.sh build
-#   tools/release.sh publish
+#   tools/release.sh next
 #
-# `build` makes out/Hideout-setup.exe and out/latest.json. Install that one on a real PC and look at it, then `publish`
-# puts the same file on GitHub. Every app that's open finds it within three hours. `publish` needs `gh`, signed in.
+# `build` makes out/Hideout-setup.exe and out/latest.json. Install that one on a real PC and look at it. `next` puts the
+# same file on the branch "next", and from there the project's owner publishes it: on GitHub under Actions, Publish, Run
+# workflow. Every app that's open finds it within an hour.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 place=https://github.com/Tooshort14/Hideout
@@ -24,11 +25,21 @@ case ${1:-} in
     export TAURI_SIGNING_PRIVATE_KEY TAURI_SIGNING_PRIVATE_KEY_PASSWORD=; TAURI_SIGNING_PRIVATE_KEY=$(cat "$KEY")
     bash tools/build-windows.sh
     ;;
-  publish)
+  next)
     grep -q "\"version\": \"$version\"" out/latest.json || { echo "out/latest.json isn't version $version"; exit 1; }
     git fetch -q "$place" main
-    [ "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)" ] || { echo "Push main first: the source of a version has to be there with it."; exit 1; }
-    gh release create "v$version" out/Hideout-setup.exe out/latest.json --repo "${place#https://github.com/}" --target "$(git rev-parse HEAD)" --title "Hideout $version" --notes "$new"
+    source=$(git rev-parse HEAD)
+    [ "$source" = "$(git rev-parse FETCH_HEAD)" ] || { echo "Push main first: the source of a version has to be there with it."; exit 1; }
+    dir=$(mktemp -d); trap 'rm -rf "$dir"' EXIT
+    cp out/Hideout-setup.exe out/latest.json "$dir"
+    echo "$source" > "$dir/source"
+    echo "$new" > "$dir/whats-new.md"
+    # One commit and nothing before it: the versions that are out are on the releases page.
+    git -C "$dir" init -q -b next
+    git -C "$dir" add -A
+    git -C "$dir" -c user.name="$(git config user.name)" -c user.email="$(git config user.email)" commit -q -m "Hideout $version"
+    git -C "$dir" push -q --force "$place" next
+    echo "Hideout $version waits for its owner: $place/actions/workflows/publish.yml"
     ;;
-  *) sed -n '2,8p' "$0"; exit 1 ;;
+  *) sed -n '2,9p' "$0"; exit 1 ;;
 esac

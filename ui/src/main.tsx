@@ -18,7 +18,7 @@ import { Minigames } from './pages/Minigames';
 import { Nights } from './pages/Nights';
 import { Setup } from './pages/Setup';
 import { Do } from './parts';
-import { settings, start, status, update } from './store';
+import { later, settings, start, status, update } from './store';
 
 const PAGES: Record<string, { title: string; page: ComponentType; under?: string }> = {
   farm: { title: 'Farming', page: Farm },
@@ -48,13 +48,12 @@ function State() {
 }
 
 function NewVersion() {
-  const [later, setLater] = useState('');
   const u = update.value;
-  if (!u || later === u.version) return null;
+  if (!u || later.value === u.version) return null;
   return (
     <div class="note spread" role="status">
       <span>{NAME} {u.version} is ready. {u.notes} It closes, updates and opens again by itself.</span>
-      <span class="row"><Do class="dark" go={() => call('update.install')}>Update now</Do><button type="button" class="dark" onClick={() => setLater(u.version)}>Later</button></span>
+      <span class="row"><Do class="dark" go={() => call('update.install')}>Update now</Do><button type="button" class="dark" onClick={() => { later.value = u.version; }}>Later</button></span>
     </div>
   );
 }

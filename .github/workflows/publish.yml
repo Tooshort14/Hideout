@@ -1,0 +1,38 @@
+name: Publish
+
+# Gives everybody the version that waits on the branch "next" (`tools/release.sh next` puts it there): built, signed and
+# tried on a real PC before. Only by hand: Actions, Publish, Run workflow. Every open Hideout finds it within an hour.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262      # v4
+        with:
+          ref: next
+      - name: Is it new, and signed with the project's key?
+        run: |
+          version=$(jq -r .version latest.json)
+          source=$(cat source)
+          echo "version=$version" >> "$GITHUB_ENV"
+          echo "source=$source" >> "$GITHUB_ENV"
+          if gh release view "v$version" > /dev/null 2>&1; then echo "::error::Version $version is out already."; exit 1; fi
+          sudo apt-get install -y -qq minisign > /dev/null
+          gh api "repos/$GH_REPO/contents/app/update.pub?ref=$source" --jq .content | base64 -d | base64 -d > key.pub
+          jq -r '.platforms["windows-x86_64"].signature' latest.json | base64 -d > Hideout-setup.exe.minisig
+          minisign -V -p key.pub -m Hideout-setup.exe | tee signed.txt
+          grep -q "version:$version" signed.txt
+      - name: Publish it
+        run: gh release create "v$version" Hideout-setup.exe latest.json --target "$source" --title "Hideout $version" --notes-file whats-new.md --latest

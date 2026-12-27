@@ -17,6 +17,7 @@ use tauri::{AppHandle, Emitter, Manager, WebviewUrl, WebviewWindowBuilder, Windo
 async fn call(app: AppHandle, cmd: String, args: Value) -> Result<Value, String> {
     match cmd.as_str() {
         "update" => Ok(update::waiting(&app)),
+        "update.look" => update::look(&app).await,
         "update.install" => update::install(&app).await,
         "drag" => {
             app.state::<Arc<over::Over>>().drag(args["window"].as_str().unwrap_or_default());
