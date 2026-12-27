@@ -1,0 +1,21 @@
+[package]
+name = "hideout-core"
+description = "Reads the game's log and keeps count: loot, bag, prices, builds"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+flate2 = "1"
+base64 = "0.22"
+rusqlite = { version = "0.37", features = ["bundled"] }
+
+[features]
+# A pretend game that writes a log, for tests and for trying the app.
+fake = []
+
+[dev-dependencies]
+hideout-core = { path = ".", features = ["fake"] }
+tempfile = "3"

@@ -1,0 +1,23 @@
+# From https://github.com/arcasti/tli-warden at 414413d (GPL-3.0-only), without its window, updater and log sharing.
+[package]
+name = "warden"
+version = "0.9.1"
+edition = "2024"
+description = "Advisor for the Tartarus prison board in Torchlight: Infinite"
+license = "GPL-3.0-only"
+publish = false
+
+[lib]
+test = false
+doctest = false
+
+[dependencies]
+flate2 = "1"
+jpeg-encoder = "0.7.1"
+png = "0.18"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+
+[target."cfg(windows)".dependencies]
+windows = { version = "0.62", features = ["Media_Ocr", "Graphics_Imaging", "Storage_Streams", "Foundation", "Foundation_Collections", "Globalization", "Win32_Foundation", "Win32_System_Threading"] }

@@ -1,0 +1,183 @@
+import { readFileSync } from 'node:fs';
+import { desk, done, ok, samples, shots } from './desk.mjs';
+const d = await desk({ env: { GAMELIST: `${samples}/ingame/HelpManualV2AffixData` } });
+const shot = (page, name, o = {}) => page.screenshot({ path: `${shots}/${name}.png`, ...o });
+const rosa = readFileSync(`${samples}/api/rosa.tob1`, 'utf8');
+await d.game(['new', 60000], ['log', true], ['login', 'Riley'], ['town'], ['sort'], ['now']);
+
+const p = await d.open('#/builds');
+ok(await p.getByRole('heading', { name: 'Copy a build' }).isVisible(), 'no build yet: says how to start');
+await shot(p, 'builds-empty');
+// Before there's any build to copy, your own gear can be saved already, and seen.
+ok(await p.getByRole('heading', { name: 'Your own gear' }).count() === 0, 'nothing about your own gear until some is saved');
+await d.game(['picture', `${samples}/pictures/box-helmet-3440.png`], ['pointer', 115, 410], ['key', 'savePiece']);
+await p.getByRole('heading', { name: 'Your own gear' }).waitFor();
+const helmet = p.locator('tbody tr', { hasText: 'Helmet' });
+ok(await helmet.getByText('Long Night Sorcerer\u2019s Mask').or(helmet.getByText('Long Night Sorcerer\'s Mask')).isVisible(), 'the piece you saved is on the page, by name');
+ok(await helmet.getByText('+24% Sealed Mana Compensation').isVisible() && await helmet.getByText('+11 Support Skill Level').isVisible(), 'with its lines');
+await shot(p, 'builds-yours');
+await helmet.hover();
+await helmet.getByRole('button', { name: 'Forget' }).click();
+await p.getByRole('heading', { name: 'Your own gear' }).waitFor({ state: 'detached' });
+ok(true, 'and it can be forgotten');
+await p.getByLabel('Build link or code').fill('CWDBocyGEfGHWAAAAAAAZg==');
+await p.getByRole('button', { name: 'Copy this build' }).click();
+await p.getByText('only works there').waitFor();
+ok(true, 'a game code gets a clear answer');
+await p.getByLabel('Build link or code').fill('hello');
+await p.getByRole('button', { name: 'Copy this build' }).click();
+await p.getByText('Paste a tlicompanion.com').waitFor();
+ok(true, 'nonsense gets a clear answer');
+await p.getByLabel('Build link or code').fill(rosa);
+await p.getByRole('button', { name: 'Copy this build' }).click();
+await p.getByRole('heading', { name: 'Copying Rosa, Frost Spike' }).waitFor();
+ok(await p.locator('tbody tr').count() === 10, 'a real build code gives ten pieces');
+await p.getByRole('button', { name: 'Change', exact: true }).click();
+await p.getByLabel('Name', { exact: true }).fill('Frost Spike');
+await p.getByLabel('Who made it').fill('Moose');
+await p.getByLabel('Game code').fill('CWDBocyGEfGHWAAAAAAAZg==');
+await p.getByRole('button', { name: 'Save changes' }).click();
+await p.getByRole('heading', { name: 'Copying Moose\u2019s Frost Spike' }).waitFor();
+// Marking what's in a field and letting go outside the window doesn't close it and lose everything. A click outside does.
+await p.getByRole('button', { name: 'Change', exact: true }).click();
+const field = p.getByLabel('Name', { exact: true });
+await field.waitFor();
+const { x, y, height } = await field.boundingBox();
+await p.mouse.move(x + 60, y + height / 2);
+await p.mouse.down();
+await p.mouse.move(5, y + height / 2, { steps: 4 });
+await p.mouse.up();
+await p.waitForTimeout(200);
+ok(await field.isVisible(), 'a drag that ends outside a window keeps it open');
+await p.mouse.click(5, 300);
+await field.waitFor({ state: 'detached' });
+ok(true, 'a click outside closes it');
+await shot(p, 'builds');
+
+// The crafting window
+const c = await d.open('#/over/craft', { width: 480, height: 960 });
+await c.evaluate(() => { document.body.style.background = '#3B4341'; });
+await p.locator('tbody tr', { hasText: 'Amulet' }).getByRole('button', { name: 'Craft it' }).click();
+await c.getByRole('heading', { name: 'Phantom' }).waitFor();
+ok(await c.getByText('0 of 4 done').isVisible(), 'the amulet starts at 0 of 4: what every amulet has isn\u2019t counted');
+await c.getByLabel('+130 Max Mana').check();
+await c.getByText('1 of 4 done').waitFor();
+await shot(c, 'craft');
+ok(await p.locator('tbody tr', { hasText: 'Amulet' }).getByText('1 of 4').isVisible(), 'a tick shows on the Builds page right away');
+await c.getByRole('button', { name: 'Weapon', exact: true }).click();
+await c.getByRole('heading', { name: 'Silence Piercing Claw' }).waitFor();
+await c.getByRole('button', { name: 'Bigger text' }).click();
+await c.waitForTimeout(200);
+ok((await d.call('settings')).craft.text === 1.1, 'its text grows');
+await c.getByRole('button', { name: 'Smaller text' }).click();
+
+// Point at your own piece in the game and press the keys
+await d.game(['picture', `${samples}/pictures/screen-neck.png`], ['pointer', 700, 500], ['key', 'savePiece']);
+const say = await d.open('#/over/say', { width: 700, height: 90 });
+await d.game(['key', 'savePiece']);
+await say.getByText('Your amulet was saved already: 4 lines').waitFor();
+await say.evaluate(() => { document.body.style.background = '#3B4341'; });
+await shot(say, 'say');
+const mine = (await d.call('builds')).current.pieces.find((x) => x.slot === 'Amulet').mine;
+ok(mine.lines.join('|') === '+32% Evasion|+289 Max Energy Shield|+28% Sealed Mana Compensation for Nimbleness|+23% Fire Resistance', 'your piece is read off the screen');
+
+// A build followed with the game's own code: save their gear from the screen
+await p.getByRole('button', { name: 'Copy another build' }).click();
+await p.getByLabel('Build name').fill('Erosion Magus');
+await p.getByLabel('Who made it').fill('Tay');
+await shot(p, 'builds-another');
+await p.getByRole('button', { name: 'Start saving their gear' }).click();
+await p.getByText('Saving their gear, 0 of 10').waitFor();
+await d.game(['key', 'savePiece']);
+await p.getByText('Saving their gear, 1 of 10').waitFor();
+await shot(p, 'builds-saving');
+const theirs = p.locator('table').first().locator('tbody tr');
+ok(await theirs.count() === 1, 'their piece is in the build');
+ok(await theirs.getByText('Nothing, this one\u2019s done').isVisible(), 'and yours already matches it');
+await p.getByRole('button', { name: 'Amulet', exact: true }).click();
+await p.getByRole('img', { name: /Their amulet/ }).waitFor();
+await shot(p, 'builds-edit');
+await p.getByLabel(/Lines, one/).fill('+32% Evasion\n+400 Max Energy Shield\n+3 Active Skill Level');
+await p.getByRole('button', { name: 'Save changes' }).click();
+await p.getByText('1 of 3').first().waitFor();
+await p.getByRole('button', { name: 'Craft it' }).click();
+await c.getByText('Yours: +289 Max Energy Shield').waitFor();
+await c.getByRole('button', { name: 'Picture' }).click();
+await c.getByRole('img').last().waitFor();
+await shot(c, 'craft-picture');
+await c.getByRole('button', { name: 'Lines' }).click();
+await d.game(['picture', '/nowhere'], ['key', 'savePiece']);
+ok(await say.getByText('The game isn\u2019t open').or(say.getByText("The game isn't open")).isVisible(), 'no game: it says so');
+await p.getByRole('button', { name: 'I\u2019m done' }).click();
+await p.getByRole('button', { name: 'Amulet', exact: true }).click();
+await p.getByLabel('It belongs in').selectOption('Belt');
+await p.getByRole('button', { name: 'Belt', exact: true }).waitFor();
+ok(true, 'a piece can move to another slot');
+
+// With their build open in the game, pointing at a piece is enough. A long one is put together while you scroll.
+const box = (n, as, x, y) => [['read', as, n === 'f3-neck' ? 493 / 280 : 531 / 280], ['pointer', x, y], ['picture', `${samples}/ingame/boxes/seen/${n}.png`]];
+await p.getByRole('button', { name: 'Copy another build' }).click();
+await p.getByLabel('Build name').fill('Speedmaxxing');
+await p.getByLabel('Who made it').fill('Yazuki');
+await p.getByRole('button', { name: 'Start saving their gear' }).click();
+await p.getByText('Saving their gear, 0 of 10').waitFor();
+await d.game(['view', 'BDReference', true], ...box('f3-neck', 'necklace', 490, 250));
+await say.getByText('Saved their amulet, 4 lines. 1 of 10').waitFor();
+await d.game(...box('f9p0', 'sword M p0', 820, 280));
+await say.getByText('Saved their weapon, 5 lines so far. There\u2019s more: click the piece and scroll down').or(say.getByText("Saved their weapon, 5 lines so far. There's more: click the piece and scroll down")).waitFor();
+await shot(say, 'say-more');
+await p.getByText('Not all of it is saved yet').waitFor();
+await shot(p, 'builds-part');
+await p.locator('tbody tr', { hasText: 'Weapon' }).getByRole('button', { name: 'Craft it' }).click();
+await c.getByRole('heading', { name: 'Shadowless Swordsman' }).waitFor();
+ok(await c.getByText('There\u2019s more on this one').isVisible(), 'the crafting window says when a piece isn\u2019t all there');
+await d.game(...box('f9p1', 'sword M p1', 820, 280));
+await say.getByText('Their weapon has 8 lines so far. Scroll further down').waitFor();
+await d.game(...box('f9p2', 'sword M p2', 820, 280));
+await say.getByText('Their weapon is complete: 11 lines. 2 of 10').waitFor();
+ok(await p.getByText('Not all of it is saved yet').count() === 0, 'a long piece is complete after scrolling through it');
+await shot(c, 'craft-long');
+await c.getByRole('button', { name: 'Picture' }).click();
+await c.getByRole('img').last().waitFor();
+await shot(c, 'craft-long-picture', { fullPage: true });
+await c.getByRole('button', { name: 'Lines' }).click();
+await p.getByRole('button', { name: 'I\u2019m done' }).click();
+await d.game(['view', 'BDReference', false], ['tesseract']);
+await d.call('build.pick', { id: (await d.call('builds')).list.find((b) => b.name === 'Erosion Magus').id });
+
+// What you wear fills itself in when you log in, and is ticked off
+const sword = [2, 419, 0, [[1500617, [8]], [119060100, [4]], [107060000, [125]], [140060400, [121]], [140061800, [2, 14]], [110060000, [41]], [110060200, [56]]]];
+const boots = [10, 4009, 112403, [[56440321, [20]], [51440331, [50]], [51440341, [5, 22]], [51440351, [3, 2]]]];
+await d.call('build.pick', { id: (await d.call('builds')).list.find((b) => b.name === 'Speedmaxxing').id });
+await d.game(['wear', [sword, boots]], ['login', 'Riley']);
+await p.getByText('What you wear fills itself in').waitFor();
+const mySword = p.locator('table').last().locator('tbody tr', { hasText: 'Weapon' });
+ok(await mySword.getByText('+121% Melee Damage').isVisible(), 'your own sword is there line by line after logging in');
+ok(await p.locator('table').last().getByText('+22% Aura effect when affected by 5 or more Auras').isVisible(), 'and your boots, with each number in its place');
+ok(await p.locator('table').first().locator('tbody tr', { hasText: 'Weapon' }).getByText('8 of 11').isVisible(), 'what you have of theirs is ticked off');
+await shot(p, 'builds-worn', { fullPage: true });
+await shot(c, 'craft-worn');
+await d.call('build.pick', { id: (await d.call('builds')).list.find((b) => b.name === 'Erosion Magus').id });
+
+// The crafter opens the window by itself
+await d.call('craft.show', { on: false });
+await d.game(['view', 'ForgeV2', true]);
+ok((await d.call('craft')).shown === true, 'the window comes with the crafter');
+await d.game(['view', 'ForgeV2', false]);
+ok((await d.call('craft')).shown === false, 'closing the crafter hides it');
+await d.game(['view', 'ForgeV2', true]);
+ok((await d.call('craft')).shown === true, 'opening the crafter shows it');
+await d.game(['view', 'PCBag', true]);
+
+// Switch back, delete
+await p.getByRole('button', { name: 'Copy another build' }).click();
+await p.locator('.lines p', { hasText: 'Frost Spike' }).getByRole('button', { name: 'Copy', exact: true }).click();
+await p.getByRole('heading', { name: 'Copying Moose\u2019s Frost Spike' }).waitFor();
+await p.getByRole('button', { name: 'Change', exact: true }).click();
+await p.getByRole('button', { name: 'Delete this build' }).click();
+await p.getByRole('button', { name: 'Delete', exact: true }).click();
+await p.getByRole('heading', { name: /Copying (Tay|Yazuki)/ }).waitFor();
+ok((await d.call('builds')).list.length === 2, 'a build can be deleted');
+ok(d.errors.length === 0, `no errors on the pages ${d.errors.join(' | ')}`);
+await d.close();
+done();

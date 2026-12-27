@@ -1,0 +1,13 @@
+[package]
+name = "hideout-devserver"
+description = "Hideout in a browser with a pretend game, for trying things and for tests. Not part of the app."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+hideout-boards = { path = "../boards" }
+hideout-core = { path = "../core", features = ["fake"] }
+hideout-engine = { path = "../engine" }
+hideout-sight = { path = "../sight" }
+serde_json.workspace = true

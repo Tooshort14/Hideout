@@ -1,0 +1,3241 @@
+{
+"1": {
+"AffixsData": [
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(230-250)</p> Max Life",
+"AffixSourceDesc": "Boom Gloves"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(190-220)</p> Max Life",
+"AffixSourceDesc": "Grandmaster's Hands"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(70-75)</p> Max Life",
+"AffixSourceDesc": "Ardor"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(330-374)</p> Max Life",
+"AffixSourceDesc": "Varagon Shroud"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(11-15)</p>% Elemental Resistance",
+"AffixSourceDesc": "Quantum Convergence"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(8-10)</p>% Elemental Resistance",
+"AffixSourceDesc": "Alloy Covenant"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(360-380)</p> Max Life",
+"AffixSourceDesc": "Praise for Injury"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(300-440)</p> Max Life",
+"AffixSourceDesc": "Ghost Slaughter"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(40-50)</p>% additional Base Damage for <e id=112>Off-Hand Weapons</e>",
+"AffixSourceDesc": "Demons' Touch"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(264-330)</p> Max Life",
+"AffixSourceDesc": "Demons' Touch"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(15-20)</p>% additional Base Damage for <e id=112>Off-Hand Weapons</e>",
+"AffixSourceDesc": "Demons' Touch"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(36-50)</p>% Critical Strike Rating for the <e id=111>Main-Hand Weapon</e>",
+"AffixSourceDesc": "Demons' Touch"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(350-440)</p> Max Life",
+"AffixSourceDesc": "Death's Touch"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(190-210)</p>% Critical Strike Rating",
+"AffixSourceDesc": "Death's Touch"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(120-150)</p>% Critical Strike Damage",
+"AffixSourceDesc": "Death's Touch"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(1-100)</p> Attack and Spell Critical Strike Rating",
+"AffixSourceDesc": "Death's Touch"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(21-26)</p>% additional Armor",
+"AffixSourceDesc": "Clenched Spring"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(220-264)</p> Max Life",
+"AffixSourceDesc": "Clenched Spring"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(286-330)</p> Max Life",
+"AffixSourceDesc": "Blade-dancer's Fingers"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+(54-74)</p> Max Life",
+"AffixSourceDesc": "STR Gloves"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+(5-10)</p>% Fire Resistance",
+"AffixSourceDesc": "STR Gloves"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+(5-10)</p>% Lightning Resistance",
+"AffixSourceDesc": "STR Gloves"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+(5-10)</p>% Erosion Resistance",
+"AffixSourceDesc": "STR Gloves"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+(15-20)</p> Dexterity",
+"AffixSourceDesc": "STR Gloves"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+(15-20)</p> Intelligence",
+"AffixSourceDesc": "STR Gloves"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+(6-8)</p>% Elemental and Erosion Resistance Penetration",
+"AffixSourceDesc": "STR Gloves"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+(5-7)</p>% Armor DMG Mitigation Penetration",
+"AffixSourceDesc": "STR Gloves"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+(6-8)</p>% <e id=130>Sealed Mana</e> Compensation",
+"AffixSourceDesc": "STR Gloves"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+(3-5)</p>% Max <e id=120>Elemental</e> <e id=502>Resistance</e>",
+"AffixSourceDesc": "STR Gloves"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+(12-20)</p>% Critical Strike Damage Mitigation",
+"AffixSourceDesc": "STR Gloves"
+},
+{
+"AffixTypeDesc": "Corrosion Base Affix",
+"AffixDesc": "<p>+(12-15)</p>% Attack Speed",
+"AffixSourceDesc": "STR Gloves"
+},
+{
+"AffixTypeDesc": "Corrosion Base Affix",
+"AffixDesc": "<p>+(12-15)</p>% Cast Speed",
+"AffixSourceDesc": "STR Gloves"
+},
+{
+"AffixTypeDesc": "Corrosion Base Affix",
+"AffixDesc": "<p>+(30-50)</p>% Gear Armor",
+"AffixSourceDesc": "STR Gloves"
+},
+{
+"AffixTypeDesc": "Corrosion Base Affix",
+"AffixDesc": "<p>+(50-70)</p>% damage",
+"AffixSourceDesc": "STR Gloves"
+},
+{
+"AffixTypeDesc": "Basic Pre-fix",
+"AffixDesc": "<p>+(155-220)</p> Max Life",
+"AffixSourceDesc": "STR Gloves"
+},
+{
+"AffixTypeDesc": "Basic Pre-fix",
+"AffixDesc": "<p>+(51-72)</p>% damage",
+"AffixSourceDesc": "STR Gloves"
+},
+{
+"AffixTypeDesc": "Basic Pre-fix",
+"AffixDesc": "<p>+(43-60)</p>% Critical Strike Damage Mitigation",
+"AffixSourceDesc": "STR Gloves"
+},
+{
+"AffixTypeDesc": "Basic Suffix",
+"AffixDesc": "<p>+(19-27)</p>% Fire Resistance",
+"AffixSourceDesc": "STR Gloves"
+},
+{
+"AffixTypeDesc": "Basic Suffix",
+"AffixDesc": "<p>+(19-27)</p>% Lightning Resistance",
+"AffixSourceDesc": "STR Gloves"
+},
+{
+"AffixTypeDesc": "Basic Suffix",
+"AffixDesc": "<p>+(19-27)</p>% Erosion Resistance",
+"AffixSourceDesc": "STR Gloves"
+},
+{
+"AffixTypeDesc": "Basic Suffix",
+"AffixDesc": "<p>+(85-120)</p>% Critical Strike Rating",
+"AffixSourceDesc": "STR Gloves"
+},
+{
+"AffixTypeDesc": "Advanced Suffix",
+"AffixDesc": "<p>+(44-60)</p>% Critical Strike Damage",
+"AffixSourceDesc": "STR Gloves"
+},
+{
+"AffixTypeDesc": "Basic Suffix",
+"AffixDesc": "<p>+(8-10)</p>% <e id=733>Life Regain</e> and <e id=734>Energy Shield Regain</e>",
+"AffixSourceDesc": "STR Gloves"
+},
+{
+"AffixTypeDesc": "Micro Talent",
+"AffixDesc": "<p>+9</p>% damage",
+"AffixSourceDesc": "God of Might"
+},
+{
+"AffixTypeDesc": "Micro Talent",
+"AffixDesc": "<p>+3</p>% Attack Speed",
+"AffixSourceDesc": "God of Might"
+},
+{
+"AffixTypeDesc": "Micro Talent",
+"AffixDesc": "<p>+10</p>% Attack Critical Strike Rating",
+"AffixSourceDesc": "God of Might"
+},
+{
+"AffixTypeDesc": "Micro Talent",
+"AffixDesc": "<p>+3</p>% Critical Strike Damage",
+"AffixSourceDesc": "God of Might"
+},
+{
+"AffixTypeDesc": "Micro Talent",
+"AffixDesc": "<p>+2</p>% Max Life",
+"AffixSourceDesc": "God of Might"
+},
+{
+"AffixTypeDesc": "Micro Talent",
+"AffixDesc": "<p>+2</p>% Movement Speed",
+"AffixSourceDesc": "God of Might"
+},
+{
+"AffixTypeDesc": "Micro Talent",
+"AffixDesc": "<p>+3</p>% Max Life",
+"AffixSourceDesc": "The Brave"
+},
+{
+"AffixTypeDesc": "Micro Talent",
+"AffixDesc": "<p>+15</p>% Attack Critical Strike Rating",
+"AffixSourceDesc": "The Brave"
+},
+{
+"AffixTypeDesc": "Micro Talent",
+"AffixDesc": "<p>+2</p>% <e id=120>Elemental</e> Resistance",
+"AffixSourceDesc": "The Brave"
+},
+{
+"AffixTypeDesc": "Micro Talent",
+"AffixDesc": "<p>+2</p>% Erosion Resistance",
+"AffixSourceDesc": "The Brave"
+},
+{
+"AffixTypeDesc": "Micro Talent",
+"AffixDesc": "<p>-4</p>% Attack Speed",
+"AffixSourceDesc": "Onslaughter"
+},
+{
+"AffixTypeDesc": "Micro Talent",
+"AffixDesc": "<p>+4</p>% Fire Resistance",
+"AffixSourceDesc": "Warlord"
+},
+{
+"AffixTypeDesc": "Micro Talent",
+"AffixDesc": "<p>+15</p>% Critical Strike Rating",
+"AffixSourceDesc": "Warlord"
+},
+{
+"AffixTypeDesc": "Micro Talent",
+"AffixDesc": "<p>+40</p> Max Life",
+"AffixSourceDesc": "Warrior"
+},
+{
+"AffixTypeDesc": "Medium Talent",
+"AffixDesc": "<p>+18</p>% damage",
+"AffixSourceDesc": "God of Might"
+},
+{
+"AffixTypeDesc": "Medium Talent",
+"AffixDesc": "<p>+6</p>% Attack Speed",
+"AffixSourceDesc": "God of Might"
+},
+{
+"AffixTypeDesc": "Medium Talent",
+"AffixDesc": "<p>+20</p>% Attack Critical Strike Rating",
+"AffixSourceDesc": "God of Might"
+},
+{
+"AffixTypeDesc": "Medium Talent",
+"AffixDesc": "<p>+5</p>% Critical Strike Damage",
+"AffixSourceDesc": "God of Might"
+},
+{
+"AffixTypeDesc": "Medium Talent",
+"AffixDesc": "<p>+4</p>% Max Life",
+"AffixSourceDesc": "God of Might"
+},
+{
+"AffixTypeDesc": "Medium Talent",
+"AffixDesc": "<p>+4</p>% Movement Speed",
+"AffixSourceDesc": "God of Might"
+},
+{
+"AffixTypeDesc": "Medium Talent",
+"AffixDesc": "<p>+5</p>% Max Life",
+"AffixSourceDesc": "The Brave"
+},
+{
+"AffixTypeDesc": "Medium Talent",
+"AffixDesc": "<p>-5</p>% Attack Speed",
+"AffixSourceDesc": "Onslaughter"
+},
+{
+"AffixTypeDesc": "Medium Talent",
+"AffixDesc": "<p>+6</p>% Max Life",
+"AffixSourceDesc": "Warlord"
+},
+{
+"AffixTypeDesc": "Medium Talent",
+"AffixDesc": "<p>+20</p>% Critical Strike Rating",
+"AffixSourceDesc": "Warlord"
+},
+{
+"AffixTypeDesc": "Medium Talent",
+"AffixDesc": "<p>+80</p> Max Life",
+"AffixSourceDesc": "Warrior"
+},
+{
+"AffixTypeDesc": "Legendary Medium Talent",
+"AffixDesc": "<p>+1</p> to Attack Skill Level",
+"AffixSourceDesc": "God of Might"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+(87-117)</p> Max Energy Shield",
+"AffixSourceDesc": "Necklace"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+(3-4)</p>% <e id=120>Elemental</e> Resistance",
+"AffixSourceDesc": "Necklace"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+(8-10)</p>% Movement Speed",
+"AffixSourceDesc": "Necklace"
+},
+{
+"AffixTypeDesc": "Corrosion Base Affix",
+"AffixDesc": "<p>+(60-80)</p> Attack and Spell Critical Strike Rating",
+"AffixSourceDesc": "Necklace"
+},
+{
+"AffixTypeDesc": "Corrosion Base Affix",
+"AffixDesc": "<p>+(8-10)</p>% <e id=120>Elemental</e> Resistance",
+"AffixSourceDesc": "Necklace"
+},
+{
+"AffixTypeDesc": "Basic Pre-fix",
+"AffixDesc": "<p>+(245-350)</p> Max Energy Shield",
+"AffixSourceDesc": "Necklace"
+},
+{
+"AffixTypeDesc": "Advanced Pre-fix",
+"AffixDesc": "<p>+(43-60)</p> Dexterity",
+"AffixSourceDesc": "Necklace"
+},
+{
+"AffixTypeDesc": "Advanced Pre-fix",
+"AffixDesc": "<p>+(43-60)</p> Intelligence",
+"AffixSourceDesc": "Necklace"
+},
+{
+"AffixTypeDesc": "Advanced Suffix",
+"AffixDesc": "<p>+(42-60)</p>% Critical Strike Damage",
+"AffixSourceDesc": "Necklace"
+},
+{
+"AffixTypeDesc": "Ultimate Suffix",
+"AffixDesc": "<p>+(15-20)</p>% <e id=130>Sealed Mana</e> Compensation",
+"AffixSourceDesc": "Necklace"
+},
+{
+"AffixTypeDesc": "Advanced Suffix",
+"AffixDesc": "<p>100</p>% chance to gain a <e id=720>Barrier</e> for every <p>5</p> m you move",
+"AffixSourceDesc": "Necklace"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+15</p> Dexterity",
+"AffixSourceDesc": "Vorax Limb: Head"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+15</p> Intelligence",
+"AffixSourceDesc": "Vorax Limb: Head"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+8</p>% Fire Resistance",
+"AffixSourceDesc": "Vorax Limb: Head"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+8</p>% Lightning Resistance",
+"AffixSourceDesc": "Vorax Limb: Head"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+8</p>% Erosion Resistance",
+"AffixSourceDesc": "Vorax Limb: Head"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+25</p>% damage",
+"AffixSourceDesc": "Vorax Limb: Head"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+30</p>% Critical Strike Rating",
+"AffixSourceDesc": "Vorax Limb: Head"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+15</p>% Critical Strike Damage",
+"AffixSourceDesc": "Vorax Limb: Head"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+6</p>% Armor DMG Mitigation Penetration",
+"AffixSourceDesc": "Vorax Limb: Head"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+8</p>% Elemental and Erosion Resistance Penetration",
+"AffixSourceDesc": "Vorax Limb: Head"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+8</p>% <e id=130>Sealed Mana</e> Compensation",
+"AffixSourceDesc": "Vorax Limb: Head"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+10</p> Support Skill Level",
+"AffixSourceDesc": "Vorax Limb: Head"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+2</p> to Attack Skill Level",
+"AffixSourceDesc": "Vorax Limb: Head"
+},
+{
+"AffixTypeDesc": "Basic Pre-fix",
+"AffixDesc": "<p>+(221-286)</p> Max Life",
+"AffixSourceDesc": "Vorax Limb: Head"
+},
+{
+"AffixTypeDesc": "Advanced Pre-fix",
+"AffixDesc": "<p>+(14-17)</p>% <e id=501>Block Ratio</e>",
+"AffixSourceDesc": "Vorax Limb: Head"
+},
+{
+"AffixTypeDesc": "Advanced Pre-fix",
+"AffixDesc": "<p>+(61-78)</p> Intelligence",
+"AffixSourceDesc": "Vorax Limb: Head"
+},
+{
+"AffixTypeDesc": "Advanced Pre-fix",
+"AffixDesc": "<p>+(61-78)</p> Dexterity",
+"AffixSourceDesc": "Vorax Limb: Head"
+},
+{
+"AffixTypeDesc": "Ultimate Pre-fix",
+"AffixDesc": "<p>+(21-26)</p>% <e id=130>Sealed Mana</e> Compensation",
+"AffixSourceDesc": "Vorax Limb: Head"
+},
+{
+"AffixTypeDesc": "Basic Pre-fix",
+"AffixDesc": "<p>+(73-94)</p>% damage",
+"AffixSourceDesc": "Vorax Limb: Head"
+},
+{
+"AffixTypeDesc": "Advanced Pre-fix",
+"AffixDesc": "<p>+(61-78)</p>% <e id=720>Barrier</e> Shield",
+"AffixSourceDesc": "Vorax Limb: Head"
+},
+{
+"AffixTypeDesc": "Basic Pre-fix",
+"AffixDesc": "<p>+(341-442)</p> gear Energy Shield",
+"AffixSourceDesc": "Vorax Limb: Head"
+},
+{
+"AffixTypeDesc": "Basic Pre-fix",
+"AffixDesc": "<p>+(61-86)</p>% gear Energy Shield",
+"AffixSourceDesc": "Vorax Limb: Head"
+},
+{
+"AffixTypeDesc": "Ultimate Pre-fix",
+"AffixDesc": "<p>+5</p>% additional damage",
+"AffixSourceDesc": "Vorax Limb: Head"
+},
+{
+"AffixTypeDesc": "Basic Suffix",
+"AffixDesc": "<p>+(25-35)</p>% Fire Resistance",
+"AffixSourceDesc": "Vorax Limb: Head"
+},
+{
+"AffixTypeDesc": "Basic Suffix",
+"AffixDesc": "<p>+(25-35)</p>% Lightning Resistance",
+"AffixSourceDesc": "Vorax Limb: Head"
+},
+{
+"AffixTypeDesc": "Basic Suffix",
+"AffixDesc": "<p>+(25-35)</p>% Erosion Resistance",
+"AffixSourceDesc": "Vorax Limb: Head"
+},
+{
+"AffixTypeDesc": "Basic Suffix",
+"AffixDesc": "<p>+(121-156)</p>% Critical Strike Rating",
+"AffixSourceDesc": "Vorax Limb: Head"
+},
+{
+"AffixTypeDesc": "Advanced Suffix",
+"AffixDesc": "<p>+(61-78)</p>% Critical Strike Damage",
+"AffixSourceDesc": "Vorax Limb: Head"
+},
+{
+"AffixTypeDesc": "Ultimate Suffix",
+"AffixDesc": "<p>+(10-11)</p> Support Skill Level",
+"AffixSourceDesc": "Vorax Limb: Head"
+},
+{
+"AffixTypeDesc": "Advanced Suffix",
+"AffixDesc": "<p>+(11-143)</p> Max Life",
+"AffixSourceDesc": "Vorax Limb: Head"
+},
+{
+"AffixTypeDesc": "Advanced Suffix",
+"AffixDesc": "<p>+(111-143)</p> Max Life",
+"AffixSourceDesc": "Vorax Limb: Head"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(15-20)</p> Dexterity",
+"AffixSourceDesc": "Despised Shadow"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(30-40)</p> Max Life",
+"AffixSourceDesc": "Despised Shadow"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(20-24)</p>% additional <e id=136>Shadow</e> Damage",
+"AffixSourceDesc": "Despised Shadow"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(150-200)</p> Max Life",
+"AffixSourceDesc": "Rock Lizard's Skull"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(100-120)</p> Max Life",
+"AffixSourceDesc": "Last Words of Chaos"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(80-100)</p> Max Life",
+"AffixSourceDesc": "Opening Heart"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(390-400)</p> gear Energy Shield",
+"AffixSourceDesc": "Surging Inspiration"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(15-20)</p>% <e id=130>Sealed Mana</e> Compensation",
+"AffixSourceDesc": "Fiend Crown"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(34-35)</p>% Max Life",
+"AffixSourceDesc": "Webbed Arcane Headscarf"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(396-440)</p> Max Life",
+"AffixSourceDesc": "Blind Vision"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(250-330)</p> Max Life",
+"AffixSourceDesc": "Awakening Skull"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(500-550)</p> Max Life",
+"AffixSourceDesc": "Tide of the Styx"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(70-80)</p>% Critical Strike Damage",
+"AffixSourceDesc": "Tide of the Styx"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(140-160)</p> Attack and Spell Critical Strike Rating",
+"AffixSourceDesc": "Tide of the Styx"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(198-242)</p> Max Life",
+"AffixSourceDesc": "When Winter Comes"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(8-12)</p>% <e id=120>Elemental</e> Resistance",
+"AffixSourceDesc": "When Winter Comes"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(4-6)</p>% Fire Resistance",
+"AffixSourceDesc": "Fool's Crown"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(80-100)</p> Max Life",
+"AffixSourceDesc": "Divine Ember"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(41-54)</p>% Erosion Resistance",
+"AffixSourceDesc": "Hekate's Vision"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(396-440)</p> Max Life",
+"AffixSourceDesc": "Hunting the Eye of the Kraken"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(41-43)</p>% Erosion Resistance",
+"AffixSourceDesc": "Flying Light at Daybreak"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(50-70)</p> Max Life",
+"AffixSourceDesc": "Boor's Iron Crown"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(400-450)</p> gear Energy Shield",
+"AffixSourceDesc": "Solid River"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(30-45)</p>% Cast Speed",
+"AffixSourceDesc": "Brainwave Emitter"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(11-13)</p>% Elemental Resistance",
+"AffixSourceDesc": "Iron and Bloom"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(400-450)</p> gear Energy Shield",
+"AffixSourceDesc": "Malign Embrace"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(280-330)</p> Max Life",
+"AffixSourceDesc": "Magmaskull"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(55-77)</p> Max Life",
+"AffixSourceDesc": "Chain of Resistance"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(90-100)</p>% Critical Strike Damage",
+"AffixSourceDesc": "Vortex Heart"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(200-225)</p>% Critical Strike Rating",
+"AffixSourceDesc": "Vortex Heart"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(220-250)</p> Max Life",
+"AffixSourceDesc": "Master Defender Pendant"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(350-400)</p> Max Life",
+"AffixSourceDesc": "Magnus' Mindflame"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(19-22)</p>% Fire Resistance",
+"AffixSourceDesc": "Magnus' Mindflame"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(242-286)</p> Max Life",
+"AffixSourceDesc": "Ocean of Rock"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(385-455)</p> Max Energy Shield",
+"AffixSourceDesc": "Ocean of Rock"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+48</p> Attack and Spell Critical Strike Rating",
+"AffixSourceDesc": "Blessing Pendant"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(500-700)</p> Max Energy Shield",
+"AffixSourceDesc": "Blessing Pendant"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(99-110)</p> Max Life",
+"AffixSourceDesc": "Ownerless"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+30</p>% Movement Speed",
+"AffixSourceDesc": "Ownerless"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+10</p>% additional Armor",
+"AffixSourceDesc": "Illusory Ocean Silk - Iron Rain"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+8</p>% Fire Resistance",
+"AffixSourceDesc": "Illusory Ocean Silk - Ash"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+8</p>% Lightning Resistance",
+"AffixSourceDesc": "Illusory Ocean Silk - Thunder"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+1</p> to Max <e id=716>Agility Blessing</e> Stacks",
+"AffixSourceDesc": "Illusory Ocean Silk - Thunder"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(264-330)</p> Max Life",
+"AffixSourceDesc": "Broken Sun Ring"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(15-20)</p>% Elemental Resistance",
+"AffixSourceDesc": "Broken Sun Ring"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<e id=10166>Solar Ring</e>",
+"AffixSourceDesc": "Broken Sun Ring"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(40-54)</p>% additional <e id=136>Shadow</e> Damage",
+"AffixSourceDesc": "Broken Sun Ring"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(12-15)</p>% <e id=120>Elemental</e> Resistance",
+"AffixSourceDesc": "Crimson Gash"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(20-40)</p>% Erosion Resistance",
+"AffixSourceDesc": "Chain behind the Curtain"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(280-330)</p> Max Life",
+"AffixSourceDesc": "Strange Snow"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(105-155)</p>% Critical Strike Damage",
+"AffixSourceDesc": "Rat King's Megagon Dice"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(11-15)</p>% <e id=120>Elemental</e> Resistance",
+"AffixSourceDesc": "Elegy of Immortality"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(12-15)</p>% Max Life",
+"AffixSourceDesc": "Decaying Blessing"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(16-20)</p>% Elemental Resistance",
+"AffixSourceDesc": "Coldness Tracer's Tear"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(120-130)</p> Max Energy Shield",
+"AffixSourceDesc": "Frostbolt"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(6-8)</p>% additional damage",
+"AffixSourceDesc": "Opening Heart"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+80</p> Max Life",
+"AffixSourceDesc": "Prayer Bead of Evil"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+300</p> Max Life",
+"AffixSourceDesc": "Hanging Two-Tone Mask"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+(6-8)</p>% Attack Speed",
+"AffixSourceDesc": "Cane"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+1</p> to Max <e id=716>Agility Blessing</e> Stacks",
+"AffixSourceDesc": "Cane"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+8</p>% <e id=733>Life Regain</e> and <e id=734>Energy Shield Regain</e>",
+"AffixSourceDesc": "Cane"
+},
+{
+"AffixTypeDesc": "Corrosion Base Affix",
+"AffixDesc": "<p>+(10-16)</p>% Cast Speed",
+"AffixSourceDesc": "Cane"
+},
+{
+"AffixTypeDesc": "Corrosion Base Affix",
+"AffixDesc": "<p>+(25-32)</p>% Critical Strike Damage",
+"AffixSourceDesc": "Cane"
+},
+{
+"AffixTypeDesc": "Advanced Pre-fix",
+"AffixDesc": "<p>+(56-100)</p>% Gear Physical Damage",
+"AffixSourceDesc": "Cane"
+},
+{
+"AffixTypeDesc": "Advanced Pre-fix",
+"AffixDesc": "<p>+(64-90)</p> Dexterity",
+"AffixSourceDesc": "Cane"
+},
+{
+"AffixTypeDesc": "Advanced Pre-fix",
+"AffixDesc": "<p>+(64-90)</p> Intelligence",
+"AffixSourceDesc": "Cane"
+},
+{
+"AffixTypeDesc": "Ultimate Pre-fix",
+"AffixDesc": "<p>+(18-25)</p>% Armor DMG Mitigation Penetration",
+"AffixSourceDesc": "Cane"
+},
+{
+"AffixTypeDesc": "Ultimate Pre-fix",
+"AffixDesc": "<p>+3</p> to Attack Skill Level",
+"AffixSourceDesc": "Cane"
+},
+{
+"AffixTypeDesc": "Ultimate Pre-fix",
+"AffixDesc": "<p>+(22-30)</p>% Elemental and Erosion Resistance Penetration",
+"AffixSourceDesc": "Cane"
+},
+{
+"AffixTypeDesc": "Basic Suffix",
+"AffixDesc": "<p>+(23-32)</p>% gear Attack Speed",
+"AffixSourceDesc": "Cane"
+},
+{
+"AffixTypeDesc": "Advanced Suffix",
+"AffixDesc": "<p>+(36-50)</p>% Attack Critical Strike Rating for this gear",
+"AffixSourceDesc": "Cane"
+},
+{
+"AffixTypeDesc": "Advanced Suffix",
+"AffixDesc": "<p>+(128-180)</p>% Critical Strike Rating",
+"AffixSourceDesc": "Cane"
+},
+{
+"AffixTypeDesc": "Advanced Suffix",
+"AffixDesc": "<p>+(64-90)</p>% Critical Strike Damage",
+"AffixSourceDesc": "Cane"
+},
+{
+"AffixTypeDesc": "Intermediate Sequence",
+"AffixDesc": "<p>+8</p>% additional damage for <e id=111>Main-Hand Weapons</e>",
+"AffixSourceDesc": "Cane"
+},
+{
+"AffixTypeDesc": "Intermediate Sequence",
+"AffixDesc": "<p>+8</p>% gear Attack Speed",
+"AffixSourceDesc": "Cane"
+},
+{
+"AffixTypeDesc": "Intermediate Sequence",
+"AffixDesc": "<p>+20</p>% Attack Critical Strike Rating for this gear",
+"AffixSourceDesc": "Cane"
+},
+{
+"AffixTypeDesc": "Advanced Sequence",
+"AffixDesc": "<p>+80</p>% Gear Physical Damage",
+"AffixSourceDesc": "Cane"
+},
+{
+"AffixTypeDesc": "Advanced Sequence",
+"AffixDesc": "<p>-20</p>% Attack Critical Strike Rating for this gear",
+"AffixSourceDesc": "Cane"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+(12-16)</p>% Attack Speed",
+"AffixSourceDesc": "Musket"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+(12-16)</p>% Elemental and Erosion Resistance Penetration",
+"AffixSourceDesc": "Musket"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+(10-14)</p>% Armor DMG Mitigation Penetration",
+"AffixSourceDesc": "Musket"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+2</p> to Max <e id=716>Agility Blessing</e> Stacks",
+"AffixSourceDesc": "Musket"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+(48-64)</p>% Gear Physical Damage",
+"AffixSourceDesc": "Musket"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+16</p>% <e id=733>Life Regain</e> and <e id=734>Energy Shield Regain</e>",
+"AffixSourceDesc": "Musket"
+},
+{
+"AffixTypeDesc": "Corrosion Base Affix",
+"AffixDesc": "<p>+(15-25)</p>% Gear Physical Damage",
+"AffixSourceDesc": "Musket"
+},
+{
+"AffixTypeDesc": "Corrosion Base Affix",
+"AffixDesc": "<p>+(5-8)</p>% gear Attack Speed",
+"AffixSourceDesc": "Musket"
+},
+{
+"AffixTypeDesc": "Corrosion Base Affix",
+"AffixDesc": "<p>+(3-6)</p>% Attack Critical Strike Rating for this gear",
+"AffixSourceDesc": "Musket"
+},
+{
+"AffixTypeDesc": "Advanced Pre-fix",
+"AffixDesc": "<p>+(49-80)</p>% Gear Physical Damage",
+"AffixSourceDesc": "Musket"
+},
+{
+"AffixTypeDesc": "Advanced Pre-fix",
+"AffixDesc": "<p>+(127-180)</p> Dexterity",
+"AffixSourceDesc": "Musket"
+},
+{
+"AffixTypeDesc": "Advanced Pre-fix",
+"AffixDesc": "<p>+(127-180)</p> Intelligence",
+"AffixSourceDesc": "Musket"
+},
+{
+"AffixTypeDesc": "Ultimate Pre-fix",
+"AffixDesc": "<p>+(36-50)</p>% Armor DMG Mitigation Penetration",
+"AffixSourceDesc": "Musket"
+},
+{
+"AffixTypeDesc": "Ultimate Pre-fix",
+"AffixDesc": "<p>+(43-60)</p>% Elemental and Erosion Resistance Penetration",
+"AffixSourceDesc": "Musket"
+},
+{
+"AffixTypeDesc": "Ultimate Pre-fix",
+"AffixDesc": "<p>+6</p> to Attack Skill Level",
+"AffixSourceDesc": "Musket"
+},
+{
+"AffixTypeDesc": "Ultimate Pre-fix",
+"AffixDesc": "<p>+(77-110)</p>% Gear Physical Damage",
+"AffixSourceDesc": "Musket"
+},
+{
+"AffixTypeDesc": "Advanced Suffix",
+"AffixDesc": "<p>+(252-360)</p>% Critical Strike Rating",
+"AffixSourceDesc": "Musket"
+},
+{
+"AffixTypeDesc": "Advanced Suffix",
+"AffixDesc": "<p>+(127-180)</p>% Critical Strike Damage",
+"AffixSourceDesc": "Musket"
+},
+{
+"AffixTypeDesc": "Intermediate Sequence",
+"AffixDesc": "<p>+16</p>% additional damage for <e id=111>Main-Hand Weapons</e>",
+"AffixSourceDesc": "Musket"
+},
+{
+"AffixTypeDesc": "Intermediate Sequence",
+"AffixDesc": "<p>+12</p>% Armor DMG Mitigation Penetration",
+"AffixSourceDesc": "Musket"
+},
+{
+"AffixTypeDesc": "Advanced Sequence",
+"AffixDesc": "<p>+60</p>% additional damage for <e id=111>Main-Hand Weapons</e>",
+"AffixSourceDesc": "Musket"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(40-50)</p>% gear Attack Speed",
+"AffixSourceDesc": "King Lionheart's Ambition"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(300-400)</p>% Gear Physical Damage",
+"AffixSourceDesc": "King Lionheart's Ambition"
+},
+{
+"AffixTypeDesc": "Basic Pre-fix",
+"AffixDesc": "<p>+(61-78)</p>% Critical Strike Damage Mitigation",
+"AffixSourceDesc": "Vorax Limb: Legs"
+},
+{
+"AffixTypeDesc": "Ultimate Pre-fix",
+"AffixDesc": "<p>+(1-2)</p>% additional damage",
+"AffixSourceDesc": "Vorax Limb: Legs"
+},
+{
+"AffixTypeDesc": "Ultimate Pre-fix",
+"AffixDesc": "<p>+(21-26)</p>% Elemental and Erosion Resistance Penetration",
+"AffixSourceDesc": "Vorax Limb: Legs"
+},
+{
+"AffixTypeDesc": "Ultimate Pre-fix",
+"AffixDesc": "<p>+(18-22)</p>% Armor DMG Mitigation Penetration",
+"AffixSourceDesc": "Vorax Limb: Legs"
+},
+{
+"AffixTypeDesc": "Advanced Suffix",
+"AffixDesc": "<p>+(41-52)</p>% Movement Speed",
+"AffixSourceDesc": "Vorax Limb: Legs"
+},
+{
+"AffixTypeDesc": "Ultimate Suffix",
+"AffixDesc": "<p>+(40-44)</p> to Max <e id=736>Frostbite Rating</e>",
+"AffixSourceDesc": "Vorax Limb: Legs"
+},
+{
+"AffixTypeDesc": "Ultimate Suffix",
+"AffixDesc": "<p>+(13-16)</p>% <e id=120>Elemental</e> Resistance",
+"AffixSourceDesc": "Vorax Limb: Legs"
+},
+{
+"AffixTypeDesc": "Ultimate Suffix",
+"AffixDesc": "<p>+(13-16)</p>% Erosion Resistance",
+"AffixSourceDesc": "Vorax Limb: Legs"
+},
+{
+"AffixTypeDesc": "Ultimate Suffix",
+"AffixDesc": "<p>+(25-30)</p>% additional damage for <e id=111>Main-Hand Weapons</e>",
+"AffixSourceDesc": "Vorax Limb: Legs"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+22</p> Max Life",
+"AffixSourceDesc": "Dragon Scale Shoes"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+30</p>% Movement Speed",
+"AffixSourceDesc": "Dragon Scale Shoes"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(20-30)</p>% Erosion Resistance",
+"AffixSourceDesc": "Dragon Scale Shoes"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+30</p>% Movement Speed",
+"AffixSourceDesc": "Boots of Sinned Fire"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(55-65)</p>% Movement Speed",
+"AffixSourceDesc": "Lone Walker's Boots"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(15-30)</p>% Aura effect when affected by <p>(4-5)</p> or more Auras",
+"AffixSourceDesc": "Lone Walker's Boots"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+1</p>% Aura Effect per <p>+1</p>% Sealed Mana Compensation",
+"AffixSourceDesc": "Lone Walker's Boots"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(35-45)</p>% Movement Speed",
+"AffixSourceDesc": "Resolution Steps"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+264</p> Max Life",
+"AffixSourceDesc": "Final Bastion"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+24</p>% Fire Resistance",
+"AffixSourceDesc": "Final Bastion"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(40-50)</p>% Movement Speed",
+"AffixSourceDesc": "Valerie's Night Stroll"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(150-180)</p> Max Energy Shield",
+"AffixSourceDesc": "Royal Guard's Boots"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(35-45)</p>% Movement Speed",
+"AffixSourceDesc": "Royal Guard's Boots"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(20-25)</p>% Erosion Resistance",
+"AffixSourceDesc": "Royal Guard's Boots"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(180-240)</p> gear Energy Shield",
+"AffixSourceDesc": "Grace Boots"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+15</p>% Movement Speed",
+"AffixSourceDesc": "Grace Boots"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(19-25)</p> Intelligence",
+"AffixSourceDesc": "Grace Boots"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(408-442)</p> gear Energy Shield",
+"AffixSourceDesc": "Powered Battle Greaves"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(10-11)</p>% <e id=120>Elemental</e> Resistance",
+"AffixSourceDesc": "Powered Battle Greaves"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(40-50)</p>% Movement Speed",
+"AffixSourceDesc": "Powered Battle Greaves"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(40-50)</p>% Movement Speed",
+"AffixSourceDesc": "Guild Guard Boots"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(340-408)</p> gear Energy Shield",
+"AffixSourceDesc": "King's Boon"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(20-40)</p>% Movement Speed",
+"AffixSourceDesc": "King's Boon"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(154-176)</p> Max Life",
+"AffixSourceDesc": "Awaiting"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(24-28)</p>% Movement Speed",
+"AffixSourceDesc": "Awaiting"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(40-50)</p>% Movement Speed",
+"AffixSourceDesc": "Feline Steps"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(41-50)</p>% Movement Speed",
+"AffixSourceDesc": "Rat King's Escape Show"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(30-40)</p>% Movement Speed",
+"AffixSourceDesc": "Rat King's Escape Show"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+15</p>% <e id=120>Elemental</e> Resistance",
+"AffixSourceDesc": "Rat King's Escape Show"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+2</p>% Max <e id=120>Elemental</e> <e id=502>Resistance</e>",
+"AffixSourceDesc": "Crow's Plume"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+1</p>% Max <e id=120>Elemental</e> <e id=502>Resistance</e>",
+"AffixSourceDesc": "Crow's Plume"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(20-30)</p>% Movement Speed",
+"AffixSourceDesc": "Crow's Plume"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(5-7)</p>% <e id=120>Elemental</e> Resistance",
+"AffixSourceDesc": "Crow's Plume"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(20-30)</p>% Movement Speed",
+"AffixSourceDesc": "Boots of Devastation"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(10-15)</p>% Movement Speed",
+"AffixSourceDesc": "Frozen Ripples"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+40</p>% Movement Speed",
+"AffixSourceDesc": "Trickster's Tread"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(30-40)</p>% Attack Speed",
+"AffixSourceDesc": "Trickster's Tread"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(450-550)</p> gear Energy Shield",
+"AffixSourceDesc": "Beneath the Styx"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(5-8)</p>% additional damage",
+"AffixSourceDesc": "Fury Heart"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(6-8)</p>% <e id=130>Sealed Mana</e> Compensation",
+"AffixSourceDesc": "Decayed Mind"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(6-8)</p>% <e id=120>Elemental</e> Resistance",
+"AffixSourceDesc": "Decayed Mind"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(50-60)</p> Intelligence",
+"AffixSourceDesc": "Restless Glacier"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(18-22)</p> to Max <e id=736>Frostbite Rating</e>",
+"AffixSourceDesc": "Restless Glacier"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+24</p>% Max Life",
+"AffixSourceDesc": "Chaotic Ending"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(120-150)</p> Max Life",
+"AffixSourceDesc": "Lone Survivor"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(14-16)</p>% <e id=120>Elemental</e> Resistance",
+"AffixSourceDesc": "Windbreath Convergence"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(10-20)</p>% Movement Speed",
+"AffixSourceDesc": "Windbreath Convergence"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(14-16)</p>% <e id=120>Elemental</e> Resistance",
+"AffixSourceDesc": "Windbreath Dispersion"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(154-198)</p> Max Life",
+"AffixSourceDesc": "Kaleidoscope"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(30-40)</p> Intelligence",
+"AffixSourceDesc": "Silver Frost"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(360-440)</p> Max Life",
+"AffixSourceDesc": "Eternity"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+75</p>% chance to gain <p>1</p> stack(s) of <e id=10123>Eternal Morale</e> on defeat. Stacks up to <p>(240-300)</p> time(s)",
+"AffixSourceDesc": "Eternity"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+75</p>% chance to gain <p>1</p> stack(s) of <e id=10124>Eternal Nightmare</e> on defeat. Stacks up to <p>(240-300)</p> time(s)",
+"AffixSourceDesc": "Eternity"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(4-8)</p>% additional damage",
+"AffixSourceDesc": "Revered Light"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(55-66)</p> Max Life",
+"AffixSourceDesc": "Steel's Lament"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(785-865)</p> Max Life",
+"AffixSourceDesc": "Eternal Sun"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(35-40)</p>% Fire Resistance",
+"AffixSourceDesc": "Eternal Sun"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(25-35)</p>% Lightning Resistance",
+"AffixSourceDesc": "Insulation"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(20-30)</p>% Erosion Resistance",
+"AffixSourceDesc": "Strayed Healer's Waistguard"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+154</p> Max Life",
+"AffixSourceDesc": "Pale Mist's Embrace"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(18-20)</p>% <e id=120>Elemental</e> Resistance",
+"AffixSourceDesc": "Pale Mist's Embrace"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(180-200)</p> Max Life",
+"AffixSourceDesc": "Witchdoctor's Herb Bag"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(16-24)</p>% Max Life",
+"AffixSourceDesc": "Winter of Origin"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(20-25)</p>% Max Life",
+"AffixSourceDesc": "Desire of Survival"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(450-600)</p> Max Energy Shield",
+"AffixSourceDesc": "Light Hunter Belt"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(18-24)</p>% Fire Resistance",
+"AffixSourceDesc": "Embrace of the Dark Surge"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(18-24)</p>% Lightning Resistance",
+"AffixSourceDesc": "Embrace of the Dark Surge"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(7-10)</p>% <e id=120>Elemental</e> Resistance",
+"AffixSourceDesc": "Eternal Sea Fog"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(10-15)</p>% <e id=120>Elemental</e> Resistance",
+"AffixSourceDesc": "Clay Doll's Broken Finger"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+50</p> Max Life",
+"AffixSourceDesc": "Clay Doll's Broken Finger"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(12-15)</p>% Elemental Resistance",
+"AffixSourceDesc": "Entangled Root"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(525-605)</p> Max Life",
+"AffixSourceDesc": "Entangled Root"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(30-35)</p>% Erosion Resistance",
+"AffixSourceDesc": "Bodhi Girdle"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(200-300)</p> Max Life",
+"AffixSourceDesc": "Silent Observer"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+16</p>% Movement Speed",
+"AffixSourceDesc": "Pantheon's Elegy"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(50-60)</p>% <e id=720>Barrier</e> Shield",
+"AffixSourceDesc": "Chaotic Ending"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(90-110)</p>% Melee Damage",
+"AffixSourceDesc": "Stream of Steel"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(50-100)</p> Dexterity",
+"AffixSourceDesc": "Dawn Break"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(120-150)</p> Intelligence",
+"AffixSourceDesc": "Dawn Break"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(200-275)</p> Max Life",
+"AffixSourceDesc": "Resolution Steps"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(1-5)</p>% Elemental Resistance",
+"AffixSourceDesc": "Resolution Steps"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+1</p> to Max <e id=716>Agility Blessing</e> Stacks",
+"AffixSourceDesc": "Unholy Prayer"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+10</p>% additional damage",
+"AffixSourceDesc": "Unholy Prayer"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(5-8)</p>% additional damage",
+"AffixSourceDesc": "Heart of Rock"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(160-215)</p> Max Energy Shield",
+"AffixSourceDesc": "Heart of Magic"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(5-8)</p>% additional damage",
+"AffixSourceDesc": "Heart of Magic"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(8-10)</p> to Max <e id=736>Frostbite Rating</e>",
+"AffixSourceDesc": "Burning Ice"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "You have a Lv. <p>(25-30)</p> Precise Cruelty.",
+"AffixSourceDesc": "Lone Walker's Boots"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+(6-8)</p>% Cast Speed",
+"AffixSourceDesc": "Wand"
+},
+{
+"AffixTypeDesc": "Ultimate Pre-fix",
+"AffixDesc": "<p>+(8-10)</p>% additional damage",
+"AffixSourceDesc": "Wand"
+},
+{
+"AffixTypeDesc": "Basic Suffix",
+"AffixDesc": "<p>+(26-36)</p>% Cast Speed",
+"AffixSourceDesc": "Wand"
+},
+{
+"AffixTypeDesc": "Advanced Suffix",
+"AffixDesc": "<p>+(127-180)</p>% Critical Strike Rating",
+"AffixSourceDesc": "Wand"
+},
+{
+"AffixTypeDesc": "Intermediate Sequence",
+"AffixDesc": "<p>+16</p>% Cast Speed",
+"AffixSourceDesc": "Wand"
+},
+{
+"AffixTypeDesc": "Advanced Sequence",
+"AffixDesc": "<p>+35</p>% additional damage",
+"AffixSourceDesc": "Wand"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(40-45)</p>% Cast Speed",
+"AffixSourceDesc": "Jumble Ice"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(20-24)</p>% Cast Speed",
+"AffixSourceDesc": "Spring Resurrection"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(35-45)</p>% Cast Speed",
+"AffixSourceDesc": "On the Sublime"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(31-40)</p> Intelligence",
+"AffixSourceDesc": "Scepter of Excommunication"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(200-270)</p>% Critical Strike Rating",
+"AffixSourceDesc": "Shadow of Thunderlight's Fury"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+30</p>% Cast Speed",
+"AffixSourceDesc": "Fire Lord's Promise"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(15-18)</p>% Attack Critical Strike Rating for this gear",
+"AffixSourceDesc": "Sun-shooter Long Bow"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(220-300)</p>% Gear Physical Damage",
+"AffixSourceDesc": "Sun-shooter Long Bow"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(15-18)</p>% gear Attack Speed",
+"AffixSourceDesc": "Sun-shooter Long Bow"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(40-50)</p>% gear Attack Speed",
+"AffixSourceDesc": "Shadow of Thunderlight's Touch"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(30-50)</p>% Gear Physical Damage",
+"AffixSourceDesc": "Shadow of Thunderlight's Touch"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(22-27)</p>% gear Attack Speed",
+"AffixSourceDesc": "Bow of Endless Dusk"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(50-60)</p>% Attack Critical Strike Rating for this gear",
+"AffixSourceDesc": "Bow of Endless Dusk"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(25-30)</p> to Max <e id=736>Frostbite Rating</e>",
+"AffixSourceDesc": "Glacial Abyss Arrow"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(100-120)</p>% Critical Strike Damage",
+"AffixSourceDesc": "Glacial Abyss Arrow"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(180-240)</p>% Gear Physical Damage",
+"AffixSourceDesc": "Mountain Howling"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(40-50)</p>% gear Attack Speed",
+"AffixSourceDesc": "Mountain Howling"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+10</p>% Movement Speed",
+"AffixSourceDesc": "Mountain Howling"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+(12-16)</p>% Cast Speed",
+"AffixSourceDesc": "Tin Staff"
+},
+{
+"AffixTypeDesc": "Corrosion Base Affix",
+"AffixDesc": "<p>+(18-24)</p>% Cast Speed",
+"AffixSourceDesc": "Tin Staff"
+},
+{
+"AffixTypeDesc": "Corrosion Base Affix",
+"AffixDesc": "<p>+(40-48)</p>% Critical Strike Damage",
+"AffixSourceDesc": "Tin Staff"
+},
+{
+"AffixTypeDesc": "Corrosion Base Affix",
+"AffixDesc": "<p>+(1-2)</p> Support Skill Level",
+"AffixSourceDesc": "Tin Staff"
+},
+{
+"AffixTypeDesc": "Ultimate Pre-fix",
+"AffixDesc": "<p>+(44-60)</p>% Elemental and Erosion Resistance Penetration",
+"AffixSourceDesc": "Tin Staff"
+},
+{
+"AffixTypeDesc": "Ultimate Pre-fix",
+"AffixDesc": "<p>+(18-20)</p>% additional damage",
+"AffixSourceDesc": "Tin Staff"
+},
+{
+"AffixTypeDesc": "Basic Suffix",
+"AffixDesc": "<p>+(51-72)</p>% Cast Speed",
+"AffixSourceDesc": "Tin Staff"
+},
+{
+"AffixTypeDesc": "Ultimate Suffix",
+"AffixDesc": "<p>+(5-10)</p>% additional damage",
+"AffixSourceDesc": "Tin Staff"
+},
+{
+"AffixTypeDesc": "Advanced Suffix",
+"AffixDesc": "<p>+(253-360)</p>% Critical Strike Rating",
+"AffixSourceDesc": "Tin Staff"
+},
+{
+"AffixTypeDesc": "Intermediate Sequence",
+"AffixDesc": "<p>+32</p>% Cast Speed",
+"AffixSourceDesc": "Tin Staff"
+},
+{
+"AffixTypeDesc": "Advanced Sequence",
+"AffixDesc": "<p>+70</p>% additional damage",
+"AffixSourceDesc": "Tin Staff"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(56-60)</p>% <e id=130>Sealed Mana</e> Compensation",
+"AffixSourceDesc": "Glacier Caster Shield"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(476-510)</p> gear Energy Shield",
+"AffixSourceDesc": "Arcane Shield"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+30</p>% <e id=501>Block Ratio</e>",
+"AffixSourceDesc": "The Coward's Counterfire"
+},
+{
+"AffixTypeDesc": "Basic Pre-fix",
+"AffixDesc": "<p>+(351-455)</p> Max Energy Shield",
+"AffixSourceDesc": "Vorax Limb: Waist"
+},
+{
+"AffixTypeDesc": "Advanced Suffix",
+"AffixDesc": "<p>+(10-12)</p>% <e id=120>Elemental</e> Resistance",
+"AffixSourceDesc": "Vorax Limb: Waist"
+},
+{
+"AffixTypeDesc": "Medium Talent",
+"AffixDesc": "<p>+8</p>% Armor DMG Mitigation Penetration",
+"AffixSourceDesc": "Blending Rituals"
+},
+{
+"AffixTypeDesc": "Medium Talent",
+"AffixDesc": "<p>+5</p>% <e id=501>Block Ratio</e>",
+"AffixSourceDesc": "Blending Rituals"
+},
+{
+"AffixTypeDesc": "Aromatic Talent",
+"AffixDesc": "<e id=10149>Caged Fury</e>",
+"AffixSourceDesc": "Blending Rituals"
+},
+{
+"AffixTypeDesc": "Basic Pre-fix",
+"AffixDesc": "<p>+(246-350)</p> Max Energy Shield",
+"AffixSourceDesc": "Belt"
+},
+{
+"AffixTypeDesc": "Advanced Suffix",
+"AffixDesc": "<p>+(7-9)</p>% <e id=120>Elemental</e> Resistance",
+"AffixSourceDesc": "Belt"
+},
+{
+"AffixTypeDesc": "Basic Pre-fix",
+"AffixDesc": "<p>+(319-455)</p> Max Energy Shield",
+"AffixSourceDesc": "Vorax Limb: Digits"
+},
+{
+"AffixTypeDesc": "Advanced Suffix",
+"AffixDesc": "<p>+(3-5)</p>% additional damage",
+"AffixSourceDesc": "Vorax Limb: Digits"
+},
+{
+"AffixTypeDesc": "Advanced Suffix",
+"AffixDesc": "<p>+25</p>% <e id=720>Barrier</e> Shield",
+"AffixSourceDesc": "Vorax Limb: Digits"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+(20-24)</p>% Melee Damage",
+"AffixSourceDesc": "Claw"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<e id=136>Shadow</e> Quantity <p>+1</p>",
+"AffixSourceDesc": "Claw"
+},
+{
+"AffixTypeDesc": "Corrosion Base Affix",
+"AffixDesc": "<p>+(5-8)</p>% Movement Speed",
+"AffixSourceDesc": "Claw"
+},
+{
+"AffixTypeDesc": "Basic Pre-fix",
+"AffixDesc": "<p>+(77-108)</p>% Melee Damage",
+"AffixSourceDesc": "Claw"
+},
+{
+"AffixTypeDesc": "Ultimate Suffix",
+"AffixDesc": "<e id=136>Shadow</e> Quantity <p>+2</p>",
+"AffixSourceDesc": "Claw"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(400-500)</p> Max Life",
+"AffixSourceDesc": "Ralph's Dreadcrest"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+(20-25)</p>% Movement Speed",
+"AffixSourceDesc": "INT Boots"
+},
+{
+"AffixTypeDesc": "Corrosion Base Affix",
+"AffixDesc": "<p>+(15-20)</p>% Movement Speed",
+"AffixSourceDesc": "INT Boots"
+},
+{
+"AffixTypeDesc": "Corrosion Base Affix",
+"AffixDesc": "<p>+(15-20)</p>% Max Life",
+"AffixSourceDesc": "INT Boots"
+},
+{
+"AffixTypeDesc": "Corrosion Base Affix",
+"AffixDesc": "<p>+(30-50)</p>% gear Energy Shield",
+"AffixSourceDesc": "INT Boots"
+},
+{
+"AffixTypeDesc": "Basic Pre-fix",
+"AffixDesc": "<p>+(239-340)</p> gear Energy Shield",
+"AffixSourceDesc": "INT Boots"
+},
+{
+"AffixTypeDesc": "Basic Pre-fix",
+"AffixDesc": "<p>+(47-66)</p>% gear Energy Shield",
+"AffixSourceDesc": "INT Boots"
+},
+{
+"AffixTypeDesc": "Advanced Suffix",
+"AffixDesc": "<p>+(29-40)</p>% Movement Speed",
+"AffixSourceDesc": "INT Boots"
+},
+{
+"AffixTypeDesc": "Basic Suffix",
+"AffixDesc": "<p>+(87-120)</p>% Critical Strike Rating",
+"AffixSourceDesc": "INT Boots"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(26-35)</p>% gear Attack Speed",
+"AffixSourceDesc": "Eternal Moon"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(30-35)</p>% Gear Physical Damage",
+"AffixSourceDesc": "Throat-Slasher"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+123</p>% Attack Critical Strike Rating for this gear",
+"AffixSourceDesc": "Throat-Slasher"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(160-180)</p>% Gear Physical Damage",
+"AffixSourceDesc": "Flying Bird"
+},
+{
+"AffixTypeDesc": "Corrosion Base Affix",
+"AffixDesc": "<p>+(10-15)</p>% <e id=130>Sealed Mana</e> Compensation",
+"AffixSourceDesc": "STR Helmet"
+},
+{
+"AffixTypeDesc": "Basic Pre-fix",
+"AffixDesc": "<p>+(154-220)</p> Max Life",
+"AffixSourceDesc": "STR Helmet"
+},
+{
+"AffixTypeDesc": "Advanced Pre-fix",
+"AffixDesc": "<p>+(10-13)</p>% <e id=501>Block Ratio</e>",
+"AffixSourceDesc": "STR Helmet"
+},
+{
+"AffixTypeDesc": "Advanced Pre-fix",
+"AffixDesc": "<p>+(43-60)</p>% <e id=720>Barrier</e> Shield",
+"AffixSourceDesc": "STR Helmet"
+},
+{
+"AffixTypeDesc": "Ultimate Suffix",
+"AffixDesc": "<p>+(6-9)</p> Support Skill Level",
+"AffixSourceDesc": "STR Helmet"
+},
+{
+"AffixTypeDesc": "Advanced Suffix",
+"AffixDesc": "<p>+(78-110)</p> Max Life",
+"AffixSourceDesc": "STR Helmet"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(100-120)</p> Max Life",
+"AffixSourceDesc": "Feline Gloves"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(35-50)</p> Dexterity",
+"AffixSourceDesc": "Vendetta's Sleeve-Blade"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(70-100)</p> Max Life",
+"AffixSourceDesc": "Vendetta's Sleeve-Blade"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(250-350)</p> Max Life",
+"AffixSourceDesc": "Golden Touch"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(70-80)</p>% Critical Strike Rating",
+"AffixSourceDesc": "Berserker Bracer"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(254-300)</p> Max Life",
+"AffixSourceDesc": "Marksman Bracers"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>-5</p>% Attack Speed",
+"AffixSourceDesc": "Sea Splitter"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(100-120)</p> Max Life",
+"AffixSourceDesc": "Sea Splitter"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(200-400)</p> Max Life",
+"AffixSourceDesc": "Wings of Light"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(20-30)</p>% Critical Strike Damage",
+"AffixSourceDesc": "Tyrant's Smoldering Hold"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(15-20)</p>% Fire Resistance",
+"AffixSourceDesc": "Tyrant's Smoldering Hold"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(410-500)</p> gear Energy Shield",
+"AffixSourceDesc": "Torturer's Touch"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(25-30)</p>% Lightning Resistance",
+"AffixSourceDesc": "Thunder Manipulator"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(300-400)</p> Max Life",
+"AffixSourceDesc": "Chaos Abyss"
+},
+{
+"AffixTypeDesc": "Base Stats",
+"AffixDesc": "<p>+90</p> Intelligence",
+"AffixSourceDesc": "Memory of Origin"
+},
+{
+"AffixTypeDesc": "Fixed Affix",
+"AffixDesc": "<p>+6</p>% additional damage",
+"AffixSourceDesc": "Memory of Origin"
+},
+{
+"AffixTypeDesc": "Fixed Affix",
+"AffixDesc": "<p>+(31-36)</p>% Movement Speed",
+"AffixSourceDesc": "Memory of Origin"
+},
+{
+"AffixTypeDesc": "Fixed Affix",
+"AffixDesc": "<p>+(60-68)</p>% Critical Strike Damage",
+"AffixSourceDesc": "Memory of Origin"
+},
+{
+"AffixTypeDesc": "Fixed Affix",
+"AffixDesc": "<p>+128</p>% Critical Strike Rating",
+"AffixSourceDesc": "Memory of Origin"
+},
+{
+"AffixTypeDesc": "Fixed Affix",
+"AffixDesc": "<p>+26</p>% Attack Speed",
+"AffixSourceDesc": "Memory of Origin"
+},
+{
+"AffixTypeDesc": "Fixed Affix",
+"AffixDesc": "<p>+26</p>% Cast Speed",
+"AffixSourceDesc": "Memory of Origin"
+},
+{
+"AffixTypeDesc": "Fixed Affix",
+"AffixDesc": "<p>+(70-84)</p>% damage",
+"AffixSourceDesc": "Memory of Origin"
+},
+{
+"AffixTypeDesc": "Fixed Affix",
+"AffixDesc": "<p>+(20-22)</p>% Max Life",
+"AffixSourceDesc": "Memory of Origin"
+},
+{
+"AffixTypeDesc": "Random Affix",
+"AffixDesc": "<p>+(14-20)</p>% Max Life",
+"AffixSourceDesc": "Memory of Origin"
+},
+{
+"AffixTypeDesc": "Base Stats",
+"AffixDesc": "<p>+90</p>% damage",
+"AffixSourceDesc": "Memory of Origin"
+},
+{
+"AffixTypeDesc": "Random Affix",
+"AffixDesc": "<p>+104</p>% Attack Critical Strike Rating",
+"AffixSourceDesc": "Memory of Origin"
+},
+{
+"AffixTypeDesc": "Base Stats",
+"AffixDesc": "<p>+110</p> Dexterity",
+"AffixSourceDesc": "Memory of Origin"
+},
+{
+"AffixTypeDesc": "Base Stats",
+"AffixDesc": "<p>+330</p> Max Life",
+"AffixSourceDesc": "Memory of Discipline"
+},
+{
+"AffixTypeDesc": "Base Stats",
+"AffixDesc": "<p>+525</p> Max Energy Shield",
+"AffixSourceDesc": "Memory of Discipline"
+},
+{
+"AffixTypeDesc": "Base Stats",
+"AffixDesc": "<p>+36</p>% Attack Speed",
+"AffixSourceDesc": "Memory of Progress"
+},
+{
+"AffixTypeDesc": "Base Stats",
+"AffixDesc": "<p>+12</p>% Cast Speed",
+"AffixSourceDesc": "Memory of Progress"
+},
+{
+"AffixTypeDesc": "Base Stats",
+"AffixDesc": "<p>+19</p>% Movement Speed",
+"AffixSourceDesc": "Memory of Progress"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+(40-48)</p>% Melee Damage",
+"AffixSourceDesc": "Cudgel"
+},
+{
+"AffixTypeDesc": "Basic Pre-fix",
+"AffixDesc": "<p>+(152-216)</p>% Melee Damage",
+"AffixSourceDesc": "Cudgel"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(180-220)</p>% Gear Physical Damage",
+"AffixSourceDesc": "Twisted Branch"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(60-75)</p>% gear Attack Speed",
+"AffixSourceDesc": "Twisted Branch"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(70-80)</p>% Gear Physical Damage",
+"AffixSourceDesc": "Varagon's Attack"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(20-25)</p>% gear Attack Speed",
+"AffixSourceDesc": "Varagon's Attack"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(270-300)</p>% Gear Physical Damage",
+"AffixSourceDesc": "Highest Glance"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(50-60)</p>% Attack Critical Strike Rating for this gear",
+"AffixSourceDesc": "Highest Glance"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(60-90)</p>% Gear Physical Damage",
+"AffixSourceDesc": "Arminius Guillotine"
+},
+{
+"AffixTypeDesc": "Micro Talent",
+"AffixDesc": "<p>+8</p> Dexterity",
+"AffixSourceDesc": "Goddess of Hunting"
+},
+{
+"AffixTypeDesc": "Micro Talent",
+"AffixDesc": "<p>+4</p>% Lightning Resistance",
+"AffixSourceDesc": "Assassin"
+},
+{
+"AffixTypeDesc": "Medium Talent",
+"AffixDesc": "<p>+16</p> Dexterity",
+"AffixSourceDesc": "Goddess of Hunting"
+},
+{
+"AffixTypeDesc": "Medium Talent",
+"AffixDesc": "<p>+40</p>% Attack Critical Strike Rating",
+"AffixSourceDesc": "Goddess of Hunting"
+},
+{
+"AffixTypeDesc": "Corrosion Base Affix",
+"AffixDesc": "<p>+5</p>% Movement Speed",
+"AffixSourceDesc": "Spirit Ring"
+},
+{
+"AffixTypeDesc": "Corrosion Base Affix",
+"AffixDesc": "<p>+(15-25)</p>% Max Life",
+"AffixSourceDesc": "Spirit Ring"
+},
+{
+"AffixTypeDesc": "Ultimate Suffix",
+"AffixDesc": "<p>+(9-12)</p>% <e id=120>Elemental</e> Resistance",
+"AffixSourceDesc": "Spirit Ring"
+},
+{
+"AffixTypeDesc": "Ultimate Suffix",
+"AffixDesc": "<p>+(9-12)</p>% Erosion Resistance",
+"AffixSourceDesc": "Spirit Ring"
+},
+{
+"AffixTypeDesc": "Ultimate Suffix",
+"AffixDesc": "<p>+(30-34)</p> to Max <e id=736>Frostbite Rating</e>",
+"AffixSourceDesc": "Spirit Ring"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(27-40)</p>% gear Attack Speed",
+"AffixSourceDesc": "Frantic Shadow"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(35-45)</p>% Attack Critical Strike Rating for this gear",
+"AffixSourceDesc": "Frantic Shadow"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<e id=136>Shadow</e> Quantity <p>+1</p>",
+"AffixSourceDesc": "Frantic Shadow"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(15-20)</p>% Cast Speed",
+"AffixSourceDesc": "Memory"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(20-25)</p>% Cast Speed",
+"AffixSourceDesc": "Shadow of Thunderlight's Eyes"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(110-150)</p>% Gear Physical Damage",
+"AffixSourceDesc": "Imploration Dagger"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(25-30)</p>% gear Attack Speed",
+"AffixSourceDesc": "Imploration Dagger"
+},
+{
+"AffixTypeDesc": "Micro Talent",
+"AffixDesc": "<p>+5</p> Dexterity",
+"AffixSourceDesc": "Goddess of Deception"
+},
+{
+"AffixTypeDesc": "Micro Talent",
+"AffixDesc": "<p>+5</p> Intelligence",
+"AffixSourceDesc": "Goddess of Deception"
+},
+{
+"AffixTypeDesc": "Micro Talent",
+"AffixDesc": "<p>+4</p>% Erosion Resistance",
+"AffixSourceDesc": "Shadowmaster"
+},
+{
+"AffixTypeDesc": "Micro Talent",
+"AffixDesc": "<p>+1.5</p>% <e id=130>Sealed Mana</e> Compensation",
+"AffixSourceDesc": "Lich"
+},
+{
+"AffixTypeDesc": "Medium Talent",
+"AffixDesc": "<p>+10</p>% Critical Strike Damage",
+"AffixSourceDesc": "Goddess of Deception"
+},
+{
+"AffixTypeDesc": "Medium Talent",
+"AffixDesc": "<p>+10</p> Dexterity",
+"AffixSourceDesc": "Goddess of Deception"
+},
+{
+"AffixTypeDesc": "Medium Talent",
+"AffixDesc": "<p>+10</p> Intelligence",
+"AffixSourceDesc": "Goddess of Deception"
+},
+{
+"AffixTypeDesc": "Medium Talent",
+"AffixDesc": "<p>+3</p>% <e id=130>Sealed Mana</e> Compensation",
+"AffixSourceDesc": "Lich"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+165</p> Max Life",
+"AffixSourceDesc": "Phantasm"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(600-700)</p> gear Energy Shield",
+"AffixSourceDesc": "Evil Heart Armor"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(6-12)</p>% Elemental Resistance",
+"AffixSourceDesc": "Trinity"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(4-8)</p>% Max <e id=120>Elemental</e> <e id=502>Resistance</e>",
+"AffixSourceDesc": "Trinity"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(60-90)</p> Dexterity",
+"AffixSourceDesc": "Ralph's Burial"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(10-12)</p>% <e id=120>Elemental</e> Resistance",
+"AffixSourceDesc": "Royal Cycle"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(12-16)</p>% <e id=120>Elemental</e> Resistance",
+"AffixSourceDesc": "Double Rainbow"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(12-14)</p> to Max <e id=736>Frostbite Rating</e>",
+"AffixSourceDesc": "Ice Pulse"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(7-10)</p>% additional damage",
+"AffixSourceDesc": "Ice Pulse"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(60-70)</p>% gear Energy Shield",
+"AffixSourceDesc": "Hand of Malice"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(210-250)</p>% Critical Strike Rating",
+"AffixSourceDesc": "Hand of Malice"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(306-340)</p> gear Energy Shield",
+"AffixSourceDesc": "Miniature Void Sea"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(544-680)</p> gear Energy Shield",
+"AffixSourceDesc": "Archmage's Hands"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(180-240)</p> Intelligence",
+"AffixSourceDesc": "Tyrant's Iron Fist"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(12-16)</p>% Elemental Resistance",
+"AffixSourceDesc": "Grasp of Truth"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(100-108)</p> Attack and Spell Critical Strike Rating",
+"AffixSourceDesc": "Aeterna Martyr"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(130-160)</p> gear Energy Shield",
+"AffixSourceDesc": "Vow's Grasp"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(442-527)</p> gear Energy Shield",
+"AffixSourceDesc": "Israfel's Laws"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+1</p> to Max <e id=716>Agility Blessing</e> Stacks",
+"AffixSourceDesc": "Providential Grace"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(5-10)</p>% additional damage",
+"AffixSourceDesc": "Providential Grace"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(16-20)</p>% Elemental Resistance",
+"AffixSourceDesc": "Providential Grace"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(360-400)</p> gear Energy Shield",
+"AffixSourceDesc": "Sage's Insight"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+2000</p> Max Energy Shield",
+"AffixSourceDesc": "Illusory Chimera"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+1500</p> Max Life",
+"AffixSourceDesc": "Illusory Chimera"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+1</p> to Max <e id=716>Agility Blessing</e> Stacks",
+"AffixSourceDesc": "Illusory Chimera"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(51-60)</p>% Movement Speed",
+"AffixSourceDesc": "Illusory Chimera"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+60</p>% gear Attack Speed",
+"AffixSourceDesc": "End Night Banquet"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(140-160)</p>% Gear Physical Damage",
+"AffixSourceDesc": "Ominous Gift"
+},
+{
+"AffixTypeDesc": "Micro Talent",
+"AffixDesc": "<p>+3</p>% Cast Speed",
+"AffixSourceDesc": "Goddess of Knowledge"
+},
+{
+"AffixTypeDesc": "Micro Talent",
+"AffixDesc": "<p>+8</p> Intelligence",
+"AffixSourceDesc": "Goddess of Knowledge"
+},
+{
+"AffixTypeDesc": "Micro Talent",
+"AffixDesc": "<p>+75</p> Max Energy Shield",
+"AffixSourceDesc": "Magister"
+},
+{
+"AffixTypeDesc": "Micro Talent",
+"AffixDesc": "<p>+2</p> to Max <e id=736>Frostbite Rating</e>",
+"AffixSourceDesc": "Prophet"
+},
+{
+"AffixTypeDesc": "Medium Talent",
+"AffixDesc": "<p>+6</p>% Cast Speed",
+"AffixSourceDesc": "Goddess of Knowledge"
+},
+{
+"AffixTypeDesc": "Medium Talent",
+"AffixDesc": "<p>+16</p> Intelligence",
+"AffixSourceDesc": "Goddess of Knowledge"
+},
+{
+"AffixTypeDesc": "Medium Talent",
+"AffixDesc": "<p>+5</p> to Max <e id=736>Frostbite Rating</e>",
+"AffixSourceDesc": "Prophet"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(150-200)</p>% Gear Physical Damage",
+"AffixSourceDesc": "Plain Echo"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(30-40)</p>% gear Attack Speed",
+"AffixSourceDesc": "Plain Echo"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(17-22)</p>% gear Attack Speed",
+"AffixSourceDesc": "Ralph's Ambition"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(12-15)</p>% gear Attack Speed",
+"AffixSourceDesc": "Dumb Voice"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(15-20)</p>% Attack Critical Strike Rating for this gear",
+"AffixSourceDesc": "Dumb Voice"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+45</p>% Gear Physical Damage",
+"AffixSourceDesc": "Dumb Voice"
+},
+{
+"AffixTypeDesc": "Ultimate Pre-fix",
+"AffixDesc": "<p>+10</p>% additional damage",
+"AffixSourceDesc": "Crossbow"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+(6-8)</p>% additional damage",
+"AffixSourceDesc": "STR Shield"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+(35-40)</p> Dexterity",
+"AffixSourceDesc": "STR Shield"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+(35-40)</p> Intelligence",
+"AffixSourceDesc": "STR Shield"
+},
+{
+"AffixTypeDesc": "Corrosion Base Affix",
+"AffixDesc": "<p>+(5-8)</p>% <e id=501>Block Ratio</e>",
+"AffixSourceDesc": "STR Shield"
+},
+{
+"AffixTypeDesc": "Corrosion Base Affix",
+"AffixDesc": "<p>+(3-5)</p>% Max Life",
+"AffixSourceDesc": "STR Shield"
+},
+{
+"AffixTypeDesc": "Basic Pre-fix",
+"AffixDesc": "<p>+(232-330)</p> Max Life",
+"AffixSourceDesc": "STR Shield"
+},
+{
+"AffixTypeDesc": "Advanced Pre-fix",
+"AffixDesc": "<p>+(18-24)</p>% Max Life",
+"AffixSourceDesc": "STR Shield"
+},
+{
+"AffixTypeDesc": "Advanced Pre-fix",
+"AffixDesc": "<p>+(12-15)</p>% <e id=501>Block Ratio</e>",
+"AffixSourceDesc": "STR Shield"
+},
+{
+"AffixTypeDesc": "Basic Pre-fix",
+"AffixDesc": "<p>+(77-108)</p>% damage",
+"AffixSourceDesc": "STR Shield"
+},
+{
+"AffixTypeDesc": "Ultimate Pre-fix",
+"AffixDesc": "<p>+(19-25)</p>% Armor DMG Mitigation Penetration",
+"AffixSourceDesc": "STR Shield"
+},
+{
+"AffixTypeDesc": "Basic Suffix",
+"AffixDesc": "<p>+(29-40)</p>% Fire Resistance",
+"AffixSourceDesc": "STR Shield"
+},
+{
+"AffixTypeDesc": "Basic Suffix",
+"AffixDesc": "<p>+(29-40)</p>% Lightning Resistance",
+"AffixSourceDesc": "STR Shield"
+},
+{
+"AffixTypeDesc": "Basic Suffix",
+"AffixDesc": "<p>+(29-40)</p>% Erosion Resistance",
+"AffixSourceDesc": "STR Shield"
+},
+{
+"AffixTypeDesc": "Ultimate Suffix",
+"AffixDesc": "<p>+(7-8)</p>% Max <e id=120>Elemental</e> <e id=502>Resistance</e>",
+"AffixSourceDesc": "STR Shield"
+},
+{
+"AffixTypeDesc": "Basic Suffix",
+"AffixDesc": "<p>+(10-14)</p>% <e id=120>Elemental</e> Resistance",
+"AffixSourceDesc": "STR Shield"
+},
+{
+"AffixTypeDesc": "Intermediate Sequence",
+"AffixDesc": "<p>+8</p>% <e id=120>Elemental</e> Resistance",
+"AffixSourceDesc": "STR Shield"
+},
+{
+"AffixTypeDesc": "Intermediate Sequence",
+"AffixDesc": "<p>+10</p>% Movement Speed",
+"AffixSourceDesc": "STR Shield"
+},
+{
+"AffixTypeDesc": "Intermediate Sequence",
+"AffixDesc": "<p>+80</p>% Critical Strike Rating",
+"AffixSourceDesc": "STR Shield"
+},
+{
+"AffixTypeDesc": "Intermediate Sequence",
+"AffixDesc": "<p>+40</p>% Critical Strike Damage",
+"AffixSourceDesc": "STR Shield"
+},
+{
+"AffixTypeDesc": "Basic Pre-fix",
+"AffixDesc": "<p>+(369-525)</p> Max Energy Shield",
+"AffixSourceDesc": "Scepter"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(60-70)</p> Intelligence",
+"AffixSourceDesc": "Silent Aria"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+100</p>% Critical Strike Rating",
+"AffixSourceDesc": "Silent Aria"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(135-160)</p>% Critical Strike Rating",
+"AffixSourceDesc": "Silent Aria"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(50-52)</p>% Lightning Resistance",
+"AffixSourceDesc": "Electricity Amplifier"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(1000-2000)</p>% Attack Critical Strike Rating for this gear",
+"AffixSourceDesc": "Incorrect Arbitration"
+},
+{
+"AffixTypeDesc": "Micro Talent",
+"AffixDesc": "<p>+8</p>% Critical Strike Damage",
+"AffixSourceDesc": "God of War"
+},
+{
+"AffixTypeDesc": "Micro Talent",
+"AffixDesc": "<p>+9</p>% Melee Damage",
+"AffixSourceDesc": "Ronin"
+},
+{
+"AffixTypeDesc": "Micro Talent",
+"AffixDesc": "<p>+6</p> Dexterity",
+"AffixSourceDesc": "Ronin"
+},
+{
+"AffixTypeDesc": "Micro Talent",
+"AffixDesc": "<p>+18</p>% Melee Damage",
+"AffixSourceDesc": "Ronin"
+},
+{
+"AffixTypeDesc": "Micro Talent",
+"AffixDesc": "<p>+7.5</p>% Critical Strike Damage",
+"AffixSourceDesc": "Ranger"
+},
+{
+"AffixTypeDesc": "Micro Talent",
+"AffixDesc": "<p>+6</p>% damage",
+"AffixSourceDesc": "Sentinel"
+},
+{
+"AffixTypeDesc": "Medium Talent",
+"AffixDesc": "<p>+25</p>% Critical Strike Rating",
+"AffixSourceDesc": "God of War"
+},
+{
+"AffixTypeDesc": "Medium Talent",
+"AffixDesc": "<p>+16</p>% Critical Strike Damage",
+"AffixSourceDesc": "God of War"
+},
+{
+"AffixTypeDesc": "Medium Talent",
+"AffixDesc": "<p>+12</p>% damage",
+"AffixSourceDesc": "Sentinel"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+20</p>% <e id=501>Block Ratio</e>",
+"AffixSourceDesc": "Vorax Limb: Chest"
+},
+{
+"AffixTypeDesc": "Base Affix",
+"AffixDesc": "<p>+100</p>% Critical Strike Damage Mitigation",
+"AffixSourceDesc": "Vorax Limb: Chest"
+},
+{
+"AffixTypeDesc": "Basic Pre-fix",
+"AffixDesc": "<p>+(17-21)</p>% Max Life",
+"AffixSourceDesc": "Vorax Limb: Chest"
+},
+{
+"AffixTypeDesc": "Ultimate Pre-fix",
+"AffixDesc": "<p>+(21-26)</p>% additional Armor",
+"AffixSourceDesc": "Vorax Limb: Chest"
+},
+{
+"AffixTypeDesc": "Basic Pre-fix",
+"AffixDesc": "<p>+(401-520)</p> gear Energy Shield",
+"AffixSourceDesc": "Vorax Limb: Chest"
+},
+{
+"AffixTypeDesc": "Advanced Suffix",
+"AffixDesc": "<p>+(11-13)</p>% <e id=120>Elemental</e> Resistance",
+"AffixSourceDesc": "Vorax Limb: Chest"
+},
+{
+"AffixTypeDesc": "Ultimate Suffix",
+"AffixDesc": "<p>+(136-176)</p> Attack and Spell Critical Strike Rating",
+"AffixSourceDesc": "Vorax Limb: Chest"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+70</p>% <e id=720>Barrier</e> Shield",
+"AffixSourceDesc": "Unbreakable Armor"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+24</p>% Max Life",
+"AffixSourceDesc": "Dragon Breath Armor"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(600-800)</p> Max Life",
+"AffixSourceDesc": "Crimson King"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(25-30)</p>% Erosion Resistance",
+"AffixSourceDesc": "Kingly Armor"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+176</p> Max Life",
+"AffixSourceDesc": "Vestment of Song"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+245</p> Max Energy Shield",
+"AffixSourceDesc": "Vestment of Song"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(250-350)</p> gear Energy Shield",
+"AffixSourceDesc": "Undying Faith"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(23-27)</p>% <e id=130>Sealed Mana</e> Compensation",
+"AffixSourceDesc": "Undying Faith"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(544-578)</p> gear Energy Shield",
+"AffixSourceDesc": "Endless Fortress"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(80-90)</p>% Max Life",
+"AffixSourceDesc": "Martyr's Staff"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(1450-1650)</p> Max Energy Shield",
+"AffixSourceDesc": "Corrupted Bulwark"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(100-120)</p> Max Life",
+"AffixSourceDesc": "Void Embankment"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(100-120)</p> Max Energy Shield",
+"AffixSourceDesc": "Void Embankment"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(100-130)</p> Max Life",
+"AffixSourceDesc": "Heavyware"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(280-320)</p> gear Energy Shield",
+"AffixSourceDesc": "Stellar Vestment of Eminence"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(8-10)</p>% <e id=120>Elemental</e> Resistance",
+"AffixSourceDesc": "Stellar Vestment of Eminence"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+442</p> gear Energy Shield",
+"AffixSourceDesc": "Twilight Vestment"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(5-7)</p>% <e id=120>Elemental</e> Resistance",
+"AffixSourceDesc": "Twilight Vestment"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(132-154)</p> Max Life",
+"AffixSourceDesc": "Devouring Tide"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(352-396)</p> Max Life",
+"AffixSourceDesc": "Arrival of the Polar Night"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(65-70)</p>% Critical Strike Damage Mitigation",
+"AffixSourceDesc": "Mere Eternity"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(272-340)</p> gear Energy Shield",
+"AffixSourceDesc": "Israfel's Sorrow"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(10-12)</p>% Movement Speed",
+"AffixSourceDesc": "Agony's Embrace"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(110-130)</p> Max Life",
+"AffixSourceDesc": "Furious Man's Body"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(90-120)</p> Max Life",
+"AffixSourceDesc": "Genius Battlegear"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+100</p>% Critical Strike Damage",
+"AffixSourceDesc": "Genius Battlegear"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(180-250)</p> Max Life",
+"AffixSourceDesc": "Imperious Verdict"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(180-250)</p> Max Energy Shield",
+"AffixSourceDesc": "Imperious Verdict"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(200-250)</p> Max Life",
+"AffixSourceDesc": "Varagon's Lament"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(40-50)</p> to Max <e id=736>Frostbite Rating</e>",
+"AffixSourceDesc": "Varagon's Lament"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+5</p>% Max Life",
+"AffixSourceDesc": "Futile Tradeoff"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<e id=10170>Wield My Sword</e>",
+"AffixSourceDesc": "Silent Avowal"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(12-15)</p>% <e id=501>Block Ratio</e>",
+"AffixSourceDesc": "Silent Avowal"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<e id=10171>Absolve My Sin</e>",
+"AffixSourceDesc": "Silent Avowal"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(6-9)</p>% Max <e id=120>Elemental</e> <e id=502>Resistance</e>",
+"AffixSourceDesc": "The Three Saints"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(9-12)</p>% Elemental Resistance",
+"AffixSourceDesc": "The Three Saints"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(20-24)</p>% Elemental Resistance",
+"AffixSourceDesc": "Uros's Bond"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(450-470)</p> gear Energy Shield",
+"AffixSourceDesc": "Shattered Moonlight"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+1</p> to Max <e id=716>Agility Blessing</e> Stacks",
+"AffixSourceDesc": "Gauze of Phantom Sin"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+10</p>% additional damage",
+"AffixSourceDesc": "Gauze of Phantom Sin"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(400-450)</p> gear Energy Shield",
+"AffixSourceDesc": "Iced Drinker's Cage"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+20</p> to Max <e id=736>Frostbite Rating</e>",
+"AffixSourceDesc": "Iced Drinker's Cage"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(35-45)</p>% Attack Critical Strike Rating for this gear",
+"AffixSourceDesc": "Thunder Branch"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(13-16)</p>% gear Attack Speed",
+"AffixSourceDesc": "Oathkeeper"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(150-180)</p>% Gear Physical Damage",
+"AffixSourceDesc": "Fleeting Regret"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(25-35)</p>% gear Attack Speed",
+"AffixSourceDesc": "Farewell Desire"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(45-50)</p>% Attack Critical Strike Rating for this gear",
+"AffixSourceDesc": "Farewell Desire"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(150-200)</p>% Gear Physical Damage",
+"AffixSourceDesc": "Farewell Desire"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+10</p> Max Life",
+"AffixSourceDesc": "Omniscient Prototype"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+1</p> Max Life",
+"AffixSourceDesc": "Omniscient Prototype"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(30-40)</p>% Erosion Resistance",
+"AffixSourceDesc": "Ruinous Star"
+},
+{
+"AffixTypeDesc": "Basic Pre-fix",
+"AffixDesc": "<p>+(281-400)</p> gear Energy Shield",
+"AffixSourceDesc": "INT Chest Armor"
+},
+{
+"AffixTypeDesc": "Ultimate Suffix",
+"AffixDesc": "<p>+(96-135)</p> Attack and Spell Critical Strike Rating",
+"AffixSourceDesc": "INT Chest Armor"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(80-90)</p>% Movement Speed",
+"AffixSourceDesc": "Shadow Dance"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(50-70)</p>% Movement Speed",
+"AffixSourceDesc": "Shadow Dance"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(60-70)</p> Max Life",
+"AffixSourceDesc": "Air Treaders"
+},
+{
+"AffixTypeDesc": "Basic Pre-fix",
+"AffixDesc": "<p>+(239-340)</p> Max Energy Shield",
+"AffixSourceDesc": "INT Shield"
+},
+{
+"AffixTypeDesc": "Ultimate Pre-fix",
+"AffixDesc": "<p>+(15-20)</p>% Elemental and Erosion Resistance Penetration",
+"AffixSourceDesc": "Ring"
+},
+{
+"AffixTypeDesc": "Ultimate Pre-fix",
+"AffixDesc": "<p>+(13-17)</p>% Armor DMG Mitigation Penetration",
+"AffixSourceDesc": "Ring"
+},
+{
+"AffixTypeDesc": "Ultimate Suffix",
+"AffixDesc": "<p>+(18-23)</p>% additional damage for <e id=111>Main-Hand Weapons</e>",
+"AffixSourceDesc": "Ring"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(160-250)</p>% Gear Physical Damage",
+"AffixSourceDesc": "Misube's Refusal"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(18-20)</p> to Max <e id=736>Frostbite Rating</e>",
+"AffixSourceDesc": "Frozen Will"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(35-45)</p>% gear Attack Speed",
+"AffixSourceDesc": "Frozen Will"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(160-180)</p>% Gear Physical Damage",
+"AffixSourceDesc": "Steel Stagnation"
+},
+{
+"AffixTypeDesc": "Soul Candle Positive Affix",
+"AffixDesc": "<p>+(52-56)</p>% <e id=136>Shadow</e> Damage",
+"AffixSourceDesc": "Soul Candle"
+},
+{
+"AffixTypeDesc": "Soul Candle Positive Affix",
+"AffixDesc": "<p>+(44-48)</p>% damage",
+"AffixSourceDesc": "Soul Candle"
+},
+{
+"AffixTypeDesc": "Soul Candle Positive Affix",
+"AffixDesc": "<p>+10</p>% Elemental Resistance",
+"AffixSourceDesc": "Soul Candle"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(300-400)</p>% Gear Physical Damage",
+"AffixSourceDesc": "Cursed Flame"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(200-400)</p>% Gear Physical Damage",
+"AffixSourceDesc": "Circular Clearing"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(45-50)</p>% Attack Critical Strike Rating for this gear",
+"AffixSourceDesc": "Circular Clearing"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(40-60)</p>% Gear Physical Damage",
+"AffixSourceDesc": "Shamed"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+1</p>% Attack Critical Strike Rating for this gear",
+"AffixSourceDesc": "Shamed"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(80-90)</p>% Gear Physical Damage",
+"AffixSourceDesc": "Crosser"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(35-45)</p>% gear Attack Speed",
+"AffixSourceDesc": "Harbinger's Reversed Plumes"
+},
+{
+"AffixTypeDesc": "Micro Talent",
+"AffixDesc": "<p>+8</p>% <e id=720>Barrier</e> Shield",
+"AffixSourceDesc": "God of Machines"
+},
+{
+"AffixTypeDesc": "Micro Talent",
+"AffixDesc": "<p>+7</p>% <e id=720>Barrier</e> Shield",
+"AffixSourceDesc": "Artisan"
+},
+{
+"AffixTypeDesc": "Medium Talent",
+"AffixDesc": "<p>+16</p>% <e id=720>Barrier</e> Shield",
+"AffixSourceDesc": "God of Machines"
+},
+{
+"AffixTypeDesc": "Medium Talent",
+"AffixDesc": "<p>+4</p>% <e id=120>Elemental</e> Resistance",
+"AffixSourceDesc": "Steel Vanguard"
+},
+{
+"AffixTypeDesc": "Medium Talent",
+"AffixDesc": "<p>+14</p>% <e id=720>Barrier</e> Shield",
+"AffixSourceDesc": "Artisan"
+},
+{
+"AffixTypeDesc": "Legendary Medium Talent",
+"AffixDesc": "<p>+40</p>% <e id=720>Barrier</e> Shield",
+"AffixSourceDesc": "Artisan"
+},
+{
+"AffixTypeDesc": "Basic Pre-fix",
+"AffixDesc": "<p>+(12-16)</p>% Max Life",
+"AffixSourceDesc": "DEX Chest Armor"
+},
+{
+"AffixTypeDesc": "Basic Suffix",
+"AffixDesc": "<p>+(111-156)</p>% Critical Strike Rating",
+"AffixSourceDesc": "Vorax Limb: Hands"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(300-330)</p> Max Life",
+"AffixSourceDesc": "Mortal's Reverie"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(188-199)</p> Dexterity",
+"AffixSourceDesc": "I Am Truth"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(188-199)</p> Intelligence",
+"AffixSourceDesc": "I Am Truth"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(108-126)</p> Max Life",
+"AffixSourceDesc": "Broken Dream"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(18-21)</p> to Max <e id=736>Frostbite Rating</e>",
+"AffixSourceDesc": "Broken Dream"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(286-352)</p> Max Life",
+"AffixSourceDesc": "Clarity"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(95-110)</p> Attack and Spell Critical Strike Rating",
+"AffixSourceDesc": "Realm Beyond Reach"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(12-15)</p>% <e id=120>Elemental</e> Resistance",
+"AffixSourceDesc": "Realm Beyond Reach"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(85-100)</p>% damage",
+"AffixSourceDesc": "Realm Beyond Reach"
+},
+{
+"AffixTypeDesc": "Medium Nether King Talent Node",
+"AffixDesc": "<p>+7</p>% Fire Resistance",
+"AffixSourceDesc": "Nether King"
+},
+{
+"AffixTypeDesc": "Medium Nether King Talent Node",
+"AffixDesc": "<p>+7</p>% Lightning Resistance",
+"AffixSourceDesc": "Nether King"
+},
+{
+"AffixTypeDesc": "Medium Nether King Talent Node",
+"AffixDesc": "<p>+7</p>% Erosion Resistance",
+"AffixSourceDesc": "Nether King"
+},
+{
+"AffixTypeDesc": "Legendary Medium Nether King Talent Node",
+"AffixDesc": "<p>+8</p>% Movement Speed",
+"AffixSourceDesc": "Nether King"
+},
+{
+"AffixTypeDesc": "Legendary Medium Nether King Talent Node",
+"AffixDesc": "<p>+40</p> Dexterity",
+"AffixSourceDesc": "Nether King"
+},
+{
+"AffixTypeDesc": "Legendary Medium Nether King Talent Node",
+"AffixDesc": "<p>+40</p> Intelligence",
+"AffixSourceDesc": "Nether King"
+},
+{
+"AffixTypeDesc": "Ultimate Nether King Talent Node",
+"AffixDesc": "<p>+80</p> Attack and Spell Critical Strike Rating",
+"AffixSourceDesc": "Nether King"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(154-176)</p> Max Life",
+"AffixSourceDesc": "Shield of Judgment"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+298</p> Max Life",
+"AffixSourceDesc": "Heavy Soul"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+10</p>% Movement Speed",
+"AffixSourceDesc": "Heavy Soul"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(276-298)</p> Max Life",
+"AffixSourceDesc": "Last Stand"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(263-280)</p> Max Energy Shield",
+"AffixSourceDesc": "Last Stand"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(16-20)</p>% gear Attack Speed",
+"AffixSourceDesc": "Frozen Sight"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+10</p> to Max <e id=736>Frostbite Rating</e>",
+"AffixSourceDesc": "Frozen Sight"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(150-200)</p>% Gear Physical Damage",
+"AffixSourceDesc": "Gravel"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(40-45)</p>% gear Attack Speed",
+"AffixSourceDesc": "Gravel"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(120-160)</p>% Attack Critical Strike Rating",
+"AffixSourceDesc": "Severed Wrist"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(20-35)</p>% additional damage for <e id=111>Main-Hand Weapons</e>",
+"AffixSourceDesc": "Severed Wrist"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(40-50)</p>% gear Attack Speed",
+"AffixSourceDesc": "Buzzing"
+},
+{
+"AffixTypeDesc": "Ultimate Pre-fix",
+"AffixDesc": "<p>+(15-20)</p>% additional Armor",
+"AffixSourceDesc": "STR Chest Armor"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(300-330)</p> Max Life",
+"AffixSourceDesc": "Legendary Soldier Spectacles"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(21-25)</p>% Elemental Resistance",
+"AffixSourceDesc": "Machine Lord"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(130-160)</p> Dexterity",
+"AffixSourceDesc": "Legless Bird's Lament"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(20-22)</p>% Lightning Resistance",
+"AffixSourceDesc": "Ralph's Footsteps"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<p>+(60-90)</p> Dexterity",
+"AffixSourceDesc": "Ralph's Journey"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<e id=10164>Conspire</e>",
+"AffixSourceDesc": "Demons' Touch"
+},
+{
+"AffixTypeDesc": "Legendary affix",
+"AffixDesc": "<e id=10164>Conspire</e>\n<p>+(15-20)</p>% additional Base Damage for <e id=112>Off-Hand Weapons</e>",
+"AffixSourceDesc": "Demons' Touch"
+}
+]
+}
+}

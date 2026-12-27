@@ -1,0 +1,25 @@
+-- The friends board. No emails, no passwords, no addresses: a name you picked, and what you chose to show.
+CREATE TABLE IF NOT EXISTS groups (
+  id TEXT PRIMARY KEY, name TEXT NOT NULL, invite TEXT NOT NULL UNIQUE, made INTEGER NOT NULL, used INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS members (
+  id TEXT PRIMARY KEY, grp TEXT NOT NULL REFERENCES groups(id) ON DELETE CASCADE, name TEXT NOT NULL,
+  key TEXT NOT NULL UNIQUE, maker INTEGER NOT NULL DEFAULT 0, hidden INTEGER NOT NULL DEFAULT 0,
+  joined INTEGER NOT NULL, seen INTEGER NOT NULL, playing TEXT, season INTEGER
+);
+CREATE INDEX IF NOT EXISTS members_grp ON members(grp);
+CREATE TABLE IF NOT EXISTS days (
+  member TEXT NOT NULL REFERENCES members(id) ON DELETE CASCADE, day TEXT NOT NULL, fe REAL NOT NULL, lucky TEXT, lucky_fe REAL,
+  PRIMARY KEY (member, day)
+);
+CREATE TABLE IF NOT EXISTS builds (
+  id TEXT PRIMARY KEY, member TEXT NOT NULL REFERENCES members(id) ON DELETE CASCADE, name TEXT NOT NULL, hero TEXT NOT NULL,
+  data TEXT NOT NULL, made INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS builds_member ON builds(member);
+CREATE TABLE IF NOT EXISTS checks (
+  grp TEXT NOT NULL REFERENCES groups(id) ON DELETE CASCADE, season INTEGER NOT NULL, item INTEGER NOT NULL,
+  member TEXT NOT NULL REFERENCES members(id) ON DELETE CASCADE, price REAL NOT NULL, at INTEGER NOT NULL,
+  PRIMARY KEY (grp, season, item)
+) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS checks_member ON checks(member);

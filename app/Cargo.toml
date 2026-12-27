@@ -1,0 +1,27 @@
+[package]
+name = "hideout"
+description = "A companion app for Torchlight: Infinite, made for friends"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+hideout-core = { path = "../crates/core" }
+hideout-engine = { path = "../crates/engine" }
+hideout-sight = { path = "../crates/sight" }
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-single-instance = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-updater = { version = "2", default-features = false, features = ["native-tls"] }
+serde.workspace = true
+serde_json.workspace = true
+parking_lot.workspace = true
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]

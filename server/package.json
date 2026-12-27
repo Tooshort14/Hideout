@@ -1,0 +1,17 @@
+{
+  "name": "hideout-friends",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "start": "node board.js 4690",
+    "check": "cf deploy --dry-run",
+    "deploy": "cf deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.2.3",
+    "cf": "^1.4.0",
+    "miniflare": "^5.20261217.1",
+    "vite": "^8.4.6"
+  }
+}

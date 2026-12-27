@@ -1,0 +1,826 @@
+# Item boxes of a build in the game's Pro Builds, as Windows' own reader read them: each box twice, row by row.
+# Where a row is and how tall, and where it starts, in thousandths of the box's width. The ones that end in m are
+# three quarters of the size, like on a 1080p screen. p0 to p2 is one box, scrolled further each time. gloves p1 is put
+# together: what was read of each row in the box above, where it stood in a picture of the box scrolled to its end.
+
+== helmet
+a 79 86 43 Long Night Sokcerer's
+a 167 59 43 Mask- Priceless
+a 281 45 77 Lv.100
+a 379 59 79 INT Helmet(Helmet)
+a 475 57 77 Require lv 82
+a 564 57 79 Energy 61
+a 781 62 75 929 Max Energy Shield
+a 937 45 164 +5% Max Elemental Resistance
+a 1093 46 162 +24% Seated Mana
+a 1179 59 162 Compensation
+a 1280 61 162 +385 gear Energy Shield
+a 1383 59 162 +75% gear Energy Shield
+a 1485 59 162 +11 Support Skill Level
+a 1581 45 162 +30% Fire Resistance
+a 1689 61 162 +34% Lightning Resistance
+b 78 89 42 Long Night Sokcerer's
+b 168 60 43 Mask- Priceless
+b 282 45 77 Lv.100
+b 379 60 77 INT Helmet(Helmet)
+b 475 57 77 Require lv 82
+b 565 58 77 Energy 61
+b 780 63 75 929 Max Energy Shield
+b 936 46 163 +5% Max Elemental Resistance
+b 1092 46 163 +240/0 Sealed Mana
+b 1179 58 163 Compensation
+b 1281 62 162 +385 gear Energy Shield
+b 1382 60 163 +75% gear Energy Shield
+b 1486 60 162 +11 Support Skill Level
+b 1582 46 162 +30% Fire Resistance
+b 1689 61 162 +34% Lightning Resistance
+== helmet m
+a 78 84 41 Long Night Sokcerer's
+a 165 59 41 Mask- Priceless
+a 279 45 75 Lv.100
+a 377 57 75 INT Helmet(Helmet)
+a 472 55 75 Require tv 82
+a 562 55 77 Energy 61
+a 779 62 75 929 Max Energy Shield
+a 934 46 162 +5% Max Elemental Resistance
+a 1091 46 161 +24% Sealed Mana
+a 1176 59 161 Compensation
+a 1278 62 161 +385 gear Energy Shield
+a 1380 61 161 +75% gear Energy Shield
+a 1483 59 161 +11 Support Skill Level
+a 1579 46 161 +30% Fire Resistance
+a 1687 59 161 +34% Lightning Resistance
+b 77 87 40 Long Night Sokcerer's
+b 165 58 40 Mask- Priceless
+b 280 48 75 Lv.100
+b 376 60 75 INT Helmet(HeImet)
+b 472 58 75 Require tv 82
+b 562 57 76 Energy 61
+b 779 64 74 929 Max Energy Shield
+b 935 48 162 +5% Max Elemental Resistance
+b 1090 48 161 +24% Seated Mana
+b 1176 60 161 Compensation
+b 1278 63 161 +385 gear Energy Shield
+b 1380 61 161 +75% gear Energy Shield
+b 1483 61 161 +11 Support Skill Level
+b 1579 48 161 +30% Fire Resistance
+b 1686 61 161 +34% Lightning Resistance
+== chest
+a 88 68 34 Vorax Limb: Chest
+a 209 46 75 Lv.90
+a 304 59 70 Vorax Gear(Chest)
+a 492 59 75 Energy 122
+a 698 54 77 • +20% Block Ratio
+a 865 59 159 +75% Critical Strike Damage
+a 945 57 162 Mitigation
+a 1046 57 159 +76 Dexterity
+a 1142 48 159 +9% Sealed Mana
+a 1229 57 159 Compensation
+a 1320 75 161 Silent Avowal:AKsolve My Sin
+a 1423 75 159 Silent Avowal:Wiéld My. Sword
+a 1532 57 159 +133 Attack and Spell Critical
+a 1615 59 159 Strike Rating
+a 1807 57 79 Graftable: Organs with Glovess
+b 87 69 33 Vorax Limb: Chest
+b 208 48 74 Lv.90
+b 305 62 68 Vorax Gear(Chest)
+b 492 58 74 Energy 122
+b 699 52 77 ee +20% Block Ratio
+b 864 60 158 +75% Critical Strike Damage
+b 945 58 162 Mitigation
+b 1047 58 158 +76 Dexterity
+b 1141 49 160 +9% Sealed Mana
+b 1228 58 160 Compensation
+b 1328 58 160 Silent Avowal:Absolve My Sin
+b 1430 61 160 Silent Avowal:Wield My Sword
+b 1532 60 160 +133 Attack and Spell Critical
+b 1614 60 160 Strike Rating
+b 1807 60 77 Graftable: Organs with Glovess
+== chest m
+a 89 68 34 Vorax Limb: Chest
+a 212 45 75 Lv.90
+a 308 55 70 Vorax Gear(Chest)
+a 494 55 75 Energy 122
+a 709 57 161 +20% Plock RatiQ
+a 867 59 159 +75% Critical Strike Damage
+a 947 59 161 Mitigation
+a 1046 64 77 • +76 Dexterity
+a 1148 54 159 +9% Sealed Mana
+a 1230 57 159 Compensation
+a 1323 75 161 Silént Avowal:AKsotve My Sin
+a 1433 55 159 Silent Avowal:WteId My Sword
+a 1534 57 159 +133 Attack and Spell Critical
+a 1618 61 159 Strike Rating
+a 1810 59 77 Graftable: Organs with Gloves&
+b 89 69 33 Vorax Limb: Chest
+b 211 46 74 Lv.90
+b 308 58 68 Vorax Gear(Chest)
+b 493 58 75 Energy 122
+b 701 52 77 • +20% Block Ratio
+b 867 60 158 +75% Critical Strike Damage
+b 947 61 161 Mitigation
+b 1049 60 158 +76 Dexterity
+b 1149 55 158 +9% Seated Mana
+b 1230 60 158 Compensation
+b 1328 61 75 • Silent Avowat:Absotve My Sin
+b 1432 60 160 Silent Avowat:Wield My Sword
+b 1535 60 158 +133 Attack and Spell Critical
+b 1617 61 160 Strike Rating
+b 1810 60 76 Graftable: Organs with Gloves,
+== necklace
+a 96 88 41 Broken Sun Ring
+a 209 46 75 Lv.86
+a 305 57 75 Necklace(Neck)
+a 400 57 73 Require lv 58
+a 594 45 75 Corroded
+a 747 59 71 +8 Dexterity
+a 897 48 159 +244 Max Life
+a 999 45 161 +20% Elemental Resistance
+a 1102 46 161 +54% additional Shadow
+a 1188 55 162 Damage
+a 1289 61 161 Solar Ring
+a 1483 59 75 A bunch of neatly cut flames.
+a 1579 61 80 Legend has it that they are parts
+a 1668 46 77 of the Fire Lord.
+b 96 89 40 Broken Sun Ring
+b 208 48 73 Lv.86
+b 306 60 74 Necklace(Neck)
+b 400 60 73 Require lv 58
+b 594 45 74 Corroded
+b 747 61 70 +8 Dexterity
+b 898 49 158 +244 Max Life
+b 999 48 160 +20% Elemental Resistance
+b 1102 49 160 +54% additional Shadow
+b 1189 56 162 Damage
+b 1289 60 160 Solar Ring
+b 1482 60 75 A bunch of neatly cut flames.
+b 1578 61 80 Legend has it that they are parts
+b 1668 46 77 of the Fire Lord.
+== necklace m
+a 95 86 43 Broken Sun Ring
+a 303 55 75 Necklace(Neck)
+a 398 54 75 Require tv 58
+a 591 43 77 Corroded
+a 746 59 73 +8 Dexterity
+a 896 48 161 +244 Max Life
+a 995 50 79 • +20% Elemental Resistance
+a 1099 48 162 +54% additional Shadow
+a 1186 57 164 Damage
+a 1288 61 162 Solar Ring
+a 1480 61 77 A bunch of neatly cut flames.
+a 1576 59 82 Legend has it that they are parts
+a 1665 45 80 of the Fire Lord.
+b 93 89 42 Broken Sun Ring
+b 206 50 75 Lv.86
+b 304 60 75 Necktace(Neck)
+b 398 58 75 Require tv 58
+b 592 45 75 Corroded
+b 745 61 74 +8 Dexterity
+b 895 50 161 +244 Max Life
+b 996 48 162 +20% Elemental Resistance
+b 1102 63 77 • +54% additionalShAdQYY
+b 1186 58 164 Damage
+b 1288 61 162 Solar Ring
+b 1480 62 76 A bunch of neatly cut flames.
+b 1576 61 81 Legend has it that they are parts
+b 1665 48 80 of the Fire Lord.
+== gloves
+a 88 68 41 Demons' Touch
+a 210 45 75 Lv.89
+a 305 57 71 STR Gloves(Hands)
+a 400 57 73 Require lv 58
+a 491 57 75 Energy 61
+a 694 45 75 Corroded
+a 850 43 71 2688 Armor
+a 1010 45 162 +40% Gear Armor
+a 1096 57 161 +57% damage
+a 1175 57 161 +14% Attack Speed
+a 1254 57 161 +15% Cast Speed
+a 1403 52 75 • +207 Life
+a 1515 59 159 +27% additional Base Damage
+a 1592 55 157 for Off-Hand Weapons
+a 1696 59 161 -20% Attack Speed
+a 1797 59 159 +38% Critical Strike Rating for
+a 1867 34 259 Main—wand
+b 88 68 42 Demons' Touch
+b 209 46 74 Lv.89
+b 306 60 71 STR Gloves(Hands)
+b 400 57 73 Require lv 58
+b 492 57 74 Energy 61
+b 693 46 74 Corroded
+b 850 45 71 2688 Armor
+b 1011 45 162 +40% Gear Armor
+b 1096 60 161 +57% damage
+b 1174 58 161 +14% Attack Speed
+b 1254 58 161 +15% Cast Speed
+b 1404 51 75 • +207 MaxLife
+b 1514 60 158 +27% additional Base Damage
+b 1592 57 158 for Off-Hand Weapons
+b 1696 58 160 -20% Attack Speed
+b 1798 61 160 +38% Critical Strike Rating for
+b 1866 35 157 tho Main—Wand IA/aannn
+== gloves p1
+a 88 68 41 Demons' Touch
+a 210 45 75 Lv.89
+a 305 57 71 STR Gloves(Hands)
+a 400 57 73 Require lv 58
+a 491 57 75 Energy 61
+a 694 45 75 Corroded
+a 820 45 75 • +207 Life
+a 921 59 159 +27% additional Base Damage
+a 1004 55 157 for Off-Hand Weapons
+a 1104 59 161 -20% Attack Speed
+a 1207 59 159 +38% Critical Strike Rating for
+a 1286 57 157 the Main-Hand Weapon
+a 1389 57 161 Conspire
+a 1468 59 159 +17% additional Base Damage
+a 1546 55 157 for Off-Hand Weapons
+a 1739 59 80 Deities unseen worked through
+a 1836 59 80 their hands-compelling them to
+b 88 69 41 Demons' Touch
+b 210 46 75 Lv.89
+b 305 58 71 STR Gloves(Hands)
+b 400 58 73 Require lv 58
+b 491 58 75 Energy 61
+b 694 46 75 Corroded
+b 820 46 75 • +207 MaxLife
+b 921 60 159 +27% additional Base Damage
+b 1004 56 157 for Off-Hand Weapons
+b 1104 60 161 -20% Attack Speed
+b 1207 60 159 +38% Critical Strike Rating for
+b 1286 58 157 the Main-Hand Weapon
+b 1389 58 161 Conspire
+b 1468 60 159 +17% additional Base Damage
+b 1546 56 157 for Off-Hand Weapons
+b 1739 60 80 Deities unseen worked through
+b 1836 60 80 their hands-compelling them to
+== gloves m
+a 85 70 41 Demons' Touch
+a 304 57 71 STR Gloves(Hands)
+a 398 57 73 Require lv 58
+a 488 55 75 Energy61
+a 692 45 75 Corroded
+a 848 46 71 2688 Armor
+a 1004 48 77 • +40% Gear Armor
+a 1095 57 161 +57% damage
+a 1172 59 162 +14% Attack Speed
+a 1252 57 162 +15% Cast Speed
+a 1404 50 159 +207 MaxLife
+a 1512 61 157 +27% additional Base Damage
+a 1589 57 157 for Off-Hand Weapons
+a 1694 59 161 -20% Attack Speed
+a 1796 59 161 +38% Critical Strike Rating for
+a 1864 36 159 tho Main-Hand Vt/aannn
+b 85 69 42 Demons' Touch
+b 207 48 73 Lv.89
+b 304 60 71 STR Gloves(Hands)
+b 398 60 73 Require lv 58
+b 489 60 75 Energy 61
+b 691 46 75 Corroded
+b 848 48 71 2688 Armor
+b 1008 46 162 +40% Gear Armor
+b 1094 60 161 +57% damage
+b 1173 60 162 +14% Attack Speed
+b 1252 58 162 +15% Cast Speed
+b 1402 54 75 • +207 MaxLife
+b 1512 63 157 +27% additional Base Damage
+b 1589 57 158 for Off-Hand Weapons
+b 1693 58 158 -20% Attack Speed
+b 1795 62 160 +38% Critical Strike Rating for
+b 1864 33 158 tho Mlaannn
+== belt
+a 96 86 41 Eternity
+a 209 46 75 Lv.80
+a 305 57 75 Belt(Waist)
+a 400 57 73 Require lv 66
+a 594 45 75 Corroded
+a 740 48 71 +110 Max Life
+a 907 61 148 caged Fury_
+a 1058 48 159 +195 Max Life
+a 1165 62 159 +50% chance to gain 1 stack(s)
+a 1239 46 159 of Eternal Morale on defeat.
+a 1325 57 161 Stacks up to 129 time(s)
+a 1427 61 159 +50% chance to gain 1 stack(s)
+a 1507 61 159 of Eternal Nightmare on
+a 1587 59 159 defeat. Stacks up to 139
+a 1665 55 157 time(s)
+a 1770 61 159 +50% chance to gain 1 stack(s)
+a 1844 48 159 of Eternal Shadow on defeat.
+b 96 87 40 Eternity
+b 208 48 74 Lv.80
+b 305 61 74 Belt(Waist)
+b 400 60 74 Require lv 66
+b 593 46 75 Corroded
+b 740 48 71 +110 Max Life
+b 907 60 73 U Caged Fury
+b 1056 55 75 • +195 MaxLife
+b 1165 62 158 +50% chance to gain 1 stack(s)
+b 1239 45 160 of Eternal Morale on defeat.
+b 1325 60 160 Stacks up to 129 time(s)
+b 1427 62 158 +50% chance to gain 1 stack(s)
+b 1502 50 160 of Eternal Nightmare on
+b 1586 60 160 defeat. Stacks up to 139
+b 1665 57 158 time(s)
+b 1769 62 158 +50% chance to gain 1 stack(s)
+b 1844 48 160 of Eternal Shadow on defeat.
+== belt m
+a 98 86 43 Eternity
+a 212 45 75 Lv.80
+a 308 55 75 Belt(Waist)
+a 403 55 75 Require tv 66
+a 597 45 77 Corroded
+a 743 50 75 +110 Max Life
+a 910 59 152 Caged Fury
+a 1061 46 161 +195 Max Life
+a 1169 62 161 +50% chance to gain 1 stack(s)
+a 1242 48 161 of Eternal Morale on defeat.
+a 1328 59 162 Stacks up to 129 time(s)
+a 1431 62 161 +50% chance to gain 1 stack(s)
+a 1509 57 161 of Etemal Nightmare on
+a 1588 59 161 defeat. Stacks up to 139
+a 1669 55 161 time(s)
+a 1771 66 77 • +50% chance to gain I stack(s)
+a 1847 48 161 of Eternal Shadow on defeat.
+b 98 87 43 Eternity
+b 211 46 75 Lv.80
+b 308 58 75 Belt(Waist)
+b 402 60 75 Require tv 66
+b 596 46 76 Corroded
+b 743 50 74 +110 Max Life
+b 910 60 151 Caged Fury
+b 1061 49 161 +195 Max Life
+b 1168 62 161 +50% chance to gain 1 stack(s)
+b 1242 48 161 of Etemal Morale on defeat.
+b 1328 61 162 Stacks up to 129 time(s)
+b 1430 63 161 +50% chance to gain 1 stack(s)
+b 1510 60 161 of Etemal Nightmare on
+b 1589 61 161 defeat. Stacks up to 139
+b 1668 57 161 time(s)
+b 1772 61 161 +50% chance to gain 1 stack(s)
+b 1846 48 161 of Eternal Shadow on defeat.
+== boots
+a 88 68 41 Lone Walker's
+a 196 64 43 Boots
+a 317 45 75 Lv.89
+a 414 57 75 DEX Boots(Feet)
+a 507 57 73 Require lv 58
+a 600 57 75 Energy 61
+a 801 45 75 Corroded
+a 957 46 75 1615 Evasion
+a 1110 48 157 You have a Lv. 20 Precise
+a 1196 61 159 Cruelty.
+a 1296 57 159 +50% Movement Speed
+a 1394 48 159 +29% Aura effect when
+a 1479 61 159 affected by 5 or more Auras
+a 1583 59 159 +2% Aura Effect per +3%
+a 1660 59 161 Sealed Mana Compensation
+a 1853 59 75 The road ahead is full of peril.
+b 87 69 42 Lone Walker's
+b 196 64 42 Boots
+b 317 46 74 Lv.89
+b 414 58 74 DEX Boots(Feet)
+b 507 57 73 Require lv 58
+b 599 58 75 Energy 61
+b 802 46 74 Corroded
+b 957 48 75 1615 Evasion
+b 1110 48 157 You have a Lv. 20 Precise
+b 1196 60 160 Cruelty.
+b 1297 58 160 +50% Movement Speed
+b 1395 49 158 +29% Aura effect when
+b 1478 61 160 affected by 5 or more Auras
+b 1582 60 158 +2% Aura Effect per +3%
+b 1660 61 160 Sealed Mana Compensation
+b 1853 58 75 The road ahead is full of peril,
+== boots m
+a 89 68 41 Lone Walker's
+a 198 64 41 Boots
+a 320 46 73 Lv.89
+a 416 57 75 DEX Boots(Feet)
+a 511 57 73 Require lv 58
+a 601 55 75 Energy 61
+a 804 43 75 Corroded
+a 961 46 75 1615 Evasion
+a 1112 48 157 You have a Lv. 20 Precise
+a 1199 59 159 Cruelty.
+a 1299 59 159 +50% Movement Speed
+a 1395 54 75 • +29% Aura effect when
+a 1481 59 159 affected by 5 or more Auras
+a 1582 64 75 • +2% Aura Effect per +3%
+a 1662 57 161 Sealed Mana Compensation
+a 1855 61 77 The road ahead is full of peril.
+b 89 69 42 Lone Walker's
+b 199 67 42 Boots
+b 319 48 73 Lv.89
+b 417 57 74 DEX Boots(Feet)
+b 510 58 73 Require lv 58
+b 601 60 75 Energy 61
+b 808 54 74 Corroded
+b 960 48 75 1615 Evasion
+b 1112 50 156 You have a Lv. 20 Precise
+b 1199 61 160 Cruelty.
+b 1299 61 158 +50% Movement Speed
+b 1395 54 75 • +29% Aura effect when
+b 1481 60 160 affected by 5 or more Auras
+b 1584 61 157 +2% Aura Effect per +3%
+b 1663 60 160 Sealed Mana Compensation
+b 1855 61 76 The road ahead is full of peril.
+== ring L
+a 87 80 43 Myriad Radiance
+a 187 84 39 Ward Ring- Priceles
+a 300 46 77 Lv.100
+a 398 61 77 Ring(Finger)
+a 492 55 77 Require lv 82
+a 694 48 75 +4% Elemental Resistance
+a 864 61 164 +1 to MaxAgility Blessing
+a 938 46 164 Stacks
+a 1102 57 162 +71 Dexterity
+a 1203 59 162 +76 Intelligence
+a 1304 59 162 +453 Max Energy Shield
+a 1407 61 162 +30% additional damage for
+a 1485 55 166 Main-Hand Weapons
+a 1583 45 162 +34% Erosion Resistance
+a 1690 59 162 +43 to Max Frostbite Rating
+a 1864 57 384 Equipped
+b 86 82 43 Myriad Radiance
+b 187 86 38 Ward Ring- Priceles
+b 299 46 77 Lv.100
+b 398 63 77 Ring(Finger)
+b 493 57 76 Require lv 82
+b 694 48 74 +4% Elemental Resistance
+b 864 60 164 +1 to Max Agility Blessing
+b 938 48 164 Stacks
+b 1101 57 162 +71 Dexterity
+b 1203 61 162 +76 Intelligence
+b 1304 61 163 +453 Max Energy Shield
+b 1407 60 162 +30% additional damage for
+b 1485 58 165 Main-Hand Weapons
+b 1582 45 162 +34% Erosion Resistance
+b 1690 61 162 +43 to Max Frostbite Rating
+b 1864 58 383 Equipped
+== ring L m
+a 86 82 43 Myriad Radiance
+a 191 93 38 Ward Ring- Priceles.•
+a 298 46 75 Lv.100
+a 398 61 75 Ring(Finger)
+a 491 57 75 Require lv 82
+a 693 46 73 +4% Elemental Resistance
+a 862 57 162 +1 to Max Agility Blessing
+a 937 48 164 Stacks
+a 1100 57 161 +71 Dexterity
+a 1203 59 161 +76 Intelligence
+a 1304 61 161 +453 Max Energy Shield
+a 1406 62 161 +30% additional damage for
+a 1483 55 164 Main-Hand Weapons
+a 1582 46 161 +34% Erosion Resistance
+a 1689 61 161 +43 to Max Frostbite Rating
+a 1862 57 382 Equipped
+b 86 83 42 Myriad Radiance
+b 186 85 37 Ward Ring- Priceles
+b 299 48 75 Lv.100
+b 397 63 75 Ring(Finger)
+b 491 58 75 Require tv 82
+b 693 48 73 +4% Elemental Resistance
+b 862 58 163 +1 to Max Agility Blessing
+b 938 49 163 Stacks
+b 1100 60 161 +71 Dexterity
+b 1202 62 161 +76 Intelligence
+b 1302 65 77 • +453 Energy Shield
+b 1406 62 161 +30% additional damage for
+b 1483 57 164 Main-Hand Weapons
+b 1582 48 161 +34% Erosion Resistance
+b 1689 61 161 +43 to Max Frostbite Rating
+b 1862 58 381 Equipped
+== ring R
+a 87 80 41 Myriad Radiance
+a 187 84 36 Ward Ring- Priceles e'
+a 300 46 73 Lv.100
+a 398 61 75 Ring(Finger)
+a 492 55 73 Require lv 82
+a 694 48 71 +4% Elemental Resistance
+a 865 59 161 +1 to MaxAgility Blessing
+a 938 46 161 Stacks
+a 1095 46 159 +24% Elemental and Erosion
+a 1176 45 162 Resistance Penetration
+a 1284 57 157 +76 Dexterity
+a 1385 59 159 +430 Max Energy Shield
+a 1486 61 159 +30% additional damage for
+a 1567 59 162 Main-Hand Weapons
+a 1669 59 161 100% chance to gain a Barrier
+a 1747 59 159 for every 5 m you move
+a 1863 59 380 Equipped
+b 86 82 40 Myriad Radiance
+b 188 85 36 Ward Ring- Priceles
+b 299 46 74 Lv.100
+b 398 63 74 Ring(Finger)
+b 492 58 73 Require lv 82
+b 694 48 70 +4% Elemental Resistance
+b 865 58 161 +1 to MaxAgility Blessing
+b 938 49 161 Stacks
+b 1095 49 158 +24% Elemental and Erosion
+b 1175 45 162 Resistance Penetration
+b 1283 57 158 +76 Dexterity
+b 1386 60 158 +430 Max Energy Shield
+b 1486 60 158 +30% additional damage for
+b 1567 58 162 Main-Hand Weapons
+b 1668 60 161 100% chance to gain a Barrier
+b 1746 60 158 for every 5 m you move
+b 1864 58 381 Equipped
+== ring R m
+a 86 82 41 Myriad Radiance
+a 199 152 34 Ward Ring- Priceles.?
+a 298 46 73 Lv.100
+a 397 62 75 Ring(Finger)
+a 491 57 73 Require lv 82
+a 693 46 71 +4% Elemental Resistance
+a 862 57 161 +1 to Max Agility Blessing
+a 937 48 161 Stacks
+a 1094 48 157 +24% Elemental and Erosion
+a 1174 45 161 Resistance Penetration
+a 1282 57 159 +76 Dexterity
+a 1385 59 157 +430 Max Energy Shield
+a 1486 61 157 +30% additional damage for
+a 1566 57 161 Main-Hand Weapons
+a 1667 59 161 100% chance to gain a
+a 1746 61 157 for every 5 m you move
+a 1862 57 380 Equipped
+b 86 83 40 Myriad Radiance
+b 186 86 33 Ward Ring- Priceles
+b 299 48 73 Lv.100
+b 398 64 74 Ring(Finger)
+b 491 58 73 Require lv 82
+b 693 48 70 +4% Elemental Resistance
+b 863 60 161 +1 to Max Agility Blessing
+b 937 50 161 Stacks
+b 1093 51 158 +24% Elemental and Erosion
+b 1174 45 161 Resistance Penetration
+b 1282 57 160 +76 Dexterity
+b 1385 62 157 +430 Max Energy Shield
+b 1485 61 158 +30% additional damage for
+b 1565 57 161 Main-Hand Weapons
+b 1667 60 161 100% chance to gain a
+b 1746 62 158 for every 5 m you move
+b 1862 60 380 Equipped
+== sword M
+a 71 52 41 Shadowless
+a 154 54 39 Swordsman's Blade-
+a 237 52 43 Priceless
+a 347 45 77 Lv.100
+a 433 41 73 One-Handed Sword(OneHa...
+a 521 55 77 Require lv 86
+a 611 57 79 Energy 61
+a 829 59 77 1150Physical DPS
+a 978 48 164 +6% Elemental and Erosion
+a 1059 46 168 Resistance Penetration
+a 1144 62 164 +8% Life Regain and Energy.
+a 1225 61 164 Shield Regain
+a 1386 57 148 +80% Gear Physical Damage
+a 1458 48 79 O -20% Attack Critical Strike
+a 1545 61 154 Rating for this gear
+a 1695 46 162 +4 to Attack Skill Level
+a 1864 57 384 Equipped
+b 71 54 39 Shadowless
+b 153 54 39 Swordsman's Blade-
+b 236 54 42 Priceless
+b 346 45 77 Lv.100
+b 433 43 74 One-Handed Sword(OneHa...
+b 521 58 77 Require lv 86
+b 611 58 77 Energy 61
+b 829 60 77 1150Physical DPS
+b 977 48 164 +6% Elemental and Erosion
+b 1059 49 167 Resistance Penetration
+b 1143 61 164 +8% Life Regain and Energy
+b 1224 61 164 Shield Regain
+b 1386 60 149 +80% Gear Physical Damage
+b 1455 37 79 O
+b 1459 49 148 -20% Attack Critical Strike
+b 1545 63 152 Rating for this gear
+b 1695 49 162 +4 to Attack Skill Level
+b 1864 58 383 Equipped
+== sword M m
+a 70 54 39 Shadowless
+a 153 52 39 Swordsman's Blade-
+a 235 52 41 Priceless
+a 346 45 75 Lv.100
+a 433 38 71 One Handed SwordtOne Ho...
+a 519 55 75 Require lv 86
+a 609 57 77 Energy 61
+a 828 59 75 1150Physical DPS
+a 976 48 162 +6% Elemental and Erosion
+a 1059 46 166 Resistance Penetration
+a 1143 61 162 +8% Life Regain and Energy
+a 1224 59 164 Shield Regain
+a 1385 59 148 +80% Gear Physical Damage
+a 1458 48 77 O •20% Attack Critical Strike
+a 1544 62 152 Rating for this gear
+a 1695 50 161 +4 to Attack Skill Level
+a 1862 57 382 Equipped
+b 69 55 38 Shadowless
+b 152 55 38 Swordsman's Blade-
+b 235 54 40 Priceless
+b 345 45 75 Lv.100
+b 432 42 71 One Handed Sword(One Ha...
+b 520 58 75 Require tv 86
+b 609 58 76 Energy 61
+b 828 61 76 1150Physical DPS
+b 976 50 162 +6% Elemental and Erosion
+b 1058 48 165 Resistance Penetration
+b 1143 60 163 +8% Life Regain and Energy
+b 1224 60 164 Shield Regain
+b 1385 61 148 +80% Gear Physical Damage
+b 1454 37 77 O
+b 1457 50 148 •20% Attack Critical Strike
+b 1543 63 151 Rating for this gear
+b 1694 50 162 +4 to Attack Skill Level
+b 1862 58 381 Equipped
+== sword S
+a 71 52 36 Shadowless
+a 154 54 38 Swordsman's Blade-
+a 237 52 39 Priceless
+a 347 45 73 Lv.100
+a 383 66 795 -8
+a 432 43 71 One-Handed Sword(One-Ha.,.
+a 521 55 73 Require lv 86
+a 611 57 75 Energy 61
+a 828 59 73 1074Physical DPS
+a 978 48 161 +6% Elemental and Erosion
+a 1060 45 162 Resistance Penetration
+a 1145 61 161 +8% Life Regain and Energy.
+a 1224 59 161 Shield Regain
+a 1386 57 146 +80% Gear Physical Damage
+a 1458 48 75 O -20% Attack Critical Strike
+a 1545 61 148 Rating for this gear
+a 1703 59 159 +30% Armor DMG Mitigation
+a 1855 46 43 s
+a 1863 59 380 Equipped
+b 71 54 36 Shadowless
+b 153 54 36 Swordsman's Blade-
+b 236 54 38 Priceless
+b 346 45 74 Lv.100
+b 433 44 70 One-Handed Sword(OnevHa...
+b 521 57 73 Require lv 86
+b 611 58 74 Energy 61
+b 828 61 74 1074Physical DPS
+b 977 48 161 +6% Elemental and Erosion
+b 1060 48 163 Resistance Penetration
+b 1143 61 161 +8% Life Regain and Energy
+b 1224 61 161 Shield Regain
+b 1386 60 145 +80% Gear Physical Damage
+b 1455 39 75 O
+b 1459 49 145 -20% Attack Critical Strike
+b 1544 62 149 Rating for this gear
+b 1703 58 160 +30% Armor DMG Mitigation
+b 1770 35 162 Pønøfrafinn
+b 1855 48 42 s
+b 1864 58 381 Equipped
+== sword S m
+a 70 54 38 Shadowless
+a 153 52 38 Swordsman's Blade-
+a 235 52 38 Priceless
+a 346 45 73 Lv.100
+a 431 41 71 Ore Hanced SworC(Ore Ham
+a 520 57 73 Require lv 86
+a 609 57 75 Energy 61
+a 828 59 73 1074Physical DPS
+a 977 46 161 +6% Elemental and Erosion
+a 1059 46 162 Resistance Penetration
+a 1143 61 161 +8% Life Regain and Energy
+a 1224 59 161 Shield Regain
+a 1385 59 146 +80% Gear Physical Damage
+a 1458 48 75 O -20% Attack Critical Strike
+a 1544 62 146 Rating for this gear
+a 1701 59 159 +30% Armor DMG Mitigation
+a 1769 34 161 Ponøfr*finn
+a 1854 48 43 s
+a 1862 57 380 Equipped
+b 69 55 36 Shadowless
+b 152 55 36 Swordsman's Blade-
+b 235 54 38 Priceless
+b 345 45 73 Lv.100
+b 432 44 70 Ore Handed SworC(Ore Ha...
+b 520 58 73 Require lv 86
+b 610 57 74 Energy 61
+b 827 61 74 1074Physical DPS
+b 977 49 161 +6% Elemental and Erosion
+b 1058 48 162 Resistance Penetration
+b 1142 60 161 +8% Life Regain and Energy
+b 1224 60 161 Shield Regain
+b 1385 61 145 +80% Gear Physical Damage
+b 1454 37 76 O
+b 1458 49 146 -20% Attack Critical Strike
+b 1543 63 146 Rating for this gear
+b 1701 61 160 +30% Armor DMG Mitigation
+b 1769 36 161 Ponøtratinn
+b 1854 48 42 S
+b 1862 60 380 Equipped
+== sword M p0
+a 73 54 38 Shadowless
+a 155 54 38 Swordsman's Blade-
+a 238 52 39 Priceless
+a 348 46 73 Lv.100
+a 438 43 71 OneManded Sword(One-Ha...
+a 522 55 75 Require lv 86
+a 614 57 75 Energy 61
+a 829 57 75 1150Physical DPS
+a 980 46 161 +6% Elemental and Erosion
+a 1062 45 164 Resistance Penetration
+a 1146 61 161 +8% Life Regain and Energy_
+a 1226 62 162 Shield Regain
+a 1388 61 146 +80% Gear Physical Damage
+a 1462 45 75 O -20% Attack Critical Strike
+a 1546 61 150 Rating for this gear
+a 1699 48 159 +4 to Attack Skill Level
+a 1865 55 380 Equipped
+b 73 56 37 Shadowless
+b 156 55 36 Swordsman's Blade-
+b 238 55 38 Priceless
+b 349 48 74 Lv.100
+b 438 44 70 OneManded Sword(One-Ha...
+b 522 56 74 Require lv 86
+b 614 58 75 Energy 61
+b 829 58 75 1150Physical DPS
+b 980 49 161 +6% Elemental and Erosion
+b 1061 46 164 Resistance Penetration
+b 1146 60 161 +8% Life Regain and Energy
+b 1226 63 163 Shield Regain
+b 1388 61 145 +80% Gear Physical Damage
+b 1458 38 75 O
+b 1461 45 146 -20% Attack Critical Strike
+b 1546 61 149 Rating for this gear
+b 1698 49 158 +4 to Attack Skill Level
+b 1864 57 381 Equipped
+== sword M p1
+a 73 54 38 Shadowless
+a 155 54 38 Swordsman's Blade-
+a 238 52 39 Priceless
+a 348 46 73 Lv.100
+a 438 43 71 OneManded Sword(One-Ha...
+a 522 55 75 Require lv 86
+a 614 57 75 Energy 61
+a 767 48 164 Resistance Penetration
+a 854 61 161 +8% Life Regain and Energy
+a 934 61 162 Shield Regain
+a 1095 61 146 +80% Gear Physical Damage
+a 1166 39 75 O
+a 1169 48 146 -20% Attack Critical Strike
+a 1254 59 150 Rating for this gear
+a 1406 48 159 +4 to Attack Skill Level
+a 1514 57 159 +124% Melee Damage
+a 1615 59 159 +130% Gear Physical Damage
+a 1717 59 161 Sh adow Quantity +2
+a 1865 55 380 Equipped
+b 73 56 37 Shadowless
+b 155 54 37 Swordsman's Blade-
+b 238 55 38 Priceless
+b 349 48 74 Lv.100
+b 438 44 70 OneManded Sword(One-Ha...
+b 522 56 74 Require lv 86
+b 614 58 75 Energy 61
+b 767 48 32 —Resistance Penetration
+b 854 60 161 +8% Life Regain and Energy
+b 934 61 163 Shield Regain
+b 1095 61 145 +80% Gear Physical Damage
+b 1165 38 76 o
+b 1168 49 145 -20% Attack Critical Strike
+b 1254 61 150 Rating for this gear
+b 1405 49 160 +4 to Attack Skill Level
+b 1514 60 160 +124% Melee Damage
+b 1615 61 160 +130% Gear Physical Damage
+b 1718 60 161 Sh adow Quantity +2
+b 1864 57 381 Equipped
+== sword M p2
+a 73 54 38 Shadowless
+a 155 54 38 Swordsman's Blade-
+a 238 52 39 Priceless
+a 348 46 73 Lv.100
+a 438 43 71 OneManded Sword(One-Ha...
+a 522 55 75 Require lv 86
+a 614 57 75 Energy 61
+a 774 59 150 Rating for this gear
+a 924 48 159 +4 to Attack Skill Level
+a 1033 59 159 +124% Melee Damage
+a 1134 61 159 +130% Gear Physical Damage
+a 1236 61 161 Shadow Quantity +2
+a 1310 48 159 +14% additional Shadow
+a 1398 57 162 Damage
+a 1492 48 159 +62% Attack Critical Strike
+a 1579 61 162 Rating for this gear
+a 1680 61 159 +39% gear Attack Speed
+a 1865 55 380 Equipped
+b 73 56 37 Shadowless
+b 155 54 36 Swordsman's Blade-
+b 238 55 38 Priceless
+b 349 48 74 Lv.100
+b 438 44 70 OneManded Sword(One-Ha...
+b 522 56 74 Require lv 86
+b 614 58 75 Energy 61
+b 773 61 149 Rating for this gear
+b 924 48 160 +4 to Attack Skill Level
+b 1032 60 160 +124% Melee Damage
+b 1134 61 160 +130% Gear Physical Damage
+b 1236 60 161 Shadow Quantity +2
+b 1309 49 160 +14% additional Shadow
+b 1398 56 163 Damage
+b 1492 48 160 +62% Attack Critical Strike
+b 1579 60 163 Rating for this gear
+b 1680 62 160 +39% gear Attack Speed
+b 1864 57 381 Equipped

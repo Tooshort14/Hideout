@@ -1,0 +1,19 @@
+# From https://github.com/DinoRaos/vorax-solver-rs at 6997897 (MIT).
+[package]
+name = "vorax"
+description = "Engine, bots and Solver for the Vorax minigame of Torchlight: Infinite (read-only advice; never plays the game)"
+version = "0.3.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[lib]
+test = false
+doctest = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+rayon = "1"
+# fdlibm's log1p, the same algorithm V8's Math.log1p uses, so board values match the TypeScript ones bit for bit
+libm = "0.2"
