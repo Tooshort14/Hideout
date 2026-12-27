@@ -33,7 +33,8 @@ jobs:
             target/release
           key: windows-${{ hashFiles('Cargo.lock') }}-${{ github.run_id }}
           restore-keys: windows-${{ hashFiles('Cargo.lock') }}-
-      - run: sudo apt-get update && sudo apt-get install -y mingw-w64 nsis
+      # The last one isn't in the installer, but Tauri doesn't make one without it.
+      - run: sudo apt-get update && sudo apt-get install -y mingw-w64 nsis libayatana-appindicator3-dev
       - run: rustup component add rust-src
       - run: npm ci
         working-directory: ui

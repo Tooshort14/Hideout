@@ -27,12 +27,14 @@ for (;;) {
 }
 let pictures = 0;
 for (const job of api(`actions/runs/${last.id}/jobs`).jobs) {
+  // It never started, because of what went wrong before it. There's no log then.
+  if (job.conclusion === 'skipped') { console.log(`${job.name}: never started`); continue; }
   const log = run('gh', 'api', `repos/Tooshort14/Hideout/actions/jobs/${job.id}/logs`), found = {};
   for (const [, name, part] of log.matchAll(/ PICTURE ([\w-]+\.png) (\S+)/g)) (found[name] ??= []).push(part);
   for (const [name, parts] of Object.entries(found)) { writeFileSync(join(out, name), Buffer.from(parts.join(''), 'base64')); pictures++; }
   const said = log.split('\n').map((l) => l.replace(/^\S+Z /, '').trimEnd());
   if (job.name === 'try') console.log(said.filter((l) => /^ {2}(ok|NO) |FAILED$|^all good$/.test(l)).join('\n'));
-  if (job.conclusion !== 'success') console.log(`${job.name}: ${job.conclusion}\n${said.filter((l) => /##\[error\]|^error|Error:/.test(l)).slice(0, 15).join('\n')}`);
+  if (job.conclusion !== 'success') console.log(`${job.name}: ${job.conclusion}\n${said.filter((l) => /##\[error\]|^error|Error:|panicked|^Can't/.test(l)).slice(0, 15).join('\n')}`);
 }
 console.log(`${last.conclusion} on Windows, ${commit.slice(0, 7)}, ${pictures} pictures in out/windows, ${last.html_url}`);
 process.exit(last.conclusion === 'success' && pictures > 0 ? 0 : 1);
