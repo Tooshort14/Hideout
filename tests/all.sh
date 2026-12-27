@@ -8,6 +8,7 @@ run() { local out; echo "== $1"; shift; out=$(timeout 900 "$@" 2>&1); [ $? = 0 ]
 (cd ui && npm run build >/dev/null) || exit 1
 run rust cargo test --workspace
 run "the friends board" npm --prefix server test
+run "publishing a version" node --test tests/publish.test.mjs
 cargo build -q -p hideout-devserver -p hideout || exit 1
 for t in main-pages launch bag builds minigames friends sizes contrast over-size; do run "$t" node "tests/ui/$t.mjs"; done
 run "windows over the game" bash tests/over.sh

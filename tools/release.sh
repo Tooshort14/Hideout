@@ -27,6 +27,7 @@ case ${1:-} in
     ;;
   next)
     grep -q "\"version\": \"$version\"" out/latest.json || { echo "out/latest.json isn't version $version"; exit 1; }
+    node tools/signed.mjs out/Hideout-setup.exe out/latest.json app/update.pub
     git fetch -q "$place" main
     source=$(git rev-parse HEAD)
     [ "$source" = "$(git rev-parse FETCH_HEAD)" ] || { echo "Push main first: the source of a version has to be there with it."; exit 1; }

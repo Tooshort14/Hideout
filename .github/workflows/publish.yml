@@ -14,25 +14,19 @@ permissions:
 
 jobs:
   publish:
-    runs-on: ubuntu-latest
+    # Not "latest": that one changes by itself, and what publishing needs has to be on it.
+    runs-on: ubuntu-24.04
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
+      # The check and the key come from here, the version from "next".
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262      # v4
+        with:
+          persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262      # v4
         with:
           ref: next
-      - name: Is it new, and signed with the project's key?
-        run: |
-          version=$(jq -r .version latest.json)
-          source=$(cat source)
-          echo "version=$version" >> "$GITHUB_ENV"
-          echo "source=$source" >> "$GITHUB_ENV"
-          if gh release view "v$version" > /dev/null 2>&1; then echo "::error::Version $version is out already."; exit 1; fi
-          sudo apt-get install -y -qq minisign > /dev/null
-          gh api "repos/$GH_REPO/contents/app/update.pub?ref=$source" --jq .content | base64 -d | base64 -d > key.pub
-          jq -r '.platforms["windows-x86_64"].signature' latest.json | base64 -d > Hideout-setup.exe.minisig
-          minisign -V -p key.pub -m Hideout-setup.exe | tee signed.txt
-          grep -q "version:$version" signed.txt
-      - name: Publish it
-        run: gh release create "v$version" Hideout-setup.exe latest.json --target "$source" --title "Hideout $version" --notes-file whats-new.md --latest
+          path: next
+          persist-credentials: false
+      - run: bash tools/publish.sh next
