@@ -38,8 +38,12 @@ try {
   start('powershell', ps('game'));
   await wait(4000);
 
-  const hideout = start(app, [], { env: { ...process.env, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: '--remote-debugging-port=9222' } });
-  ok(await until(() => fetch('http://127.0.0.1:9222/json/version').then((r) => r.ok, () => false), 60000), 'the app opens');
+  // How the clicks get in. For the whole PC, because everything here runs as administrator, and since version 150 WebView2
+  // takes this neither from the environment nor from the user then.
+  const door = spawnSync('reg', ['add', 'HKLM\\Software\\Policies\\Microsoft\\Edge\\WebView2\\AdditionalBrowserArguments', '/v', 'hideout.exe', '/t', 'REG_SZ', '/d', '--remote-debugging-port=9222', '/f'], { encoding: 'utf8' });
+  if (door.status !== 0) throw new Error(`reg: ${door.stderr}`);
+  const hideout = start(app, []);
+  ok(await until(() => fetch('http://127.0.0.1:9222/json/version').then((r) => r.ok, () => false), 60000), 'the app opens, and can be clicked');
   const browser = await chromium.connectOverCDP('http://127.0.0.1:9222');
   const pages = () => browser.contexts().flatMap((c) => c.pages());
   const p = await until(() => pages().find((x) => /#\/(?!over)/.test(x.url())));
