@@ -65,6 +65,12 @@ test('committing something broken does not hide it', (t) => {
   assert.equal(p.finish().decision, 'block');
 });
 
+test('neither does having it lie there, not committed, before the session began', (t) => {
+  const p = project(t);
+  p.app('bad'); p.start();
+  assert.equal(p.finish().decision, 'block');
+});
+
 test('neither does a new file', (t) => {
   const p = project(t);
   p.start(); writeFileSync(join(p.dir, 'new.txt'), 'new');

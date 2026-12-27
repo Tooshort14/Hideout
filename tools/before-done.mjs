@@ -1,7 +1,7 @@
 // Runs the quick check when Claude wants to finish, and sends it back if that fails. After three failed tries it has to
 // stop and say what's wrong. `.claude/settings.json` calls it:
 //
-//   node tools/before-done.mjs start                    a session begins: remembers how the project is now
+//   node tools/before-done.mjs start                    a session begins: remembers the last commit
 //   node tools/before-done.mjs finish bash tests/quick.sh
 //
 // Nothing changed since the start, or since the check last passed: nothing runs.
@@ -67,6 +67,6 @@ function finish() {
   answer({ decision: 'block', reason: `The quick check failed, try ${s.tries} of ${TRIES}. ${next}\n\n${said}` });
 }
 
-if (what === 'start') { if (!known) keep({ good: now(), tries: 0, gaveUp: null }); }
+if (what === 'start') { if (!known) keep({ good: git(['rev-parse', 'HEAD^{tree}']), tries: 0, gaveUp: null }); }
 else if (what === 'finish' && check.length) finish();
 else { console.error('before-done.mjs start | finish <the check>'); process.exit(1); }
