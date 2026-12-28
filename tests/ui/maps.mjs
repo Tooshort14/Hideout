@@ -5,6 +5,19 @@ import { ABYSS, BEACON, COMPASS, FE, desk, done, ok, samples, shots } from './de
 const RESONANCE = 5028, LAVA = '1091100';
 const b = await board();
 const d = await desk({ env: { PRICES: `${samples}/api/prices.json`, FRIENDS: b.url } });
+// The first time too, before anything was played: the page is never empty.
+{
+  const p = await d.open('#/setup');
+  await p.waitForTimeout(500);
+  const words = await p.evaluate(async () => {
+    [...document.querySelectorAll('.menu a')].find((a) => a.textContent === 'Maps').click();
+    await new Promise((r) => addEventListener('hashchange', r, { once: true }));
+    await new Promise(requestAnimationFrame);
+    return document.querySelector('main').innerText;
+  });
+  ok(words.includes('Which maps pay best'), `it\u2019s there at once: ${words.length} letters`);
+  await p.close();
+}
 const p = await d.open('#/maps');
 await p.getByText('No maps yet. Every map you finish shows up here by itself.').waitFor();
 await p.screenshot({ path: `${shots}/maps-none.png` });

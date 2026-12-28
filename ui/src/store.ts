@@ -61,7 +61,7 @@ export async function start(): Promise<void> {
   // Listening comes first, so nothing falls between what is asked for here and what is told next.
   await bridge.listen((topic, value) => topics[topic]?.(value));
   await Promise.all(['settings', 'status', 'farm', 'bag', 'builds', 'craft', 'friends', 'minigame'].map(async (t) => topics[t](await call(t))));
-  refresh('prices', 'nights');
+  refresh('prices', 'maps', 'nights');
   void call('said').then((v) => { if (v) topics.say(v); });
   // Only the app knows about new versions, not the test server.
   void call<{ can: boolean; next: { version: string; notes: string | null } | null }>('update').then((u) => { updates.value = u.can; update.value = u.next; }, () => undefined);
