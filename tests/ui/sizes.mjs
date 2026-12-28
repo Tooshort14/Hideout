@@ -7,7 +7,8 @@ const b = await board();
 const d = await desk({ env: { FRIENDS: b.url, SEASON_DAY: '10', PRICES: `${samples}/api/prices.json`, GAMELIST: `${samples}/ingame/HelpManualV2AffixData` } });
 await d.game(...goodNight(24));
 await d.call('farm.end');
-await d.game(['map', '1091000', 'x1'], ['pick', [[100300, 12]]]);
+// The longest name a map can have.
+await d.game(['map', '1121100', 'x1'], ['pick', [[100300, 12]]]);
 await d.call('build.import', { text: readFileSync(`${samples}/api/rosa.tob1`, 'utf8') });
 await d.call('build.change', { id: (await d.call('builds')).current.id, name: 'Frost Spike with a rather long name', author: 'Moose the Unreasonable' });
 await d.call('friends.start', { group: 'The Hideout', name: 'Riley' });
