@@ -128,9 +128,9 @@ function LeftOut({ f }: { f: FarmState }) {
   return (
     <>
       {!!f.costUnknown?.length && <p class="note">The profit is too high: nobody has a price for some of what your maps cost. {listed(f.costUnknown)}.</p>}
-      {!!(f.costUnknown?.length || f.unpriced?.length) && <div class="row"><button type="button" onClick={() => setOpen(true)}>Type in what they’re worth</button></div>}
       {open && <OwnPrices close={() => setOpen(false)} />}
       {!!f.unpriced?.length && <p class="dust">Not in the total, because nobody has a price for {f.unpriced.length === 1 ? 'it' : 'them'}: {listed(f.unpriced)}.</p>}
+      {!!(f.costUnknown?.length || f.unpriced?.length) && <div class="row"><button type="button" onClick={() => setOpen(true)}>Type in what they’re worth</button></div>}
     </>
   );
 }

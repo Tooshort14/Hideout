@@ -22,7 +22,7 @@ function Row({ s, best }: { s: Setup; best: boolean }) {
       <td>{timer(s.time)}</td>
       <td class="cost">{s.unknown ? <span title="Nobody has a price for some of what these maps cost">{s.cost > 0 ? `${fe(s.cost)} + ?` : '?'}<span class="unseen"> not all of it has a price</span></span> : fe(s.cost)}</td>
       <td class={`bold ${tone(s.perMap)}`}>{gain(s.perMap)}</td>
-      <td class="bold">{s.perMinute === null ? '' : fe(s.perMinute)}</td>
+      <td class="bold">{s.perMinute === null ? <span class="dust" style={{ fontWeight: 400 }}>Not yet</span> : fe(s.perMinute)}</td>
     </tr>
   );
 }
