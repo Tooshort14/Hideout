@@ -20,7 +20,7 @@ await p.getByText('It counts along in the bottom left').waitFor();
 ok((await d.call('settings')).bar.at === null, 'a mini window you dragged away can go back to its corner');
 {
   const none = await d.open('#/over/bar', { width: 500, height: 80 });
-  const now = await none.evaluate(() => { const h = new Date().getHours(); return h >= 17 || h < 4 ? 'tonight 0' : 'today 0'; });
+  const now = await none.evaluate(() => { const h = new Date().getHours(); return h >= 17 || h < 6 ? 'tonight 0' : 'today 0'; });
   ok((await none.locator('.strip').innerText()).replace(/\s+/g, ' ') === now, `before the first map it says ${now}`);
   ok(await none.locator('.strip').evaluate((e) => getComputedStyle(e).userSelect) === 'none', 'dragging it doesn\u2019t mark its words');
   await none.close();
