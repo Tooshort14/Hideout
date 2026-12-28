@@ -18,6 +18,8 @@ pub struct Settings {
     pub craft: Craft,
     pub helpers: Helpers,
     pub keys: Keys,
+    /// Take the real pictures of things from your own bag on the screen.
+    pub pictures: bool,
 }
 
 /// The mini window that counts along over the game.
@@ -94,7 +96,7 @@ pub struct Keys {
 
 impl Default for Settings {
     fn default() -> Self {
-        Settings { log_file: None, text: 1.0, bar: Overlay::default(), craft: Craft::default(), helpers: Helpers::default(), keys: Keys::default() }
+        Settings { log_file: None, text: 1.0, bar: Overlay::default(), craft: Craft::default(), helpers: Helpers::default(), keys: Keys::default(), pictures: true }
     }
 }
 

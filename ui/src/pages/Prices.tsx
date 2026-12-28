@@ -69,7 +69,7 @@ export function Prices() {
             <thead><tr><th class="l" scope="col">Item</th><th scope="col">Price each</th><th scope="col">You get</th><th scope="col">This week</th>{tips && <th scope="col">Sell or keep</th>}<th scope="col">You have</th><th scope="col">Seen by</th></tr></thead>
             <tbody>{shown.map((i) => (
               <tr key={i.id}>
-                <th class="l" scope="row"><span class="with-pic"><Picture kind={i.kind} name={i.name} /><Name of={i} look={look} /></span></th>
+                <th class="l" scope="row"><span class="with-pic"><Picture id={i.id} kind={i.kind} name={i.name} /><Name of={i} look={look} /></span></th>
                 <td class="bold">{each(i.each)}</td><td>{each(i.sell)}</td><td><Trend change={i.week} /></td>{tips && <td><Advice tip={i.tip} /></td>}<td>{i.have ? count(i.have) : ''}</td><td class="dust">{seenBy(i)}</td>
               </tr>
             ))}</tbody>

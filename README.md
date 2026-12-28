@@ -40,7 +40,7 @@ Then Hideout takes you through three steps: it finds the game, you press **Enabl
 
 ## What it does to the game
 
-Nothing. It reads the game's own log, the lists the game saves, and the picture of the game's window when a helper or the crafting window needs it. It never clicks or types, and never changes one of the game's files.
+Nothing. It reads the game's own log, the lists the game saves, and the picture of the game's window when a helper, the crafting window or your open bag needs it. From your bag it takes the pictures of your things, and they stay on your PC. It never clicks or types, and never changes one of the game's files.
 
 XD, who make the game, haven't approved it. They've said that loot calculators are fine, but nothing about programs that read the screen. Those parts can be turned off.
 

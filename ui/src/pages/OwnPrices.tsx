@@ -20,7 +20,7 @@ function Row({ of, took }: { of: Of; took: (p: Prices) => void }) {
   const good = text.trim() !== '' && Number.isFinite(typed) && typed > 0;
   return (
     <form class="typed" onSubmit={(e) => { e.preventDefault(); if (good) void send(typed); }}>
-      <span class="with-pic"><Picture kind={of.kind} name={of.name} /><span>{of.name}{of.n !== undefined && of.n > 1 && <span class="dust">, {count(of.n)}</span>}</span></span>
+      <span class="with-pic"><Picture id={of.id} kind={of.kind} name={of.name} /><span>{of.name}{of.n !== undefined && of.n > 1 && <span class="dust">, {count(of.n)}</span>}</span></span>
       <span class="row">
         <input type="text" inputMode="decimal" aria-label={`What one ${of.name} is worth, in FE`} placeholder="FE for one" value={text} onInput={(e) => setText(e.currentTarget.value)} />
         <button type="submit" class="small" disabled={!good || typed === of.each}>Save</button>

@@ -1,6 +1,6 @@
 import { signal } from '@preact/signals';
 import { bridge, call } from './bridge';
-import type { Bag, Builds, Craft, Farm, Friends, Maps, Minigame, Night, Prices, Settings, Status } from './types';
+import type { Bag, Builds, Craft, Farm, Friends, Maps, Minigame, Night, Prices, Real, Settings, Status } from './types';
 
 export const status = signal<Status | null>(null);
 export const farm = signal<Farm | null>(null);
@@ -19,6 +19,12 @@ export const lookUp = {
   maps: async () => { maps.value = await call<Maps>('maps'); },
   nights: async () => { nights.value = await call<Night[]>('nights'); },
 };
+/** The real pictures there are, by the thing's number. */
+export const things = signal<Record<string, Real>>({});
+export const real = (id: number): Real | undefined => (settings.value?.pictures === false ? undefined : things.value[id]);
+/** The windows over the game only show FE. */
+const pictures = async () => { things.value = await call('things', location.hash.startsWith('#/over/') ? { id: 100300 } : {}); };
+
 /** In the background, and only where there are pages: the windows over the game show none of it. */
 const refresh = (...what: (keyof typeof lookUp)[]) => { if (!location.hash.startsWith('#/over/')) for (const w of what) void lookUp[w]().catch(() => undefined); };
 /** Goes up when a night was filed away, so lists know to look again. */
@@ -52,6 +58,7 @@ const topics: Record<string, (v: unknown) => void> = {
   minigame: (v) => { minigame.value = v as Minigame; },
   settings: (v) => { settings.value = v as Settings; },
   nights: () => { nightsChanged.value++; refresh('nights', 'maps'); },
+  things: () => { void pictures().catch(() => undefined); },
   say: (v) => { said.value = v as { text: string; good: boolean }; },
   update: (v) => { update.value = v as typeof update.value; },
   keys: (v) => { keyTrouble.value = v as string[]; },
@@ -60,7 +67,7 @@ const topics: Record<string, (v: unknown) => void> = {
 export async function start(): Promise<void> {
   // Listening comes first, so nothing falls between what is asked for here and what is told next.
   await bridge.listen((topic, value) => topics[topic]?.(value));
-  await Promise.all(['settings', 'status', 'farm', 'bag', 'builds', 'craft', 'friends', 'minigame'].map(async (t) => topics[t](await call(t))));
+  await Promise.all([pictures().catch(() => undefined), ...['settings', 'status', 'farm', 'bag', 'builds', 'craft', 'friends', 'minigame'].map(async (t) => topics[t](await call(t)))]);
   refresh('prices', 'maps', 'nights');
   void call('said').then((v) => { if (v) topics.say(v); });
   // Only the app knows about new versions, not the test server.

@@ -1,5 +1,7 @@
 # What try.mjs needs from Windows. Only for GitHub's PC, where the "game" is a window made here.
-#   pc.ps1 game                 a window with the game's title, over the whole screen, until it's stopped
+#   pc.ps1 game <file>          a window with the game's title, over the whole screen, until it's stopped. Shows that
+#                               picture once there is one
+#   pc.ps1 size                 how big the screen is
 #   pc.ps1 picture <file>       the whole screen
 #   pc.ps1 minimize | restore   Hideout's own window
 #   pc.ps1 over                 the windows over the game that show, as left,top,width,height
@@ -34,8 +36,13 @@ switch ($do) {
     $l = New-Object System.Windows.Forms.Label
     $l.Text = 'a pretend game'; $l.AutoSize = $true; $l.ForeColor = 'White'; $l.Font = New-Object System.Drawing.Font('Segoe UI', 28); $l.Location = '60,60'
     $f.Controls.Add($l)
+    $t = New-Object System.Windows.Forms.Timer
+    $t.Interval = 300
+    $t.Add_Tick({ if (-not $f.BackgroundImage -and (Test-Path $file)) { try { $f.BackgroundImage = [System.Drawing.Image]::FromFile($file); $f.BackgroundImageLayout = 'None'; $l.Visible = $false } catch { } } })
+    $t.Start()
     [System.Windows.Forms.Application]::Run($f)
   }
+  'size' { $s = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; "$($s.Width) $($s.Height)" }
   'picture' {
     $s = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
     $b = New-Object System.Drawing.Bitmap $s.Width, $s.Height

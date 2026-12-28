@@ -144,6 +144,8 @@ export function Setup() {
         <div><label class="row" style={{ gap: '.8rem' }}><input type="checkbox" checked={set.craft.auto} onChange={(e) => void change({ craft: { auto: e.currentTarget.checked } })} />Open the crafting window by itself when you open the crafter</label>
           <span class="why">It turns to the piece you put in the crafter, and ticks off what’s on it by now.</span>
           {set.craft.screen && <span class="row why">It also opens with the screen the game calls {set.craft.screen}. Isn’t that the crafter? <Do class="small" go={() => change({ craft: { screen: null } })}>Leave it out</Do></span>}</div>
+        <div><label class="row" style={{ gap: '.8rem' }}><input type="checkbox" checked={set.pictures} onChange={(e) => void change({ pictures: e.currentTarget.checked })} />Real pictures, from your own bag</label>
+          <span class="why">When you open your bag in the game, {NAME} takes the pictures of your things from the screen. They stay on this PC.</span></div>
         <HelperSwitch />
         {KEYS.map(([k, label]) => <Key key={k} name={k} label={label} />)}
       </div>

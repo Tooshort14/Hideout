@@ -35,7 +35,8 @@ try {
   const game = async (...steps) => { const r = await fetch('http://127.0.0.1:4599/test', { method: 'POST', body: JSON.stringify(steps) }); if (!r.ok) throw new Error(`the pretend game: ${r.status}`); await wait(750); };
   await until(() => fetch('http://127.0.0.1:4599/').then(() => true, () => false));
   await game(...goodNight(31), ['now']);
-  start('powershell', ps('game'));
+  const inGame = join(root, 'out/in-the-game.png');
+  start('powershell', ps('game', inGame));
   await wait(4000);
 
   // How the clicks get in. For the whole PC, because everything here runs as administrator, and since version 150 WebView2
@@ -63,6 +64,15 @@ try {
   const over = pc('over');
   pc('picture', file('over-the-game'));
   ok(over.split(/\s+/).filter(Boolean).length === 1, `while you play, the mini window shows over the game: ${over || 'nothing there'}`);
+  // Your bag, on the game's own screen: the pictures of what's in it.
+  const [w, h] = pc('size').split(' ').map(Number);
+  await game(['see', 102, 0, w, h, inGame]); await wait(1500);
+  await game(['view', 'PCBag', true]);
+  const real = () => p.locator('img.flame').count();
+  const got = await until(real, 20000);
+  pc('picture', file('the-bag-in-the-game'));
+  ok(got > 0, `with your bag open in the game (${w}x${h}), Hideout has the real picture of FE`);
+  await game(['view', 'PCBag', false]);
   pc('restore'); await wait(1500);
 
   await walk(p, { ok, game, shot: (name) => p.screenshot({ path: file(name) }) });

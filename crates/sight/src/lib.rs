@@ -1,5 +1,6 @@
 //! Looking at the game's window. It only ever looks: nothing here clicks, types or touches the game.
 
+pub mod bag;
 pub mod card;
 mod frame;
 mod keyboard;

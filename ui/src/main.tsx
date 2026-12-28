@@ -85,6 +85,8 @@ function App() {
   useEffect(() => {
     const f = () => setAt(read());
     addEventListener('hashchange', f);
+    // It may have changed just before this listened.
+    f();
     return () => removeEventListener('hashchange', f);
   }, []);
   const Over = at[0] === 'over' ? OVER[at[1]] : undefined;

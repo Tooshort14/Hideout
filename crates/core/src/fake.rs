@@ -284,6 +284,17 @@ impl FakeGame {
         self.line("UIMgr@ Open FightFailureView");
     }
 
+    /// What's in a part of the bag, place by place: which thing, and how many.
+    pub fn places(&self, page: i32) -> Vec<(i32, i64, i64)> {
+        self.bag.iter().filter(|((p, _), _)| *p == page).map(|((_, slot), (item, n, _))| (*slot, *item, *n)).collect()
+    }
+
+    /// Two things trade places.
+    pub fn trade_places(&mut self, page: i32, a: i32, b: i32) {
+        let (x, y) = (self.bag.remove(&(page, a)), self.bag.remove(&(page, b)));
+        self.bag.extend(x.map(|s| ((page, b), s)).into_iter().chain(y.map(|s| ((page, a), s))));
+    }
+
     pub fn has(&self, item: i64) -> i64 {
         self.bag.values().filter(|s| s.0 == item).map(|s| s.1).sum()
     }

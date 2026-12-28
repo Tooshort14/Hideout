@@ -11,6 +11,7 @@ mod net;
 mod own;
 mod seasons;
 mod settings;
+mod things;
 mod views;
 
 pub use builds::{read_box, Reading};
@@ -93,6 +94,7 @@ pub(crate) struct State {
     seasons: seasons::Seasons,
     builds: builds::Builds,
     friends: friends::Friends,
+    things: things::Things,
     version: String,
     dirty: BTreeSet<&'static str>,
     told: i64,
@@ -169,6 +171,7 @@ impl Engine {
         let builds = builds::Builds::load(&store);
         let friends = friends::Friends::load(&store, config.friends_url.clone());
         let seasons = seasons::Seasons::load(&store);
+        let things = things::Things::load(&store);
         let ready = store.kept("ready").unwrap_or(false) || (tracker.bag.sorted() && store.keep("ready", &true).is_ok());
         let names_asked = store.kept("names-asked").unwrap_or(0);
         let mut state = State {
@@ -176,6 +179,7 @@ impl Engine {
             store,
             builds,
             friends,
+            things,
             items,
             tracker,
             reader: Reader::new(),
@@ -247,6 +251,14 @@ impl Engine {
             let mut still = minigames::Still::default();
             while !me.stop.load(Ordering::Relaxed) {
                 let wait = turn(|| me.bench_step(&mut still)).unwrap_or(Duration::from_secs(2));
+                std::thread::sleep(wait);
+            }
+        });
+        let me = Arc::clone(self);
+        spawn("pictures", move || {
+            let mut still = minigames::Still::default();
+            while !me.stop.load(Ordering::Relaxed) {
+                let wait = turn(|| me.things_step(&mut still)).unwrap_or(Duration::from_secs(2));
                 std::thread::sleep(wait);
             }
         });
@@ -413,6 +425,7 @@ impl Engine {
                 s.price_list(now)
             }
             "maps" => self.state.lock().maps_view(),
+            "things" => self.state.lock().things_view(args.get("id").and_then(Value::as_i64)),
             "price.find" => self.state.lock().find_price(&text("text")),
             "price.history" => self.price_history(number("id")?)?,
             "farm.pause" | "farm.resume" | "farm.end" => {

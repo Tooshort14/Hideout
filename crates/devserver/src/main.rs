@@ -239,6 +239,17 @@ fn act(desk: &Desk, step: &Value) {
         "prices" => *desk.prices.lock().unwrap() = step[1].as_str().map(String::from),
         "site" => *desk.season.lock().unwrap() = int(1),
         "picture" => desk.pc.show(std::fs::read(text(1)).ok().and_then(|b| Frame::from_png(&b).ok())),
+        // Your bag is on the screen, this part of it, scrolled down so many rows, in a window this big.
+        "see" => {
+            let places: Vec<(i32, i64)> = g.places(int(1) as i32).iter().map(|(place, _, n)| (*place, *n)).collect();
+            let (w, h) = if int(3) > 0 { (int(3) as usize, int(4) as usize) } else { (1920, 1080) };
+            let bag = hideout_sight::pretend::bag(w, h, &places, step[2].as_f64().unwrap_or(0.0) as f32);
+            // Into a file, for a pretend game with a window of its own.
+            if let Some(file) = step[5].as_str() {
+                let _ = bag.to_png().map(|png| std::fs::write(file, png));
+            }
+            desk.pc.show(Some(bag));
+        }
         "pointer" => desk.pc.point(Some((int(1) as i32, int(2) as i32))),
         // What Windows' own reader made of an item box, by its name in crates/core/tests/boxes.txt.
         "read" => {

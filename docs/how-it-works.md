@@ -13,13 +13,15 @@ A group of friends used a loot tracker, a build planner, a minigame helper and a
 
 ## Rules it keeps
 
-- It only reads: the game's log, the lists the game saves, and the picture of the game's window when a helper, the crafting window or a key asks for it. Never the game's memory, never a click or a key press, never a change to one of the game's files.
+- It only reads: the game's log, the lists the game saves, and the picture of the game's window when a helper, the crafting window, your open bag or a key asks for it. Never the game's memory, never a click or a key press, never a change to one of the game's files.
 - What leaves the PC: asking tlicompanion.com for prices, looking for a new version, and what the Friends page shows to your group, once you're in one. Nothing else.
 - Prices come with their credit and link, and at most once every ten minutes.
 
 ## How it looks
 
-Like the game's own windows, so nobody has to learn it: dark gray, gold for where you are, light blue for what you gained or have, red for what it cost, and things on cards with a price under them. All colors are at the top of `ui/src/style.css`. The pictures on the cards (`ui/src/things.tsx`) are our own, one for each kind of thing: the game's belong to its makers. A card's color only says what kind of thing it is, not how rare.
+Like the game's own windows, so nobody has to learn it: dark gray, gold for where you are, light blue for what you gained or have, red for what it cost, and things on cards with a price under them. All colors are at the top of `ui/src/style.css`. The pictures on the cards (`ui/src/things.tsx`) are our own, one for each kind of thing: the game's belong to its makers, so none of them is in this project or comes with the app. There a card's color only says what kind of thing it is, not how rare.
+
+The real ones come from your own screen (`crates/engine/src/things.rs`). The log says when your bag is open and what's in which place. `crates/sight/src/bag.rs` finds the cards on the screen and works out which part of the bag that is, by how many digits the numbers have and whether the same digit looks the same everywhere. When it isn't sure it takes nothing. A picture is cut out of its card and kept in `hideout.db`, and a bigger one takes the place of a smaller one. They never leave the PC.
 
 ## The game's log
 

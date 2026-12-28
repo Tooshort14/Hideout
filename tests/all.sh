@@ -11,6 +11,6 @@ run "the friends board" npm --prefix server test
 run "publishing a version" node --test tests/publish.test.mjs
 run "the check before finishing" node --test tests/before-done.test.mjs
 cargo build -q -p hideout-devserver -p hideout || exit 1
-for t in quick main-pages launch bag prices maps builds minigames friends sizes contrast over-size; do run "$t" node "tests/ui/$t.mjs"; done
+for t in quick main-pages launch things bag prices maps builds minigames friends sizes contrast over-size; do run "$t" node "tests/ui/$t.mjs"; done
 run "windows over the game" bash tests/over.sh
 [ $bad = 0 ] && echo EVERYTHING GOOD || { echo SOMETHING FAILED; exit 1; }

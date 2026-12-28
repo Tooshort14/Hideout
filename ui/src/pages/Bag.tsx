@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'preact/hooks';
 import { call } from '../bridge';
 import { Do, Trend } from '../parts';
-import { act, bag, now, status } from '../store';
-import { Big, Card } from '../things';
+import { act, bag, now, real, settings, status } from '../store';
+import { Big, Card, Picture } from '../things';
 import type { Bag as BagView, Found, Priced, Tip } from '../types';
 import { ago, because, count, date, each, fe, loses, sell, some } from '../words';
 import { NewSeason, seasonIsNew, together, unheard } from './Farm';
@@ -105,11 +105,12 @@ export function Bag() {
             <div style={{ flex: '1 1 20rem' }}>{seasonIsNew() ? <NewSeason /> : <Season b={b} />}</div>
             <div class="row" role="group" aria-label="How to show it">{([[false, 'Cards'], [true, 'List']] as const).map(([l, t]) => <button key={t} type="button" class="small" aria-pressed={list === l} onClick={() => { setList(l); keep(l); }}>{t}</button>)}</div>
           </div>
+          {settings.value?.pictures && b.items.length > 0 && !b.items.some((i) => real(i.id)) && <p class="dust">Open your bag in the game once, and the real pictures come here.</p>}
           {!list ? <ul class="things" aria-label="In your bag">{b.items.map((i) => <Card key={i.id} of={i} open={i.from === 'fe' ? undefined : () => look({ id: i.id, name: i.name })}><Under i={i} /></Card>)}</ul> : <div class="wide">
             <table class="roomy">
               <thead><tr><th class="l" scope="col">Item</th><th scope="col">You have</th><th scope="col">Price each</th><th scope="col">Worth</th><th scope="col">This week</th>{tips && <th scope="col">Sell or keep</th>}</tr></thead>
               <tbody>{b.items.map((i) => (
-                <tr key={i.id}><th class="l" scope="row">{i.from === 'fe' ? i.name : <Name of={i} look={look} />}</th><td>{count(i.n)}</td><td>{each(i.each)}</td><td class="bold">{fe(i.worth)}</td><td><Trend change={i.week} /></td>{tips && <td><Advice tip={i.tip} /></td>}</tr>
+                <tr key={i.id}><th class="l" scope="row"><span class="with-pic"><Picture id={i.id} kind={i.kind} name={i.name} />{i.from === 'fe' ? <span>{i.name}</span> : <Name of={i} look={look} />}</span></th><td>{count(i.n)}</td><td>{each(i.each)}</td><td class="bold">{fe(i.worth)}</td><td><Trend change={i.week} /></td>{tips && <td><Advice tip={i.tip} /></td>}</tr>
               ))}</tbody>
             </table>
           </div>}

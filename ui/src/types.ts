@@ -34,6 +34,8 @@ export interface Session {
 }
 /** Something to put on a card. */
 export interface Shown { id: number; name: string; kind: string; n: number; worth: number }
+/** The real picture of a thing, and the colour of its card in the game. */
+export interface Real { src: string; color: string }
 export interface Low { name: string; kind: string; left: number; maps: number }
 export interface Named { name: string; n: number }
 export interface Farm { at: number; session: Session | null; last?: (Best & { at: number })[]; low?: Low[]; unpriced?: Named[]; costUnknown?: Named[] }
@@ -76,7 +78,7 @@ export interface Night {
   per_hour: number | null; per_hour_plain: number | null; per_minute: number | null;
 }
 export interface Settings {
-  logFile: string | null; text: number;
+  logFile: string | null; text: number; pictures: boolean;
   bar: { shown: boolean; big: boolean; locked: boolean; at: [number, number] | null; size: [number, number] | null; text: number; show: string[] };
   craft: { at: [number, number] | null; size: [number, number] | null; text: number; auto: boolean; screen: string | null };
   helpers: { on: boolean; skip: Game[]; rings: boolean; shelley: number; sea: 'memories' | 'sell'; at: [number, number] | null; size: [number, number] | null; text: number };

@@ -118,6 +118,12 @@ impl Bag {
         if self.named { &self.item_change } else { &self.bag_mgr }
     }
 
+    /// The pages that were seen in full, place by place.
+    pub fn pages(&self) -> BTreeMap<i32, BTreeMap<i32, Stack>> {
+        let l = self.best();
+        l.pages.iter().filter(|(p, _)| l.whole.contains(p)).map(|(p, s)| (*p, s.clone())).collect()
+    }
+
     /// Whether the pages that hold currency and materials have been seen in full.
     pub fn sorted(&self) -> bool {
         [102, 103].iter().all(|p| self.best().whole.contains(p))

@@ -117,3 +117,56 @@ pub fn tesseract(picture: &Frame) -> Result<Vec<TextLine>, String> {
     }
     Ok(lines.into_iter().map(|(_, l)| l).collect())
 }
+
+/// The colour of the pretend picture on the card in this place of the bag: every place has another one.
+pub fn color_of(place: i32) -> [u8; 3] {
+    let n = place as u32 * 83;
+    [(120 + n % 130) as u8, (30 + (n / 7) % 200) as u8, (30 + (n / 3) % 200) as u8]
+}
+
+/// The game with its bag open: `things` are places in the bag with how many there are, `down` is how many rows it was
+/// scrolled, also halfway. The cards have a round picture in the colour of `color_of`.
+pub fn bag(w: usize, h: usize, things: &[(i32, i64)], down: f32) -> Frame {
+    const DIGITS: [[u8; 7]; 10] = [
+        [14, 17, 19, 21, 25, 17, 14], [4, 12, 4, 4, 4, 4, 14], [14, 17, 1, 2, 4, 8, 31], [31, 2, 4, 2, 1, 17, 14], [2, 6, 10, 18, 31, 2, 2],
+        [31, 16, 30, 1, 1, 17, 14], [6, 8, 16, 30, 17, 17, 14], [31, 1, 2, 4, 8, 8, 8], [14, 17, 17, 14, 17, 17, 14], [14, 17, 17, 15, 1, 2, 12],
+    ];
+    let mut f = Frame::new(w, h);
+    let u = (h as f32).min(w as f32 * 9.0 / 16.0);
+    let mut fill = |x0: f32, y0: f32, x1: f32, y1: f32, c: [u8; 3]| {
+        for y in y0.round().max(0.0) as usize..(y1.round().max(0.0) as usize).min(h) {
+            for x in x0.round().max(0.0) as usize..(x1.round().max(0.0) as usize).min(w) {
+                let i = (y * w + x) * 4;
+                f.rgba[i..i + 4].copy_from_slice(&[c[0], c[1], c[2], 255]);
+            }
+        }
+    };
+    let right = w as f32;
+    fill(0.0, 0.0, right, h as f32, [120, 80, 50]);
+    fill(right - 0.65 * u, 0.0, right, h as f32, [22, 26, 28]);
+    let (top, bottom) = (h as f32 - 0.346 * u, h as f32 - 0.06 * u);
+    for (place, n) in things {
+        let (row, col) = ((place / 9) as f32 - down, (place % 9) as f32);
+        let (x, y) = (right - 0.0287 * u - 0.0572 * u - 0.0694 * u * (8.0 - col), top + row * 0.0971 * u);
+        let (x1, y1) = (x + 0.0572 * u, y + 0.0836 * u);
+        // What's scrolled out of the bag is cut off.
+        let mut part = |x0: f32, y0: f32, x1: f32, y1: f32, c| if y1 > top && y0 < bottom { fill(x0, y0.max(top - 1.0), x1, y1.min(bottom), c) };
+        part(x, y, x1, y1, [[79, 69, 119], [110, 70, 30], [55, 95, 98], [90, 90, 90]][*place as usize % 4]);
+        let (mx, my, r) = ((x + x1) / 2.0, y + 0.0385 * u, 0.017 * u);
+        for dy in -(r as i32)..=r as i32 {
+            let half = (r * r - (dy * dy) as f32).max(0.0).sqrt();
+            part(mx - half, my + dy as f32, mx + half, my + dy as f32 + 1.0, color_of(*place));
+        }
+        let dot = 0.00735 * u / 6.0;
+        for (i, d) in n.to_string().bytes().rev().enumerate() {
+            let left = x1 - 0.0045 * u - (i as f32 + 1.0) * 0.00735 * u;
+            for (gy, bits) in DIGITS[usize::from(d - b'0')].iter().enumerate() {
+                for gx in (0..5).filter(|gx| bits >> (4 - gx) & 1 == 1) {
+                    let (px, py) = (left + (gx as f32 + 0.5) * dot, y + 0.0836 * u * 0.80 + gy as f32 * 0.0115 * u / 7.0);
+                    part(px, py, px + dot, py + 0.0115 * u / 7.0, [240, 240, 240]);
+                }
+            }
+        }
+    }
+    f
+}

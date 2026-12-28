@@ -1,9 +1,14 @@
 import type { ComponentChildren } from 'preact';
+import { real } from './store';
 import type { Shown } from './types';
 import { count, fe } from './words';
 
-/** The flame that stands for FE, like in the game. */
+const FE = 100300;
+
+/** What stands for FE: its real picture once there is one, and a flame until then. `plain` is Hideout's own sign. */
 export function Flame({ plain }: { plain?: boolean }) {
+  const its = plain ? undefined : real(FE);
+  if (its) return <img class="flame" src={its.src} alt="" />;
   return (
     <svg class="flame" viewBox="0 0 24 24" aria-hidden="true">
       <path fill={plain ? 'var(--look)' : '#E0303A'} d="M12.5 1c.9 5 6.5 6.6 6.5 13a7 7 0 0 1-14 0c0-2.7 1.2-4.5 2.7-6 .2 2.3 1 3.4 2.2 3.8C9.2 7.6 10.2 4 12.5 1z" />
@@ -12,7 +17,8 @@ export function Flame({ plain }: { plain?: boolean }) {
   );
 }
 
-/** Our own drawings, one for each kind of thing. The game's pictures belong to its makers. */
+/** Our own drawings, one for each kind of thing. The game's pictures belong to its makers, so none comes with Hideout: it
+ *  takes them from your own bag on the screen (crates/engine/src/things.rs). */
 const PICTURES = {
   flame: <><path fill="#C41522" d="M33 4c3 14 17 18 17 34a18 18 0 0 1-36 0c0-7 3-12 8-16 0 6 2 9 6 10C24 22 27 12 33 4z" /><path fill="#F0423E" d="M33 4c3 14 17 18 17 34a18 18 0 0 1-9 15.5z" /><path fill="#FFC9A8" d="M32 32c1 6 7 8 7 14a7 7 0 0 1-14 0c0-5 4-7 7-14z" /></>,
   swirl: <><circle cx="32" cy="32" r="22" fill="#5B36B8" /><path fill="none" stroke="#E9DBFF" stroke-width="5" stroke-linecap="round" d="M18 36c2 8 14 12 22 6 7-6 5-17-3-19-7-2-13 5-9 11 2 4 8 3 9-1" /><path fill="#FFFFFF" d="M47 8l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" /></>,
@@ -49,8 +55,10 @@ function looks(kind: string, name: string): [keyof typeof PICTURES, Color] {
   return named && (kind === 'other' || /^echo /i.test(name)) ? [named[1], named[2]] : KINDS[kind] ?? KINDS.other;
 }
 
-/** Its drawing alone, small, for in front of a name in a list. */
-export function Picture({ kind, name }: { kind: string; name: string }) {
+/** Its picture alone, small, for in front of a name in a list. */
+export function Picture({ id, kind, name }: { id: number; kind: string; name: string }) {
+  const its = real(id);
+  if (its) return <img class="pic" src={its.src} alt="" style={{ background: its.color }} />;
   const [picture, color] = looks(kind, name);
   return <svg class={`pic ${color}`} viewBox="0 0 64 64" aria-hidden="true">{PICTURES[picture]}</svg>;
 }
@@ -58,11 +66,12 @@ export function Picture({ kind, name }: { kind: string; name: string }) {
 /** A thing the way the trade house shows it: what it is, how many, and what they're worth together. */
 export function Card({ of, children, open }: { of: Shown; children?: ComponentChildren; open?: () => void }) {
   const [picture, color] = looks(of.kind, of.name);
+  const its = real(of.id);
   return (
-    <li class={`thing ${color}`}>
+    <li class={its ? 'thing real' : `thing ${color}`} style={its && { '--its': its.color }}>
       <div class="of">
         <span class="n">{count(of.n)}</span>
-        <svg viewBox="0 0 64 64" aria-hidden="true">{PICTURES[picture]}</svg>
+        {its ? <img src={its.src} alt="" /> : <svg viewBox="0 0 64 64" aria-hidden="true">{PICTURES[picture]}</svg>}
         {open ? <button type="button" onClick={open}>{of.name}</button> : <span>{of.name}</span>}
       </div>
       <p class="worth"><Flame />{fe(of.worth)}<span class="unseen"> FE</span></p>
