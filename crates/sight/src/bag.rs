@@ -127,7 +127,7 @@ pub fn cards(f: &Frame) -> Vec<Card> {
     }
     // The rows follow each other. A lone card somewhere else is something of another kind.
     let near = |y: i32| found.iter().filter(|(_, o)| ((o - y) as f32).abs() < apart * 1.3).count();
-    let found: Vec<(usize, i32)> = found.iter().copied().filter(|(_, y)| near(*y) >= 4).collect();
+    let found: Vec<(usize, i32)> = found.iter().copied().filter(|(_, y)| near(*y) >= 3).collect();
     let Some(first) = found.iter().map(|(_, y)| *y).min() else { return Vec::new() };
     let at = |col: usize, y: i32| Rect::new(most + shift - n(EDGE) - n(WIDE) - (NEXT * u * (ACROSS - 1 - col) as f32).round() as i32, y, n(WIDE), n(TALL));
     let found: Vec<(usize, Rect)> = found.into_iter().map(|(col, y)| (col, at(col, y))).filter(|(_, at)| at.overlap(&f.whole()) == Some(*at)).collect();
@@ -242,6 +242,9 @@ pub fn place(cards: &[Card], pages: &BTreeMap<i32, Page>) -> Option<(i32, usize)
     (best.2 < 0.88 && next - best.2 > 0.08).then_some((best.0, best.1))
 }
 
+/// For when there are too few digits to compare.
+const UNTOLD: f32 = 0.6;
+
 /// Every place where nothing speaks against it, with how much equal digits differ there: 0 for not at all, about 1 for as
 /// much as any two digits.
 pub fn fits(cards: &[Card], pages: &BTreeMap<i32, Page>) -> Vec<(i32, usize, f32)> {
@@ -255,12 +258,16 @@ pub fn fits(cards: &[Card], pages: &BTreeMap<i32, Page>) -> Vec<(i32, usize, f32
             let same: Vec<(&Card, &String)> = told.iter().filter_map(|(c, n)| n.as_ref().map(|n| (*c, n))).filter(|(c, n)| c.digits.len() == n.len()).collect();
             // One or two may be things nobody told of.
             let strange = told.iter().filter(|(_, n)| n.is_none()).count();
-            if strange * 8 > cards.len() || same.len() < 5 || same.len() * 5 < read * 4 {
+            // A few alone will do when they are all there is.
+            let exactly = cards.len() >= 3 && same.len() == cards.len() && places.len() == cards.len();
+            if !exactly && (strange * 8 > cards.len() || same.len() < 5 || same.len() * 5 < read * 4) {
                 continue;
             }
             let looks: Vec<(char, &Vec<u8>)> = same.iter().flat_map(|(c, n)| n.chars().rev().zip(&c.digits)).collect();
-            if let Some(d) = differ(&looks) {
-                out.push((*page, first, d));
+            match differ(&looks) {
+                Some(d) => out.push((*page, first, d)),
+                None if exactly => out.push((*page, first, UNTOLD)),
+                None => {}
             }
         }
     }

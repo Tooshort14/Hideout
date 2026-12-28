@@ -66,12 +66,12 @@ try {
   ok(over.split(/\s+/).filter(Boolean).length === 1, `while you play, the mini window shows over the game: ${over || 'nothing there'}`);
   // Your bag, on the game's own screen: the pictures of what's in it.
   const [w, h] = pc('size').split(' ').map(Number);
-  await game(['see', 102, 0, w, h, inGame]); await wait(1500);
+  await game(['see', 103, 0, w, h, inGame]); await wait(1500);
   await game(['view', 'PCBag', true]);
-  const real = () => p.locator('img.flame').count();
+  const real = () => p.locator('.thing .of img').count();
   const got = await until(real, 20000);
   pc('picture', file('the-bag-in-the-game'));
-  ok(got > 0, `with your bag open in the game (${w}x${h}), Hideout has the real picture of FE`);
+  ok(got > 0, `with your bag open in the game (${w}x${h}), Hideout has the real pictures: ${got}`);
   await game(['view', 'PCBag', false]);
   pc('restore'); await wait(1500);
 

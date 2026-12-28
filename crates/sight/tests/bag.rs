@@ -63,6 +63,21 @@ fn a_thing_it_wasnt_told_of_is_no_trouble() {
     assert_eq!(place(&cards(&f), &told(&few)), None);
 }
 
+/// The first evening of a season.
+#[test]
+fn a_nearly_empty_bag_will_do_when_it_fits_exactly() {
+    let few = [(0, 247), (1, 12), (2, 3)];
+    let f = bag(1920, 1080, &few, 0.0);
+    let pages = |other: &[(i32, i64)]| -> BTreeMap<i32, Page> { [(102, few.into_iter().collect()), (103, other.iter().copied().collect())].into() };
+    assert_eq!(place(&cards(&f), &pages(&[(0, 5), (1, 60)])), Some((102, 0)));
+    assert_eq!(place(&cards(&f), &pages(&[(0, 118), (1, 60), (2, 7)])), None, "the other part of the bag looks just like it");
+    assert_eq!(place(&cards(&f), &pages(&[])).map(|p| p.0), Some(102));
+    let one_more: BTreeMap<i32, Page> = [(102, [(0, 247), (1, 12), (2, 3), (3, 8)].into())].into();
+    assert_eq!(place(&cards(&f), &one_more), None, "something should be there that isn't");
+    let two = bag(1920, 1080, &few[..2], 0.0);
+    assert_eq!(place(&cards(&two), &[(102, few[..2].iter().copied().collect())].into()), None, "two say too little");
+}
+
 #[test]
 fn a_covered_card_is_left_out() {
     let mut f = bag(1920, 1080, &all(), 0.0);
@@ -125,6 +140,8 @@ fn the_real_bag() {
         let v: Vec<i64> = l.split(' ').map(|n| n.parse().unwrap()).collect();
         pages.entry(v[0] as i32).or_default().insert(v[1] as i32, v[2]);
     }
+    let gear = Frame::from_png(&std::fs::read(dir.join("29.png")).unwrap()).unwrap();
+    assert_eq!(place(&cards(&gear), &pages), None, "the part with gear has no numbers");
     for (name, least) in [("30", 27), ("31", 26), ("32", 26), ("34", 27), ("35", 27)] {
         let f = Frame::from_png(&std::fs::read(dir.join(format!("{name}.png"))).unwrap()).unwrap();
         let c = cards(&f);
