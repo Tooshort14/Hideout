@@ -179,6 +179,19 @@ ok((await d.call('settings')).bar.locked, 'the big one locks');
 ok(await bar.locator('.grip').count() === 0, 'and has no corner to pull then');
 await d.call('settings.set', { bar: { locked: false, big: false } });
 
+// A page is never empty, not even for the moment it takes to look something up.
+await p.goto(`${d.url}/#/setup`);
+await p.waitForTimeout(500);
+for (const name of ['Maps', 'Prices']) {
+  const words = await p.evaluate(async (name) => {
+    [...document.querySelectorAll('.menu a')].find((a) => a.textContent === name).click();
+    await new Promise((r) => addEventListener('hashchange', r, { once: true }));
+    await new Promise(requestAnimationFrame);
+    return document.querySelector('main').innerText.length;
+  }, name);
+  ok(words > 100, `${name} is there at once: ${words} letters`);
+}
+
 // End the night, start another, compare
 await p.goto(`${d.url}/#/farm`);
 await p.getByRole('button', { name: 'End session' }).click();

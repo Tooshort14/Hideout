@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import { call } from '../bridge';
 import { Sure } from '../parts';
-import { farm, nightsChanged } from '../store';
+import { farm, lookUp, nights as kept, nightsChanged } from '../store';
 import type { Night, Run } from '../types';
 import { count, fe, gain, night, spell, timer, tone, tonight } from '../words';
 import { RunTable, since } from './Farm';
@@ -36,9 +36,9 @@ function Compare({ a, b }: { a: Side; b: Side }) {
 }
 
 export function Nights() {
-  const [nights, setNights] = useState<Night[] | null>(null);
+  const nights = kept.value;
   const [open, setOpen] = useState<{ past: Night; runs: Run[] } | null>(null);
-  useEffect(() => { void call<Night[]>('nights').then(setNights); }, [nightsChanged.value]);
+  useEffect(() => { void lookUp.nights(); }, [nightsChanged.value]);
   if (!nights) return null;
   const here = current();
   // Without a session going on, the night before is what you compare with.
@@ -53,7 +53,7 @@ export function Nights() {
           <RunTable runs={open.runs} />
           <div class="row">
             <button type="button" onClick={() => setOpen(null)}>Close this night</button>
-            <Sure ask="Delete this night for good?" yes="Delete" go={async () => { await call('night.delete', { id: open.past.id }); setOpen(null); setNights(nights.filter((n) => n.id !== open.past.id)); }}>Delete this night</Sure>
+            <Sure ask="Delete this night for good?" yes="Delete" go={async () => { await call('night.delete', { id: open.past.id }); setOpen(null); kept.value = nights.filter((n) => n.id !== open.past.id); }}>Delete this night</Sure>
           </div>
         </>
       )}

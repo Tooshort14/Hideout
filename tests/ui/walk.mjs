@@ -79,7 +79,8 @@ export async function walk(p, { ok, shot, game }) {
   await page('maps', async () => {
     await to('Maps');
     await h1('Which maps pay best');
-    ok(await p.getByRole('rowheader', { name: /^Glacial Abyss 8-0/ }).count() === 1, 'maps: all of the night\u2019s maps are one setup');
+    await p.getByRole('rowheader', { name: /^Glacial Abyss 8-0/ }).waitFor();
+    ok(await p.locator('tbody tr').count() === 1, 'maps: all of the night\u2019s maps are one setup');
   });
   await page('builds', async () => { await to('Builds'); await h1('Copy a build'); });
   await page('friends', async () => { await to('Friends'); await h1('Friends'); });
@@ -112,6 +113,7 @@ export async function walk(p, { ok, shot, game }) {
     await h1('No maps yet');
     await p.locator('main a[href="#/nights"]').first().click();
     await h1('Your nights');
-    ok(await p.locator('tbody tr').count() >= 1, 'nights: the night is kept');
+    await p.locator('tbody tr').first().waitFor();
+    ok(true, 'nights: the night is kept');
   });
 }

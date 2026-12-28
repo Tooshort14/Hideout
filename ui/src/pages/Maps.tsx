@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
-import { call } from '../bridge';
-import { farm, friends, nightsChanged } from '../store';
-import type { Maps as All, Setup } from '../types';
+import { farm, friends, lookUp, maps, nightsChanged } from '../store';
+import type { Setup } from '../types';
 import { count, fe, gain, some, timer, tone } from '../words';
 
 /** With fewer maps than this, one good or bad one says more than the setup does. The engine goes by the same. */
@@ -28,10 +27,10 @@ function Row({ s, best }: { s: Setup; best: boolean }) {
 }
 
 export function Maps() {
-  const [m, setM] = useState<All | null>(null);
+  const m = maps.value;
   const [mine, setMine] = useState(false);
   const runs = farm.value?.session?.maps ?? 0, at = friends.value && 'at' in friends.value ? friends.value.at : 0;
-  useEffect(() => { void call<All>('maps').then(setM); }, [runs, nightsChanged.value, at]);
+  useEffect(() => { void lookUp.maps(); }, [runs, nightsChanged.value, at]);
   if (!m) return null;
   const others = !!m.all?.some((s) => s.who.some((w) => w !== 'you'));
   const all = others && !mine ? m.all! : m.mine;

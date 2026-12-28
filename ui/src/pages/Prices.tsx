@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'preact/hooks';
-import { call } from '../bridge';
 import { Trend } from '../parts';
-import { bag } from '../store';
+import { bag, lookUp, prices } from '../store';
 import { Picture } from '../things';
-import type { Listed, Prices as All } from '../types';
+import type { Listed } from '../types';
 import { count, each, some } from '../words';
 import { Advice, Name, PriceCredit, seenBy, type Thing } from './Bag';
 import { NewSeason, seasonIsNew } from './Farm';
@@ -30,7 +29,7 @@ function sorted(items: Listed[], by: Order): Listed[] {
 const FIRST = 40;
 
 export function Prices() {
-  const [p, setP] = useState<All | null>(null);
+  const p = prices.value;
   const [text, setText] = useState('');
   const [kind, setKind] = useState<string | null>(null);
   const [by, setBy] = useState<Order>('worth');
@@ -38,7 +37,7 @@ export function Prices() {
   const [looking, look] = useState<Thing | null>(null);
   const [typing, setTyping] = useState(false);
   // The bag is told about every new price, so this looks again when that is.
-  useEffect(() => { void call<All>('prices').then(setP); }, [bag.value]);
+  useEffect(() => { void lookUp.prices(); }, [bag.value]);
   if (!p) return null;
   const words = text.trim().toLowerCase().split(/\s+/).filter(Boolean);
   // What you search for is searched everywhere, whatever kind you were looking at.
