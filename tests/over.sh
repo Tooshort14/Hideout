@@ -76,7 +76,7 @@ xdotool windowminimize "$MAIN"; sleep 1.2
 is "and is back when you go on playing" "$(over)" 1
 is "at its place" "$(at "$BAR")" "$to"
 xdotool windowmap "$MAIN" windowactivate "$MAIN" 2>/dev/null; sleep .5
-xdotool windowmove "$MAIN" 1240 10; xdotool windowactivate --sync "$MAIN" 2>/dev/null; sleep 1.2
+xdotool windowmove "$MAIN" 1330 10; xdotool windowactivate --sync "$MAIN" 2>/dev/null; sleep 1.2
 is "next to that window it just stays" "$(over)" 1
 # Closing the app's window: a message says where it went. Its size is right from the first moment on. (Its place takes one
 # more turn here, not on Windows: a window that never showed has no size on this system.)
@@ -101,7 +101,7 @@ if [ -f "$CODE" ]; then
   is "with the game closed nothing shows by itself" "$(over)" 0
   # The page: Builds, and the first "Craft it".
   click() { xdotool mousemove --window "$MAIN" "$1" "$2"; sleep .15; xdotool click 1; }
-  click 104 220; sleep 1.2; click 1170 298; sleep 1.8
+  click 66 220; sleep 1.2; click 1186 365; sleep 1.8
   import -window root out/shots/over-craft-it.png
   is "Craft it shows the crafting window" "$(over)" 1
   xdotool windowminimize "$MAIN"; sleep 1.2
@@ -109,7 +109,7 @@ if [ -f "$CODE" ]; then
   xdotool windowmap "$MAIN" windowactivate "$MAIN" 2>/dev/null; sleep 1.5
   is "and is back with the app" "$(over)" 1
   # Farming, "Big": the mini window shows for a moment.
-  click 66 117; sleep 1; click 1007 267; sleep 1.5
+  click 66 112; sleep 1; click 1027 316; sleep 1.5
   import -window root out/shots/over-peek.png
   is "a change to the mini window shows it" "$(over)" 2
   sleep 7
