@@ -74,6 +74,10 @@ fn a_nearly_empty_bag_will_do_when_it_fits_exactly() {
     assert_eq!(place(&cards(&f), &pages(&[])).map(|p| p.0), Some(102));
     let one_more: BTreeMap<i32, Page> = [(102, [(0, 247), (1, 12), (2, 3), (3, 8)].into())].into();
     assert_eq!(place(&cards(&f), &one_more), None, "something should be there that isn't");
+    // With Flame Sand between them, which nobody tells of, it takes one more.
+    let sand = [(0, 247), (1, 320), (2, 12), (3, 3), (4, 160)];
+    let told: BTreeMap<i32, Page> = [(102, [(0, 247), (2, 12), (3, 3), (4, 160)].into())].into();
+    assert_eq!(place(&cards(&bag(1920, 1080, &sand, 0.0)), &told), Some((102, 0)));
     let two = bag(1920, 1080, &few[..2], 0.0);
     assert_eq!(place(&cards(&two), &[(102, few[..2].iter().copied().collect())].into()), None, "two say too little");
 }

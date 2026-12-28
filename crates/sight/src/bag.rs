@@ -259,8 +259,8 @@ pub fn fits(cards: &[Card], pages: &BTreeMap<i32, Page>) -> Vec<(i32, usize, f32
             // One or two may be things nobody told of.
             let strange = told.iter().filter(|(_, n)| n.is_none()).count();
             // A few alone will do when they are all there is.
-            let exactly = cards.len() >= 3 && same.len() == cards.len() && places.len() == cards.len();
-            if !exactly && (strange * 8 > cards.len() || same.len() < 5 || same.len() * 5 < read * 4) {
+            let exactly = strange <= 1 && same.len() >= 3 + strange && same.len() + strange == cards.len() && places.len() == same.len();
+            if !exactly && (strange > (cards.len() / 8).max(1) || same.len() < 5 || same.len() * 5 < read * 4) {
                 continue;
             }
             let looks: Vec<(char, &Vec<u8>)> = same.iter().flat_map(|(c, n)| n.chars().rev().zip(&c.digits)).collect();
