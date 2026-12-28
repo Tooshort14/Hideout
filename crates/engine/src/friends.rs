@@ -7,7 +7,7 @@ use hideout_core::builds::{link_id, Build, Piece, Slot};
 use hideout_core::places::place;
 use hideout_core::prices::Theirs;
 use hideout_core::store::Store;
-use hideout_core::track::summary;
+use hideout_core::track::{summary, Setup};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
@@ -18,6 +18,9 @@ const TELL_EVERY_MS: i64 = 2 * 60_000;
 const CHECK_EVERY_MS: i64 = 20_000;
 /// As many as the board takes at a time.
 const MOST_CHECKS: usize = 300;
+/// The same for the maps you run. A setup you tried once or twice says nothing to anybody.
+const MOST_SETUPS: usize = 40;
+const WORTH_TELLING: u32 = 3;
 /// Opening the page looks again, but no more often than this.
 const LOOK_EVERY_MS: i64 = 20_000;
 /// A night that goes on past midnight counts for the day it started: a new day begins at six.
@@ -63,6 +66,8 @@ struct Member {
     playing: Option<Playing>,
     days: Vec<Day>,
     builds: Vec<Shared>,
+    /// The maps they ran this season, and what those made.
+    setups: Vec<Setup>,
 }
 
 /// The newest price check of an item in the group. `who`: the member's id.
@@ -104,6 +109,8 @@ pub(crate) struct Friends {
     /// What the board knows about your days already, so only what's new goes out.
     told: Vec<Day>,
     told_playing: bool,
+    /// The same for the maps you ran.
+    told_setups: Option<Vec<Setup>>,
     /// The newest of your price checks the board knows about.
     told_checks: i64,
 }
@@ -148,6 +155,21 @@ impl State {
         days.into_values().map(|d| Day { fe: (d.fe * 10.0).round() / 10.0, ..d }).collect()
     }
 
+    /// The maps you ran, as your friends get to see them.
+    fn setups_to_tell(&self) -> Vec<Setup> {
+        let round = |fe: f64| (fe * 10.0).round() / 10.0;
+        let mut all: Vec<Setup> = self.my_setups().into_iter().filter(|s| s.maps >= WORTH_TELLING).map(|s| Setup { cost: round(s.cost), profit: round(s.profit), lucky_fe: round(s.lucky_fe), ..s }).collect();
+        all.sort_by_key(|s| std::cmp::Reverse(s.maps));
+        all.truncate(MOST_SETUPS);
+        all
+    }
+
+    /// The maps the others in your group ran, by who. None when you aren't in one.
+    pub(crate) fn friends_setups(&self) -> Option<Vec<(String, Vec<Setup>)>> {
+        let p = self.friends.place.as_ref()?;
+        Some(p.board.members.iter().filter(|m| !m.me && !m.hidden && !m.setups.is_empty()).map(|m| (m.name.clone(), m.setups.clone())).collect())
+    }
+
     fn playing(&self, clock: i64) -> Option<Playing> {
         let s = self.tracker.session.as_ref()?;
         let now = self.tracker.now(clock);
@@ -167,7 +189,9 @@ impl State {
     /// You logged in to another league: what things cost in the last one says nothing here.
     pub(crate) fn other_league(&mut self) {
         self.prices.own.clear();
+        self.prices.typed.clear();
         self.friends.told_checks = 0;
+        self.friends.told_setups = None;
         if let Some(p) = &mut self.friends.place {
             p.board.checks.clear();
         }
@@ -323,7 +347,7 @@ impl Engine {
     /// Sends what's new about you and gets the board back. `hidden` changes whether your numbers show.
     pub fn friends_sync(&self, hidden: Option<bool>) -> Result<(), String> {
         let _turn = self.asking.lock();
-        let (url, key, days, playing, league, checks) = {
+        let (url, key, days, playing, league, checks, setups) = {
             let mut s = self.state.lock();
             let now = clock();
             let (url, key) = s.at_board()?;
@@ -332,24 +356,30 @@ impl Engine {
             if hidden == Some(false) {
                 // The board has forgotten everything.
                 s.friends.told_checks = 0;
+                s.friends.told_setups = None;
             } else {
                 days.retain(|d| !s.friends.told.contains(d));
             }
             let league = s.league();
-            (url, key, days, s.playing(now), league, league.map_or_else(Vec::new, |_| s.new_checks()))
+            let setups = league.map(|_| s.setups_to_tell()).filter(|l| s.friends.told_setups.as_ref() != Some(l));
+            (url, key, days, s.playing(now), league, league.map_or_else(Vec::new, |_| s.new_checks()), setups)
         };
         let newest = checks.iter().map(|c| c.2).max();
         let checks: Vec<Value> = checks.into_iter().map(|(item, price, at)| json!({ "item": item, "price": price, "at": at })).collect();
-        let body = json!({ "days": days, "playing": playing, "hidden": hidden, "season": league, "checks": checks });
+        let body = json!({ "days": days, "playing": playing, "hidden": hidden, "season": league, "checks": checks, "setups": setups });
         self.friends_ask("POST", &format!("{url}/board"), &key, Some(&body))?;
         let mut s = self.state.lock();
-        let Friends { place, told, told_playing, told_checks, .. } = &mut s.friends;
+        let Friends { place, told, told_playing, told_setups, told_checks, .. } = &mut s.friends;
         if place.as_ref().is_some_and(|p| p.board.members.iter().any(|m| m.me && m.hidden)) {
             // The board has erased what it knew.
             told.clear();
+            *told_setups = None;
         } else {
             told.retain(|t| !days.iter().any(|d| d.day == t.day));
             told.extend(days);
+            if setups.is_some() {
+                *told_setups = setups;
+            }
         }
         *told_playing = playing.is_some();
         *told_checks = newest.unwrap_or(*told_checks);

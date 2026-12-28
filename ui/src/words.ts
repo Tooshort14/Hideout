@@ -60,10 +60,12 @@ export function ago(ms: number): string {
   return h < 48 ? `${some(h, 'hour')} old` : `${some(Math.floor(h / 24), 'day')} old`;
 }
 
-/** Tonight, or Today when it's still light out. */
+/** Tonight, or Today when it's still light out. Once a night has passed over it, it's neither: a new day starts at six. */
 export function tonight(start: number): string {
-  const h = new Date(start).getHours();
-  return h >= 17 || h < 4 ? 'Tonight' : 'Today';
+  const day = (at: number) => new Date(at - 6 * 3_600_000).toDateString();
+  const h = new Date(start).getHours(), late = h >= 17 || h < 6;
+  if (day(start) !== day(Date.now())) return late ? 'Since last night' : 'Since yesterday';
+  return late ? 'Tonight' : 'Today';
 }
 
 export function night(start: number): string {

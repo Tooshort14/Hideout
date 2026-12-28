@@ -14,8 +14,10 @@ import { Builds } from './pages/Builds';
 import { Credits } from './pages/Credits';
 import { Farm } from './pages/Farm';
 import { Friends } from './pages/Friends';
+import { Maps } from './pages/Maps';
 import { Minigames } from './pages/Minigames';
 import { Nights } from './pages/Nights';
+import { Prices } from './pages/Prices';
 import { Setup } from './pages/Setup';
 import { Do } from './parts';
 import { Flame } from './things';
@@ -23,7 +25,9 @@ import { later, settings, start, status, update } from './store';
 
 const PAGES: Record<string, { title: string; page: ComponentType; under?: string }> = {
   farm: { title: 'Farming', page: Farm },
+  maps: { title: 'Maps', page: Maps },
   bag: { title: 'Bag', page: Bag },
+  prices: { title: 'Prices', page: Prices },
   builds: { title: 'Builds', page: Builds },
   friends: { title: 'Friends', page: Friends },
   minigames: { title: 'Minigames', page: Minigames },

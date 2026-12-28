@@ -44,7 +44,15 @@ Like the game's own windows, so nobody has to learn it: dark gray, gold for wher
 ## Prices, and sell or keep
 
 - A price check in the game beats the shared price for a day and counts for nothing after two weeks. The newest one counts, yours or a friend's.
+- What nobody has a price for can get one from you. It counts last of all: any real price goes over it, your friends don't get it, and a new season forgets it.
+- A price that went up more than five times in a week is a mistake in the list, so that change isn't shown.
 - Sell or keep goes by the same days of the season before. The rules were measured on season 14 (170 things, 6,901 prices). Something that lost 30% in two weeks goes on losing, three times out of four. Something that went up is a coin flip, so this season alone never says "keep". Whether a new season goes like the last one, nobody can measure yet.
+
+## Which maps pay best
+
+- Maps opened with the same things are one setup (`crates/core/src/track/setups.rs`): the map, its tier, and the compasses and probes it cost. How much resonance it took goes with the tier. Everything of this season counts, at today's prices, so setups from different weeks can be compared.
+- Time is only the time inside. Lucky drops are told apart, or one of them would make its setup look the best. Under 20 maps a setup is never called the best, and neither is one with a cost nobody knows.
+- In a group, the board gets a line for each setup you ran at least three times: how many maps, how long, what they cost and made. Everybody's app adds those up by itself.
 
 ## The minigames
 
@@ -59,7 +67,7 @@ Like the game's own windows, so nobody has to learn it: dark gray, gold for wher
 
 ## Friends
 
-A Cloudflare Worker with a database, in `server`. It has room for 40 groups and 120 people, so it stays free. The app asks it every two minutes while the game is open. A day starts at six in the morning. Price checks go by the game's own number for the season, because every league has an auction house of its own. You can share your own gear or a build you follow. Whoever starts a group can take people out and change the invite; if they leave, the longest-standing member takes over.
+A Cloudflare Worker with a database, in `server`. It has room for 40 groups and 120 people, so it stays free. The app asks it every two minutes while the game is open. A day starts at six in the morning. Price checks go by the game's own number for the season, because every league has an auction house of its own. You can share your own gear or a build you follow. Which maps you run goes by the same number. Whoever starts a group can take people out and change the invite; if they leave, the longest-standing member takes over.
 
 ## When a season ends and a new one begins
 
@@ -76,5 +84,6 @@ The installer isn't signed with a Windows certificate, so Windows warns the firs
 
 ## Left for later
 
+- The board doesn't check that what the apps say about maps is true. It's for friends.
 - Two friends who join at the same instant could get the same name.
 - Starting together with Windows.

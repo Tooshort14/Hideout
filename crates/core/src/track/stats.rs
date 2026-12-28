@@ -14,7 +14,7 @@ pub trait Worth {
 }
 
 /// Maps before anything is called lucky, or any hourly number is shown.
-const MIN_MAPS: usize = 3;
+pub(super) const MIN_MAPS: usize = 3;
 const MIN_MS: i64 = 2 * 60_000;
 /// A drop is lucky when it alone is worth more than this part of a normal hour...
 const LUCKY_PART: f64 = 1.0 / 3.0;
@@ -66,6 +66,8 @@ pub struct Summary {
     pub elapsed_ms: i64,
     pub maps: usize,
     pub avg_map_ms: Option<i64>,
+    /// FE a minute inside maps: without town, breaks and the story.
+    pub per_minute: Option<f64>,
     /// FE an hour, town and breaks between maps included. None while there's too little to say.
     pub per_hour: Option<f64>,
     /// The same without the lucky drops; None when there were none.
@@ -89,7 +91,7 @@ impl Summary {
     }
 }
 
-fn tally<'a>(drops: impl Iterator<Item = &'a Drop>) -> BTreeMap<i64, i64> {
+pub(super) fn tally<'a>(drops: impl Iterator<Item = &'a Drop>) -> BTreeMap<i64, i64> {
     let mut out = BTreeMap::new();
     for d in drops {
         *out.entry(d.item).or_default() += d.n;
@@ -125,8 +127,13 @@ pub fn summary(session: &Session, bag: Option<&Bag>, worth: &dyn Worth, now: i64
     let mut s = Summary { elapsed_ms: session.elapsed(now), maps: session.runs.iter().filter(|r| !r.is_story()).count(), ..Summary::default() };
     let mut unpriced: BTreeMap<i64, i64> = BTreeMap::new();
     let mut cost_unknown: BTreeMap<i64, i64> = BTreeMap::new();
+    let (mut in_maps, mut made) = (0, 0.0);
     for run in &session.runs {
         let v = run_value(run, worth);
+        if !run.is_story() {
+            in_maps += run.time(now);
+            made += v.profit;
+        }
         s.loot += v.loot;
         s.cost += v.cost;
         s.unsure += run.unsure;
@@ -150,11 +157,12 @@ pub fn summary(session: &Session, bag: Option<&Bag>, worth: &dyn Worth, now: i64
     let finished: Vec<i64> = session.runs.iter().filter(|r| !r.is_story() && (r.end.is_some() || r.inside.is_none())).map(|r| r.time(now)).filter(|t| *t > 0).collect();
     s.avg_map_ms = (!finished.is_empty()).then(|| finished.iter().sum::<i64>() / finished.len() as i64);
 
+    s.per_minute = per_minute(made, in_maps);
     let hours = s.elapsed_ms as f64 / 3_600_000.0;
     if s.elapsed_ms >= MIN_MS {
         s.per_hour = Some(s.profit / hours);
         if s.maps >= MIN_MAPS {
-            s.lucky = lucky(session, worth, s.profit, hours);
+            s.lucky = lucky(session.runs.iter(), worth, s.profit, hours);
             if !s.lucky.is_empty() {
                 s.per_hour_plain = Some((s.profit - s.lucky.iter().map(|l| l.worth).sum::<f64>()) / hours);
             }
@@ -166,10 +174,13 @@ pub fn summary(session: &Session, bag: Option<&Bag>, worth: &dyn Worth, now: i64
     s
 }
 
-fn lucky(session: &Session, worth: &dyn Worth, profit: f64, hours: f64) -> Vec<Lucky> {
-    let mut drops: Vec<Lucky> = session
-        .runs
-        .iter()
+/// None while there's too little of it to say anything.
+pub(super) fn per_minute(fe: f64, ms: i64) -> Option<f64> {
+    (ms >= MIN_MS).then(|| fe / (ms as f64 / 60_000.0))
+}
+
+pub(super) fn lucky<'a>(runs: impl Iterator<Item = &'a Run>, worth: &dyn Worth, profit: f64, hours: f64) -> Vec<Lucky> {
+    let mut drops: Vec<Lucky> = runs
         .flat_map(|r| r.loot.iter().filter_map(|d| Some(Lucky { run: r.id, item: d.item, n: d.n, at: d.at, worth: worth.sell(d.item)? * d.n as f64 })))
         .collect();
     drops.sort_by(|a, b| b.worth.total_cmp(&a.worth).then(a.at.cmp(&b.at)));

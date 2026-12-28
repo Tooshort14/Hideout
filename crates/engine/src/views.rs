@@ -12,6 +12,8 @@ use serde_json::{json, Value};
 
 /// The game's log grows all the time while it runs.
 const RUNNING_MS: i64 = 60_000;
+/// Nothing gets five times as much in a week. When the list says so, it had the price before that wrong.
+const TOO_GOOD: f64 = 4.0;
 /// How long after you left it a map is still this map: you can go back in.
 const THIS_MAP_MS: i64 = 15 * 60_000;
 
@@ -54,8 +56,11 @@ impl State {
         self.items.name(item)
     }
 
-    fn kind(&self, item: i64) -> &str {
-        self.items.get(item).map_or("other", |i| i.kind.as_str())
+    pub(crate) fn kind(&self, item: i64) -> &str {
+        match self.items.get(item).map_or("other", |i| i.kind.as_str()) {
+            "other" if self.items.gear(item).is_some() => "gear",
+            kind => kind,
+        }
     }
 
     pub(crate) fn runs(&self, s: &Session, sum: &Summary, prices: &PriceBook, now: i64) -> Vec<Value> {
@@ -117,7 +122,7 @@ impl State {
                 "id": s.id, "start": s.start, "paused": s.paused, "idle": s.idle(now), "counting": running && !s.paused && !s.idle(now),
                 "elapsed": sum.elapsed_ms, "maps": sum.maps, "avgMap": sum.avg_map_ms,
                 "profit": sum.profit, "loot": sum.loot, "cost": sum.cost,
-                "perHour": sum.per_hour, "perHourPlain": sum.per_hour_plain,
+                "perHour": sum.per_hour, "perHourPlain": sum.per_hour_plain, "perMinute": sum.per_minute,
                 "lucky": sum.lucky.iter().map(|l| json!({ "name": self.drop_name(l.item), "n": l.n, "worth": l.worth })).collect::<Vec<_>>(),
                 "drops": sum.drops.iter().map(|d| json!({ "id": d.item, "name": self.drop_name(d.item), "kind": self.kind(d.item), "n": d.n, "worth": d.worth })).collect::<Vec<_>>(),
                 "unsure": sum.unsure,
@@ -154,8 +159,8 @@ impl State {
     }
 
     /// The change over a week, for shared prices only.
-    fn week(&self, item: i64, from: From) -> Option<f64> {
-        (from != From::Fe).then(|| self.prices.shared.items.get(&item).and_then(|s| s.change_week)).flatten()
+    pub(crate) fn week(&self, item: i64, from: From) -> Option<f64> {
+        (!matches!(from, From::Fe | From::Typed)).then(|| self.prices.shared.items.get(&item).and_then(|s| s.change_week).filter(|c| *c < TOO_GOOD)).flatten()
     }
 
     pub(crate) fn find_price(&self, text: &str) -> Value {
@@ -164,7 +169,7 @@ impl State {
             return json!([]);
         }
         let mut found: Vec<(bool, String, Value)> = Vec::new();
-        let mut ids: Vec<i64> = self.prices.shared.items.keys().copied().chain(self.prices.own.keys().copied()).chain(self.prices.friends.keys().copied()).chain([FE]).collect();
+        let mut ids: Vec<i64> = self.prices.shared.items.keys().copied().chain(self.prices.own.keys().copied()).chain(self.prices.friends.keys().copied()).chain(self.prices.typed.keys().copied()).chain([FE]).collect();
         ids.sort_unstable();
         ids.dedup();
         for id in ids {
@@ -206,6 +211,7 @@ impl State {
             cost: sum.cost,
             per_hour: sum.per_hour,
             per_hour_plain: sum.per_hour_plain,
+            per_minute: sum.per_minute,
             lucky: sum.luckiest(),
         }
     }

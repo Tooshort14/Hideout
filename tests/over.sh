@@ -5,7 +5,8 @@ set -u
 cd "$(dirname "$0")/.."
 export HIDEOUT_ALWAYS=1 WEBKIT_DISABLE_COMPOSITING_MODE=1 LIBGL_ALWAYS_SOFTWARE=1 NO_AT_BRIDGE=1
 D=$(mktemp -d); export HIDEOUT_LOG="$D/UE_game.log" XDG_DATA_HOME="$D/share" XDG_CONFIG_HOME="$D/config"
-cp "${1:-/tmp/night.log}" "$HIDEOUT_LOG"
+# A night from just now: one from hours ago is over.
+if [ -n "${1:-}" ]; then cp "$1" "$HIDEOUT_LOG"; else node tests/ui/make-night.mjs "$HIDEOUT_LOG"; fi
 # A screen of its own, whatever others are there.
 Xvfb -displayfd 3 -screen 0 1920x1080x24 3>"$D/screen" >/dev/null 2>&1 & X=$!
 until [ -s "$D/screen" ]; do sleep .1; done
@@ -101,7 +102,7 @@ if [ -f "$CODE" ]; then
   is "with the game closed nothing shows by itself" "$(over)" 0
   # The page: Builds, and the first "Craft it".
   click() { xdotool mousemove --window "$MAIN" "$1" "$2"; sleep .15; xdotool click 1; }
-  click 66 220; sleep 1.2; click 1186 365; sleep 1.8
+  click 66 328; sleep 1.2; click 1186 365; sleep 1.8
   import -window root out/shots/over-craft-it.png
   is "Craft it shows the crafting window" "$(over)" 1
   xdotool windowminimize "$MAIN"; sleep 1.2

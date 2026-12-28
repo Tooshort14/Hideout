@@ -149,6 +149,7 @@ tr.lucky > * { background: #51421F; }
 }
 @container table (max-width: 25rem) {
   .roomy { font-size: .85rem; }
+  .roomy .pic { display: none; }
   .roomy th, .roomy td { padding-right: .35rem; }
 }
 tr .late { opacity: 0; }
@@ -330,3 +331,15 @@ button.plain:hover:not(:disabled) { background: none; text-decoration-color: var
 .r-green { --r: #8CE99A; } .r-blue { --r: #8CC7FF; } .r-purple { --r: #D3B0FF; } .r-gold { --r: #FFD36B; } .r-red { --r: #FF9A9A; } .r-rainbow { --r: #FFFFFF; }
 button[class*='r-']:not([aria-pressed='true']):not(.here) { border-color: var(--r); box-shadow: inset 0 -4px 0 var(--r); }
 .path-board button.to[class*='r-'] { box-shadow: 0 0 0 4px var(--gain), inset 0 -4px 0 var(--r); }
+
+/* Prices, and which maps pay best */
+.with-pic { display: inline-flex; align-items: center; gap: .6rem; min-width: 0; }
+.pic { width: 1.7rem; height: 1.7rem; padding: .15rem; background: linear-gradient(180deg, var(--a), var(--b)); }
+.sub { display: block; font-size: .95rem; font-weight: 400; color: var(--dust); }
+.sub.look { color: var(--look); }
+.setups th, .setups td { vertical-align: top; }
+.setups thead th { vertical-align: bottom; }
+dialog h3 { font-size: 1.05rem; padding-bottom: .3rem; }
+.typed { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem 1rem; padding: .45rem 0; border-top: 1px solid var(--rule); }
+.typed input { width: 8.5rem; min-height: 1.9rem; }
+.typed button { min-height: 1.9rem; }

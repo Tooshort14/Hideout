@@ -313,3 +313,29 @@ fn a_shared_build_with_odd_things_in_it() {
     let belt = b["pieces"].as_array().unwrap().iter().find(|p| p["slot"] == "Belt").unwrap();
     assert_eq!(belt["lines"][0]["text"], "+1 +2");
 }
+
+#[test]
+fn the_maps_you_run_add_up_with_your_friends() {
+    let b = Board::new();
+    let (mut moose, mut tay) = (Player::new(Some(&b.url)), Player::new(Some(&b.url)));
+    moose.play(&[5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]);
+    tay.play(&[3, 3, 3, 3, 3, 3, 3, 3, 3, 3]);
+    let maps = |p: &Player| p.e.call("maps", json!({})).unwrap();
+    assert!(maps(&moose)["all"].is_null());
+    moose.e.call("friends.start", json!({ "group": "The Hideout", "name": "Moose" })).unwrap();
+    let invite = moose.e.call("friends", json!({})).unwrap()["invite"].clone();
+    tay.e.call("friends.join", json!({ "invite": invite, "name": "Tay" })).unwrap();
+    moose.e.friends_sync(None).unwrap();
+    let v = maps(&moose);
+    assert_eq!((&v["mine"][0]["maps"], &v["mine"][0]["enough"]), (&json!(12), &json!(false)));
+    let all = &v["all"][0];
+    assert_eq!((&all["maps"], &all["enough"], &all["who"]), (&json!(22), &json!(true), &json!(["you", "Tay"])), "{v}");
+    assert!((all["perMap"].as_f64().unwrap() - 90.0 / 22.0).abs() < 0.01, "{all}");
+    // Hiding takes them back.
+    tay.e.call("friends.hide", json!({ "on": true })).unwrap();
+    moose.e.friends_sync(None).unwrap();
+    assert_eq!(maps(&moose)["all"][0]["maps"], 12);
+    tay.e.call("friends.hide", json!({ "on": false })).unwrap();
+    moose.e.friends_sync(None).unwrap();
+    assert_eq!(maps(&moose)["all"][0]["maps"], 22, "and showing gives them again");
+}

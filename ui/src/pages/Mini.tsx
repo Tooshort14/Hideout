@@ -2,7 +2,7 @@ import { Do } from '../parts';
 import { change, settings, status } from '../store';
 
 /** What the small one can show, in the order it shows it. */
-const PARTS = [['tonight', 'Tonight'], ['hour', 'An hour'], ['map', 'This map'], ['time', 'Map time'], ['maps', 'Maps'], ['drop', 'Last drop']] as const;
+const PARTS = [['tonight', 'Tonight'], ['hour', 'An hour'], ['minute', 'A minute in maps'], ['map', 'This map'], ['time', 'Map time'], ['maps', 'Maps'], ['drop', 'Last drop']] as const;
 
 /** The mini window that counts along over the game: small, big or off, what it shows, and where it sits. A row in a list
     of settings. */

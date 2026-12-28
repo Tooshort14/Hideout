@@ -7,6 +7,7 @@ import { act, farm, friends, nightsChanged, now, status } from '../store';
 import type { Farm as FarmState, Low, Named, Night, Run, Session } from '../types';
 import { about, count, fe, gain, kind, some, spell, timer, tone, tonight } from '../words';
 import { Mini } from './Mini';
+import { OwnPrices } from './OwnPrices';
 
 /** Time that has gone by since the engine last told us. */
 export const since = (f: FarmState): number => (f.session?.counting ? Math.max(0, now.value - f.at) : 0);
@@ -75,6 +76,7 @@ function Numbers({ s, tick }: { s: Session; tick: number }) {
       </div>
       <ul class="says">
         {s.perHour !== null && <Says n={fe(s.perHour)}>FE an hour, counting town</Says>}
+        {s.perMinute !== null && <Says n={fe(s.perMinute)}>FE a minute in maps</Says>}
         {lucky > 0 && s.perHourPlain !== null && <Says n={fe(s.perHourPlain)}>an hour without your {lucky === 1 ? 'lucky drop' : `${lucky} lucky drops`}</Says>}
         {s.maps > 0 && <Says n={count(s.maps)}>{s.maps === 1 ? 'map' : 'maps'}{s.avgMap ? `, ${about(s.avgMap)}${s.maps === 1 ? '' : ' each'}` : ''}</Says>}
       </ul>
@@ -119,12 +121,15 @@ export function NewSeason() {
 
 /** What the totals leave out. Missing costs come first: they make a night look better than it was. */
 function LeftOut({ f }: { f: FarmState }) {
+  const [open, setOpen] = useState(false);
   const p = status.value?.prices;
   if (seasonIsNew()) return <NewSeason />;
   if (p && p.count === 0) return <p class="note">No prices yet, so only Flame Elementium counts. {p.error ? 'It keeps trying.' : 'They\u2019re on their way.'}</p>;
   return (
     <>
       {!!f.costUnknown?.length && <p class="note">The profit is too high: nobody has a price for some of what your maps cost. {listed(f.costUnknown)}.</p>}
+      {!!(f.costUnknown?.length || f.unpriced?.length) && <div class="row"><button type="button" onClick={() => setOpen(true)}>Type in what they’re worth</button></div>}
+      {open && <OwnPrices close={() => setOpen(false)} />}
       {!!f.unpriced?.length && <p class="dust">Not in the total, because nobody has a price for {f.unpriced.length === 1 ? 'it' : 'them'}: {listed(f.unpriced)}.</p>}
     </>
   );
@@ -169,6 +174,7 @@ export function Farm() {
       <div class="row" style={{ gap: '.8rem 1.1rem' }}>
         {s.runs.length > 6 && <button type="button" onClick={() => setAll(!all)}>{all ? 'Show the last 6' : `Show all ${count(s.runs.length)} maps`}</button>}
         <a href="#/nights">Compare with another night</a>
+        <a href="#/maps">See which maps pay best</a>
       </div>
       <LeftOut f={f} />
       <div class="set"><Mini /></div>

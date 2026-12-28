@@ -21,7 +21,7 @@ await d.call('friends.hide', { on: false });
 await d.call('settings.set', { helpers: { on: true } });
 
 const p = await d.open('#/farm');
-const pages = { farm: '#/farm', bag: '#/bag', builds: '#/builds', friends: '#/friends', minigames: '#/minigames', setup: '#/setup', nights: '#/nights', credits: '#/credits' };
+const pages = { farm: '#/farm', maps: '#/maps', bag: '#/bag', prices: '#/prices', builds: '#/builds', friends: '#/friends', minigames: '#/minigames', setup: '#/setup', nights: '#/nights', credits: '#/credits' };
 
 /** What sticks out of the window or out of its own box, as people would see it. */
 const trouble = () => p.evaluate(() => {
@@ -38,7 +38,7 @@ const trouble = () => p.evaluate(() => {
     if (r.right > innerWidth + 1 && !inWide(e)) bad.push(`${e.tagName}.${e.className} "${(e.textContent ?? '').slice(0, 30)}" goes ${Math.round(r.right - innerWidth)} past the edge`);
     if (['BUTTON', 'H1', 'H2', 'KBD'].includes(e.tagName) && e.scrollWidth > e.clientWidth + 1 && s.display !== 'inline') bad.push(`${e.tagName} "${(e.textContent ?? '').slice(0, 30)}" is cut`);
   }
-  const boxes = [...document.querySelectorAll('main button, main a, main input, main h1, main h2, main .big')].filter((e) => !e.closest('.unseen')).map((e) => [e, e.getBoundingClientRect()]).filter(([, r]) => r.width && r.height);
+  const boxes = [...document.querySelectorAll('main button, main a, main input, main h1, main h2, main .big')].filter((e) => !e.closest('.unseen') && e.checkVisibility()).map((e) => [e, e.getBoundingClientRect()]).filter(([, r]) => r.width && r.height);
   for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
     const [a, x] = boxes[i], [c, y] = boxes[j];
     if (a.contains(c) || c.contains(a)) continue;

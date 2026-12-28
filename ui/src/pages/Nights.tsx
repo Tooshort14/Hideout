@@ -6,13 +6,13 @@ import type { Night, Run } from '../types';
 import { count, fe, gain, night, spell, timer, tone, tonight } from '../words';
 import { RunTable, since } from './Farm';
 
-interface Side { name: string; profit: number; perHour: number | null; plain: number | null; maps: number; elapsed: number }
+interface Side { name: string; profit: number; perHour: number | null; plain: number | null; minute: number | null; maps: number; elapsed: number }
 
-const side = (n: Night): Side => ({ name: night(n.start), profit: n.profit, perHour: n.per_hour, plain: n.per_hour_plain, maps: n.maps, elapsed: n.elapsed_ms });
+const side = (n: Night): Side => ({ name: night(n.start), profit: n.profit, perHour: n.per_hour, plain: n.per_hour_plain, minute: n.per_minute, maps: n.maps, elapsed: n.elapsed_ms });
 
 function current(): Side | null {
   const f = farm.value, s = f?.session;
-  return f && s ? { name: tonight(s.start), profit: s.profit, perHour: s.perHour, plain: s.perHourPlain, maps: s.maps, elapsed: s.elapsed + since(f) } : null;
+  return f && s ? { name: tonight(s.start), profit: s.profit, perHour: s.perHour, plain: s.perHourPlain, minute: s.perMinute, maps: s.maps, elapsed: s.elapsed + since(f) } : null;
 }
 
 function Compare({ a, b }: { a: Side; b: Side }) {
@@ -20,6 +20,7 @@ function Compare({ a, b }: { a: Side; b: Side }) {
     ['FE after costs', (s) => gain(s.profit)],
     ['An hour, counting town', (s) => (s.perHour === null ? 'Too short to say' : fe(s.perHour))],
     ['An hour without lucky drops', (s) => (s.plain ?? s.perHour) === null ? 'Too short to say' : fe((s.plain ?? s.perHour)!)],
+    ['A minute in maps', (s) => (s.minute === null ? 'Not known' : fe(s.minute))],
     ['Maps', (s) => count(s.maps)],
     ['Time played', (s) => timer(s.elapsed)],
     ['FE a map', (s) => (s.maps ? gain(s.profit / s.maps) : 'None')],

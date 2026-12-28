@@ -8,6 +8,7 @@ mod friends;
 mod minigames;
 mod names;
 mod net;
+mod own;
 mod seasons;
 mod settings;
 mod views;
@@ -405,6 +406,13 @@ impl Engine {
             c if ["build", "piece", "craft", "line.", "pictu"].iter().any(|p| c.starts_with(p)) => self.build_call(cmd, &args)?,
             c if c.starts_with("friends") => self.friend_call(cmd, &args)?,
             c if ["minigame", "tartarus.", "sea.", "arcana.", "mistville."].iter().any(|p| c.starts_with(p)) => return self.game_call(cmd, &args),
+            "prices" => self.state.lock().price_list(now),
+            "price.set" => {
+                let mut s = self.state.lock();
+                s.type_price(number("id")?, &args["each"])?;
+                s.price_list(now)
+            }
+            "maps" => self.state.lock().maps_view(),
             "price.find" => self.state.lock().find_price(&text("text")),
             "price.history" => self.price_history(number("id")?)?,
             "farm.pause" | "farm.resume" | "farm.end" => {
@@ -624,7 +632,14 @@ impl State {
             self.tracker.apply(e);
             self.dirty.insert("farm");
         }
-        self.file_away();
+        if !poll.more {
+            // All of it is read, so nothing in there says that you went on.
+            self.tracker.away(now);
+        }
+        if !self.tracker.done.is_empty() {
+            self.dirty.insert("farm");
+            self.file_away();
+        }
         poll.more
     }
 

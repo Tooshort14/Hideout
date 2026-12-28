@@ -26,6 +26,8 @@ export interface Run {
 export interface Session {
   id: number; start: number; paused: boolean; idle: boolean; counting: boolean; elapsed: number; maps: number; avgMap: number | null;
   profit: number; loot: number; cost: number; perHour: number | null; perHourPlain: number | null;
+  /** Inside maps, without town and the story. */
+  perMinute: number | null;
   lucky: { name: string; n: number; worth: number }[];
   /** The night's loot, a kind of thing at a time, what's worth the most first. */
   drops: Shown[]; unsure: number; runs: Run[];
@@ -35,13 +37,35 @@ export interface Shown { id: number; name: string; kind: string; n: number; wort
 export interface Low { name: string; kind: string; left: number; maps: number }
 export interface Named { name: string; n: number }
 export interface Farm { at: number; session: Session | null; last?: (Best & { at: number })[]; low?: Low[]; unpriced?: Named[]; costUnknown?: Named[] }
-export type PriceFrom = 'fe' | 'own' | 'friend' | 'shared';
+/** `typed`: your own guess, for what nobody has a price of. */
+export type PriceFrom = 'fe' | 'own' | 'friend' | 'shared' | 'typed';
 /** Better sold now, or worth keeping until about `day`. What's better sold fell from `day` on. `seasons`: how many earlier
  *  ones say so, 0 is this one so far. */
 export interface Tip { sell: boolean; change: number; day: number; seasons: number }
 export interface Priced extends Shown { each: number; week: number | null; from: PriceFrom; tip: Tip | null }
 export interface Bag { at: number; total: number; sorted: boolean; known: boolean; items: Priced[]; up: Priced[]; sell: Priced[]; unpriced: Named[]; prices: PriceState; season: { day: number | null; earlier: boolean; next: number | null } }
 export interface Found { id: number; name: string; each: number; sell: number; week: number | null; from: PriceFrom; who: string | null; players: number | null; tip: Tip | null }
+/** Something with a price, and how many of it you have. */
+export interface Listed extends Found { kind: string; have: number }
+export interface Prices {
+  items: Listed[];
+  /** What you said it's worth. */
+  yours: { id: number; name: string; kind: string; each: number }[];
+  /** What dropped, was paid or is in your bag, and has no price. */
+  missing: { id: number; name: string; kind: string; n: number }[];
+}
+/** All maps opened with the same things, taken together. Time, cost and FE are for one map, without the lucky drops. */
+export interface Setup {
+  name: string; tier: string; with: { id: number; name: string; n: number }[]; maps: number; time: number; cost: number;
+  /** Nobody has a price for some of what it cost. */
+  unknown: boolean;
+  perMap: number; perMinute: number | null; lucky: number; luckyFe: number;
+  /** So many maps that one good one doesn't decide. */
+  enough: boolean;
+  who: string[];
+}
+/** `all`: with your friends' maps, when you're in a group. */
+export interface Maps { at: number; mine: Setup[]; all: Setup[] | null }
 /** Day of the season and price. */
 export interface Season { season: number; now: boolean; points: [number, number][]; best: [number, number] | null }
 export interface History { id: number; name: string; today: number | null; tip: Tip | null; seasons: Season[] }
@@ -49,7 +73,7 @@ export interface Night {
   /** The season it was in, when that's over. */
   season: number | null;
   id: number; start: number; end: number; elapsed_ms: number; maps: number; profit: number; loot: number; cost: number;
-  per_hour: number | null; per_hour_plain: number | null;
+  per_hour: number | null; per_hour_plain: number | null; per_minute: number | null;
 }
 export interface Settings {
   logFile: string | null; text: number;

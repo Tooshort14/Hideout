@@ -41,7 +41,7 @@ async function look(page, where, box) {
 }
 
 const p = await d.open('#/farm');
-for (const page of ['farm', 'bag', 'builds', 'friends', 'minigames', 'setup', 'nights', 'credits']) {
+for (const page of ['farm', 'maps', 'bag', 'prices', 'builds', 'friends', 'minigames', 'setup', 'nights', 'credits']) {
   await p.evaluate((x) => { location.hash = `#/${x}`; }, page);
   await p.waitForTimeout(250);
   await look(p, page, '#app');

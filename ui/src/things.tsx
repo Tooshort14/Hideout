@@ -37,7 +37,7 @@ const PICTURES = {
 type Color = 'pink' | 'gold-kind' | 'purple' | 'teal';
 const KINDS: Record<string, [keyof typeof PICTURES, Color]> = {
   currency: ['flame', 'pink'], compass: ['compass', 'teal'], beacon: ['beacon', 'purple'], probe: ['probe', 'teal'], memory: ['scroll', 'gold-kind'], divinity: ['slate', 'gold-kind'],
-  skill: ['book', 'purple'], legendary: ['sword', 'gold-kind'], organ: ['heart', 'pink'], destiny: ['star', 'gold-kind'], prism: ['prism', 'purple'], tartarus: ['chain', 'teal'], other: ['pouch', 'teal'],
+  skill: ['book', 'purple'], legendary: ['sword', 'gold-kind'], gear: ['sword', 'teal'], organ: ['heart', 'pink'], destiny: ['star', 'gold-kind'], prism: ['prism', 'purple'], tartarus: ['chain', 'teal'], other: ['pouch', 'teal'],
 };
 /** Things without a kind of their own, by what they're called. */
 const NAMES: [RegExp, keyof typeof PICTURES, Color][] = [
@@ -47,6 +47,12 @@ const NAMES: [RegExp, keyof typeof PICTURES, Color][] = [
 function looks(kind: string, name: string): [keyof typeof PICTURES, Color] {
   const named = NAMES.find(([r]) => r.test(name));
   return named && (kind === 'other' || /^echo /i.test(name)) ? [named[1], named[2]] : KINDS[kind] ?? KINDS.other;
+}
+
+/** Its drawing alone, small, for in front of a name in a list. */
+export function Picture({ kind, name }: { kind: string; name: string }) {
+  const [picture, color] = looks(kind, name);
+  return <svg class={`pic ${color}`} viewBox="0 0 64 64" aria-hidden="true">{PICTURES[picture]}</svg>;
 }
 
 /** A thing the way the trade house shows it: what it is, how many, and what they're worth together. */

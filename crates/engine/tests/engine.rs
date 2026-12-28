@@ -492,3 +492,186 @@ fn closing_the_window_says_where_it_went_until_you_know() {
     }
     assert_eq!(n.load(std::sync::atomic::Ordering::Relaxed), 1, "three times is enough");
 }
+
+/// A night is over three hours after the last thing you did, also when the game never comes back to say so.
+#[test]
+fn a_night_ends_by_itself() {
+    let mut d = Desk::new();
+    d.game = FakeGame::new(clock() - 5 * 60 * MIN);
+    d.game.give(103, BEACON, 20);
+    d.game.login("Moose");
+    d.game.town();
+    d.game.sort_bag();
+    d.a_map("a", &[(FE, 5)]);
+    d.write();
+    let e = d.open(None);
+    catch_up(&e);
+    assert!(get(&e, "farm")["session"].is_null(), "that was hours ago: {}", get(&e, "farm"));
+    let nights = get(&e, "nights");
+    assert_eq!((nights.as_array().unwrap().len(), &nights[0]["maps"]), (1, &json!(1)), "it's with the other nights now");
+    // Less than that is only a break.
+    let mut d = Desk::new();
+    d.game = FakeGame::new(clock() - 2 * 60 * MIN);
+    d.game.login("Moose");
+    d.game.town();
+    d.a_map("a", &[(FE, 5)]);
+    d.write();
+    let e = d.open(None);
+    catch_up(&e);
+    assert_eq!(get(&e, "farm")["session"]["maps"], 1);
+}
+
+#[test]
+fn fe_a_minute_leaves_town_and_the_story_out() {
+    let mut d = Desk::new();
+    let e = d.open(None);
+    d.game.login("Moose");
+    d.game.town();
+    d.game.sort_bag();
+    d.game.map(ABYSS, "short");
+    d.game.wait(MIN);
+    d.game.pick(&[(FE, 50)]);
+    d.game.town();
+    d.write();
+    catch_up(&e);
+    assert!(get(&e, "farm")["session"]["perMinute"].is_null(), "a minute says nothing yet");
+    d.game.wait(8 * MIN);
+    d.game.map(ABYSS, "b");
+    d.game.wait(4 * MIN);
+    d.game.town();
+    d.game.story("110001", "a");
+    d.game.pick(&[(FE, 900)]);
+    d.game.town();
+    d.write();
+    catch_up(&e);
+    let a_minute = get(&e, "farm")["session"]["perMinute"].as_f64().unwrap();
+    assert!((a_minute - 10.0).abs() < 0.1, "50 FE in 5 minutes of maps: {a_minute}");
+    e.call("farm.end", json!({})).unwrap();
+    assert!((get(&e, "nights")[0]["per_minute"].as_f64().unwrap() - 10.0).abs() < 0.1);
+}
+
+/// What nobody has a price for counts for what you say it's worth, until somebody knows better.
+#[test]
+fn your_own_price_for_what_has_none() {
+    const ODD: i64 = 1112;
+    let mut d = Desk::new();
+    let e = d.open(Some(price_server(PRICES, 200)));
+    e.refresh_prices().unwrap();
+    d.game.login("Moose");
+    d.game.town();
+    d.game.sort_bag();
+    d.a_map("a", &[(ODD, 2)]);
+    d.write();
+    catch_up(&e);
+    let prices = get(&e, "prices");
+    assert_eq!((&prices["missing"][0]["id"], &prices["missing"][0]["n"], prices["yours"].as_array().unwrap().len()), (&json!(ODD), &json!(2), 0), "{prices}");
+    let loot = |e: &Engine| get(e, "farm")["session"]["loot"].as_f64().unwrap();
+    assert_eq!(loot(&e), 0.0);
+    let set = |e: &Engine, id: i64, each: Value| e.call("price.set", json!({ "id": id, "each": each }));
+    set(&e, ODD, json!(40)).unwrap();
+    assert!((loot(&e) - 70.0).abs() < 1e-6, "after the tax, like any other price");
+    let bag = get(&e, "bag");
+    let row = bag["items"].as_array().unwrap().iter().find(|i| i["id"] == ODD).unwrap();
+    assert_eq!((&row["from"], &row["each"]), (&json!("typed"), &json!(40.0)));
+    let prices = get(&e, "prices");
+    assert_eq!((&prices["yours"][0]["id"], &prices["yours"][0]["each"], prices["missing"].as_array().unwrap().len()), (&json!(ODD), &json!(40.0), 0));
+    assert_eq!(prices["yours"][0]["kind"], "gear");
+    // It's still there the next day, and gone when you say so.
+    e.stop();
+    drop(e);
+    let e = d.open(None);
+    catch_up(&e);
+    assert!((loot(&e) - 70.0).abs() < 1e-6);
+    set(&e, ODD, Value::Null).unwrap();
+    assert_eq!(loot(&e), 0.0);
+    // Nonsense, and what has a price already.
+    for odd in [json!(0), json!(-4), json!("x"), json!(1e12)] {
+        assert!(set(&e, ODD, odd).is_err());
+    }
+    assert!(set(&e, RESONANCE, json!(5)).unwrap_err().contains("has a price"));
+    assert!(set(&e, FE, json!(5)).is_err());
+    // A price check in the game counts over it.
+    set(&e, ODD, json!(40)).unwrap();
+    d.game.at = clock() - 1000;
+    d.game.search(ODD, &[8.0, 8.0, 8.0]);
+    d.write();
+    catch_up(&e);
+    assert!((loot(&e) - 14.0).abs() < 1e-6, "{}", loot(&e));
+    assert_eq!(get(&e, "prices")["yours"].as_array().unwrap().len(), 0, "so there's nothing of yours to change");
+}
+
+#[test]
+fn every_price_there_is() {
+    let mut d = Desk::new();
+    let e = d.open(Some(price_server(PRICES, 200)));
+    e.refresh_prices().unwrap();
+    d.game.login("Moose");
+    d.game.town();
+    d.game.sort_bag();
+    d.game.at = clock() - 1000;
+    d.game.search(10250, &[0.7, 0.8, 0.9]);
+    d.write();
+    catch_up(&e);
+    let all = get(&e, "prices");
+    let rows: Vec<(i64, &str, &str, f64)> = all["items"].as_array().unwrap().iter().map(|r| (r["id"].as_i64().unwrap(), r["kind"].as_str().unwrap(), r["from"].as_str().unwrap(), r["each"].as_f64().unwrap())).collect();
+    assert_eq!(rows.len(), 3, "Flame Elementium is what prices are in: {all}");
+    assert!(rows.contains(&(10250, "compass", "own", 0.8)) && rows.contains(&(RESONANCE, "other", "shared", 1.6)), "{rows:?}");
+    let beacon = all["items"].as_array().unwrap().iter().find(|r| r["id"] == BEACON).unwrap();
+    assert_eq!((&beacon["have"], &beacon["players"]), (&json!(20), &json!(8)));
+}
+
+/// Up 35,838 percent, the site said of a compass once: the price a week before was a mistake.
+#[test]
+fn a_change_nobody_believes_isnt_shown() {
+    let d = Desk::new();
+    let e = d.open(Some(price_server(r#"{"currency":"FE","items":[{"id":10250,"name":"Sandlord Compass","price":62.5,"players7d":4,"change24h":null,"change7d":358.375},{"id":5028,"name":"Netherrealm resonance","price":1.6,"players7d":4,"change24h":null,"change7d":0.7}]}"#, 200)));
+    e.refresh_prices().unwrap();
+    let week = |id: i64| get(&e, "prices")["items"].as_array().unwrap().iter().find(|r| r["id"] == id).unwrap()["week"].clone();
+    assert_eq!((week(10250), week(RESONANCE)), (Value::Null, json!(0.7)));
+}
+
+#[test]
+fn which_maps_pay_best() {
+    const COMPASS: i64 = 10250;
+    let mut d = Desk::new();
+    d.game.give(103, COMPASS, 90);
+    d.game.give(103, BEACON, 40);
+    let e = d.open(Some(price_server(PRICES, 200)));
+    e.refresh_prices().unwrap();
+    d.game.at = clock() - 170 * MIN;
+    d.game.login("Moose");
+    d.game.town();
+    d.game.sort_bag();
+    d.game.search(COMPASS, &[2.0, 2.0, 2.0]);
+    let play = |d: &mut Desk, visit: &str, cost: &[(i64, i64)], loot: i64| {
+        d.game.pay(cost);
+        d.game.map(ABYSS, visit);
+        d.game.wait(2 * MIN);
+        d.game.pick(&[(FE, loot)]);
+        d.game.town();
+        d.game.wait(5000);
+    };
+    for i in 0..22 {
+        play(&mut d, &format!("a{i}"), &[(BEACON, 1), (RESONANCE, 0), (COMPASS, 2)], 20);
+    }
+    d.game.wait(1000);
+    d.write();
+    catch_up(&e);
+    e.call("farm.end", json!({})).unwrap();
+    for i in 0..3 {
+        play(&mut d, &format!("b{i}"), &[(BEACON, 1)], 40);
+    }
+    d.write();
+    catch_up(&e);
+    let v = get(&e, "maps");
+    let rows = v["mine"].as_array().unwrap();
+    assert_eq!(rows.len(), 2, "{v}");
+    let r = &rows[0];
+    assert_eq!((&r["name"], &r["tier"], &r["maps"], &r["enough"]), (&json!("Glacial Abyss"), &json!("8-0"), &json!(22), &json!(true)), "with enough maps it comes first, whatever the others made: {v}");
+    assert_eq!(r["with"], json!([{ "id": COMPASS, "name": "Sandlord Compass", "n": 2 }]));
+    let near = |v: &Value, to: f64| (v.as_f64().unwrap() - to).abs() < 0.05;
+    assert!(near(&r["cost"], 5.6) && near(&r["perMap"], 14.4) && near(&r["perMinute"], 7.2), "{r}");
+    assert_eq!((&rows[1]["maps"], &rows[1]["enough"], &rows[1]["with"]), (&json!(3), &json!(false), &json!([])));
+    assert!(near(&rows[1]["perMap"], 38.4), "{v}");
+    assert!(v["all"].is_null(), "you're not in a group");
+}

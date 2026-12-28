@@ -12,6 +12,7 @@ const MOST_MEMBERS = 40;
 const MOST_BUILDS = 10;
 const MOST_DAYS = 14;
 const MOST_CHECKS = 300;
+const MOST_SETUPS = 40;
 const MOST_BODY = 300_000;
 const MOST_BUILD = 200_000;
 const DAY_MS = 86_400_000;
@@ -125,6 +126,15 @@ const date = (ms) => new Date(ms).toISOString().slice(0, 10);
 /** Which season somebody plays in, by the game's own number, when they said so. Each has an auction house of its own. */
 const seasoned = (body) => (Number.isInteger(body.season) && body.season > 0 && body.season < 1e6 ? body.season : null);
 
+/** A map somebody runs, with what it's opened with, and what all of those made. Null when it makes no sense. */
+function setup(s) {
+  const whole = (n, most) => Number.isInteger(n) && n > 0 && n < most;
+  const name = short(s?.name, 60);
+  if (!name || !whole(s.maps, 1e6) || !whole(s.ms, 1e12) || ![s.cost, s.profit].every(Number.isFinite)) return null;
+  const items = (Array.isArray(s.with) ? s.with : []).filter((w) => Array.isArray(w) && whole(w[0], 1e12) && whole(w[1], 1e6)).slice(0, 12).map(([item, n]) => [item, n]);
+  return { name, tier: short(s.tier, 12), with: items, maps: s.maps, ms: s.ms, cost: number(s.cost, 1e9), profit: number(s.profit, 1e9), lucky: whole(s.lucky, 1e6) ? s.lucky : 0, luckyFe: number(s.luckyFe, 1e9), unknown: s.unknown === true };
+}
+
 /**
  * Takes what a member's app tells about them. A hidden member's numbers are erased, not just left out. Two messages may
  * cross on the way: each step goes by what the database says at that moment, so an older one never undoes the hiding.
@@ -135,7 +145,7 @@ async function tell(db, me, body, now) {
   const work = [];
   if (typeof body.hidden === 'boolean') {
     work.push(db.prepare('UPDATE members SET hidden = ? WHERE id = ?').bind(body.hidden ? 1 : 0, me.id));
-    if (body.hidden) work.push(db.prepare('DELETE FROM days WHERE member = ?').bind(me.id), db.prepare('DELETE FROM checks WHERE member = ?').bind(me.id));
+    if (body.hidden) work.push(db.prepare('UPDATE members SET setups = NULL WHERE id = ?').bind(me.id), db.prepare('DELETE FROM days WHERE member = ?').bind(me.id), db.prepare('DELETE FROM checks WHERE member = ?').bind(me.id));
   }
   if (days.length) work.push(db.prepare('DELETE FROM days WHERE member = ? AND day < ?').bind(me.id, first));
   for (const d of days) {
@@ -145,6 +155,10 @@ async function tell(db, me, body, now) {
   const season = seasoned(body);
   if (season) {
     work.push(db.prepare('UPDATE members SET season = ?1 WHERE id = ?2 AND season IS NOT ?1').bind(season, me.id));
+    if (Array.isArray(body.setups)) {
+      const list = body.setups.map(setup).filter(Boolean).slice(0, MOST_SETUPS);
+      work.push(db.prepare('UPDATE members SET setups = CASE hidden WHEN 0 THEN ?1 END WHERE id = ?2').bind(list.length ? JSON.stringify({ season, list }) : null, me.id));
+    }
     const fine = (c) => Number.isInteger(c?.item) && c.item > 0 && Number.isFinite(c.price) && c.price > 0 && c.price < 1e9 && Number.isInteger(c.at) && c.at > now - CHECK_MS && c.at < now + DAY_MS;
     const checks = (Array.isArray(body.checks) ? body.checks : []).filter(fine).slice(0, MOST_CHECKS);
     if (checks.length) {
@@ -165,11 +179,13 @@ async function tell(db, me, body, now) {
 async function board(db, me, now) {
   const [group, members, days, builds, checks] = await db.batch([
     db.prepare('SELECT name, invite FROM groups WHERE id = ?').bind(me.grp),
-    db.prepare('SELECT id, name, maker, hidden, playing, seen FROM members WHERE grp = ? ORDER BY joined').bind(me.grp),
+    db.prepare('SELECT id, name, maker, hidden, playing, seen, setups FROM members WHERE grp = ? ORDER BY joined').bind(me.grp),
     db.prepare('SELECT d.* FROM days d JOIN members m ON m.id = d.member WHERE m.grp = ? AND m.hidden = 0').bind(me.grp),
     db.prepare('SELECT b.id, b.member, b.name, b.hero, b.made FROM builds b JOIN members m ON m.id = b.member WHERE m.grp = ? ORDER BY b.made DESC').bind(me.grp),
     db.prepare('SELECT item, price, at, member AS who FROM checks WHERE grp = ? AND season = ? ORDER BY at DESC LIMIT 500').bind(me.grp, me.season ?? 0),
   ]);
+  // Each league has its own prices, so what a map makes in another one says nothing here.
+  const setups = (m) => { const s = m.hidden || !m.setups ? null : JSON.parse(m.setups); return s && s.season === me.season ? s.list : []; };
   const of = (rows, id) => rows.results.filter((r) => r.member === id);
   return {
     group: group.results[0].name,
@@ -178,6 +194,7 @@ async function board(db, me, now) {
       id: m.id, name: m.name, me: m.id === me.id, maker: !!m.maker, hidden: !!m.hidden, playing: m.playing && now - m.seen < PLAYING_MS ? JSON.parse(m.playing) : null,
       days: of(days, m.id).map((d) => ({ day: d.day, fe: d.fe, lucky: d.lucky, luckyFe: d.lucky_fe })),
       builds: of(builds, m.id).map((b) => ({ id: b.id, name: b.name, hero: b.hero, made: b.made })),
+      setups: setups(m),
     })),
     checks: checks.results,
   };

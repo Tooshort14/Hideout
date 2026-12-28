@@ -87,6 +87,31 @@ test('price checks go when you hide, and when you leave', async () => {
   assert.deepEqual((await see(moose)).checks.map((c) => c.item), [1]);
 });
 
+test('the maps you run show to your group, for the season you\u2019re in', async () => {
+  const moose = await start('Maps', 'Moose');
+  const tay = (await ask('POST', '/join', { invite: (await see(moose)).invite, name: 'Tay' })).key;
+  const one = { name: 'Glacial Abyss', tier: '8-0', with: [[10250, 2]], maps: 22, ms: 2_640_000, cost: 120.5, profit: 310, lucky: 1, luckyFe: 90, unknown: false };
+  const of = (v, name) => v.members.find((m) => m.name === name).setups;
+  assert.deepEqual(of(await see(moose), 'Tay'), [], 'none yet');
+  await ask('POST', '/board', { season: 1701, setups: [one] }, moose);
+  assert.deepEqual(of(await ask('POST', '/board', { season: 1701 }, tay), 'Moose'), [one]);
+  assert.deepEqual(of(await ask('POST', '/board', { season: 1701 }, moose), 'Moose'), [one], 'an app that says nothing about them changes nothing');
+  assert.deepEqual(of(await ask('POST', '/board', { season: 1601 }, tay), 'Moose'), [], 'somebody in another season doesn\u2019t see them');
+  await ask('POST', '/board', { season: 1801 }, moose);
+  assert.deepEqual(of(await ask('POST', '/board', { season: 1801 }, tay), 'Moose'), [], 'and they don\u2019t come along to the next one');
+  // Only what makes sense, and an app can rely on that.
+  const odd = [{ ...one, maps: -3 }, { ...one, maps: 2.5 }, { ...one, name: '' }, { ...one, ms: 'long' }, { ...one, profit: null }, 7, null, { ...one, with: 'x', name: 'y'.repeat(200), extra: 'z', lucky: -1, unknown: 'yes', tier: 5 }, { ...one, with: [[1, 2], [3], 'x', [4, -1], [5.5, 1]] }];
+  const kept = of(await ask('POST', '/board', { season: 1801, setups: odd }, moose), 'Moose');
+  assert.deepEqual(kept, [{ ...one, name: 'y'.repeat(60), tier: '', with: [], lucky: 0 }, { ...one, with: [[1, 2]] }]);
+  assert.equal(of(await ask('POST', '/board', { season: 1801, setups: Array(200).fill(one) }, moose), 'Moose').length, 40);
+  assert.deepEqual(of(await ask('POST', '/board', { season: 1801, setups: [] }, moose), 'Moose'), []);
+  await ask('POST', '/board', { season: 1801, setups: [one] }, moose);
+  await ask('POST', '/board', { hidden: true, season: 1801, setups: [one] }, moose);
+  assert.deepEqual(of(await see(tay), 'Moose'), []);
+  assert.equal((await b.db.prepare("SELECT setups FROM members WHERE name = 'Moose' AND grp = (SELECT id FROM groups WHERE name = 'Maps')").first()).setups, null, 'hidden is erased');
+  assert.deepEqual(of(await ask('POST', '/board', { season: 1801, setups: [one] }, moose), 'Moose'), [], 'staying hidden needs no reminder');
+});
+
 test('messages that cross never undo the hiding', async () => {
   const key = await start('Cross', 'Rico');
   const days = [{ day: today, fe: 50 }];

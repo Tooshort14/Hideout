@@ -1,5 +1,5 @@
 // Runs the real server code on this machine, for tests and for trying the app: `node board.js [port]`.
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { convertV4MiniflareOptions, Miniflare } from 'miniflare';
 
@@ -10,7 +10,8 @@ export async function board(port, slow = false) {
     telemetry: { enabled: false },
   });
   const db = await mf.getD1Database('DB');
-  for (const s of readFileSync(here('migrations/0001_board.sql'), 'utf8').replace(/^--.*$/gm, '').split(';').map((x) => x.trim()).filter(Boolean)) await db.prepare(s).run();
+  const all = readdirSync(here('migrations')).sort().map((f) => readFileSync(here(`migrations/${f}`), 'utf8')).join('\n');
+  for (const s of all.replace(/^--.*$/gm, '').split(';').map((x) => x.trim()).filter(Boolean)) await db.prepare(s).run();
   return { url: String(await mf.ready).replace(/\/$/, ''), db, stop: () => mf.dispose() };
 }
 

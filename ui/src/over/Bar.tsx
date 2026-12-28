@@ -26,6 +26,7 @@ function Small({ f, s, show }: { f: Farm; s: Session | null; show: string[] }) {
   const all = [
     show.includes('tonight') && total,
     show.includes('hour') && s?.perHour != null && part('hour', 'an hour', fe(s.perHour)),
+    show.includes('minute') && s?.perMinute != null && part('minute', 'a minute', fe(s.perMinute)),
     show.includes('map') && run && part('map', run.story ? 'story' : 'map', gain(run.profit), tone(run.profit)),
     show.includes('time') && run && !s?.paused && part('time', '', timer(run.time + (run.inside ? since(f) : 0))),
     show.includes('maps') && !!s?.maps && part('maps', 'maps', count(s.maps)),
@@ -50,10 +51,11 @@ function Big({ f, s }: { f: Farm; s: Session | null }) {
       {!bad && status.value?.state === 'sort-bag' && <p class="note">Log in again in the game, or sort your bag once.</p>}
       <div class="lines">
         <p><span>An hour</span><span class="n">{s?.perHour != null ? fe(s.perHour) : 'Not yet'}</span></p>
+        {s?.perMinute != null && <p><span>A minute in maps</span><span class="n">{fe(s.perMinute)}</span></p>}
         {s?.perHourPlain != null && <p><span>Without your {s.lucky.length === 1 ? 'lucky drop' : `${s.lucky.length} lucky drops`}</span><span class="n">{fe(s.perHourPlain)}</span></p>}
         {!!s?.maps && <p><span>Maps{s.avgMap ? `, ${about(s.avgMap)} each` : ''}</span><span class="n">{count(s.maps)}</span></p>}
         {run?.now && <p><span>{run.story ? 'The story' : 'This map'}, {timer(run.time + (run.inside ? tick : 0))} in</span><span class={`n ${tone(run.profit)}`}>{gain(run.profit)}</span></p>}
-        {f.last?.slice(0, 3).map((d) => <p key={`${d.at}${d.name}`} class={`drop ${d.lucky ? 'look bold' : ''}`}><span>{d.name}{d.lucky ? ', lucky' : d.n > 1 ? `, ${count(d.n)}` : ''}</span><span class="bold">{fe(d.worth)}</span></p>)}
+        {f.last?.slice(0, s?.perHourPlain != null ? 2 : 3).map((d) => <p key={`${d.at}${d.name}`} class={`drop ${d.lucky ? 'look bold' : ''}`}><span>{d.name}{d.lucky ? ', lucky' : d.n > 1 ? `, ${count(d.n)}` : ''}</span><span class="bold">{fe(d.worth)}</span></p>)}
       </div>
       {f.low?.slice(0, 2).map((l) => <p key={l.name} class="note">{lowText(l)}</p>)}
       {set.bar.locked ? <p class="dust">Locked. {set.keys.lock.replaceAll('+', ' + ')} unlocks it.</p> : (

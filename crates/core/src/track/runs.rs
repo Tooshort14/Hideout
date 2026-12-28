@@ -268,6 +268,11 @@ impl Tracker {
         }
     }
 
+    /// The same by the clock, once all of the log is read: the game may never come back to say so.
+    pub fn away(&mut self, clock: i64) {
+        self.new_night(clock);
+    }
+
     fn arrive(&mut self, at: i64, map: &str, area: &str, kind: &str, town: bool) {
         self.story = None;
         // From inside a map it's a part of that map that has no name.

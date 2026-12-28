@@ -16,11 +16,19 @@ Then Hideout takes you through three steps: it finds the game, you press **Enabl
 
 **Farming.** What every map made after its costs, and what an hour is worth, with and without the lucky drops. A thin line over the game counts along.
 
+**Maps.** Which maps pay best with which compasses, from your own maps and your friends'.
+
+![The Maps page: what each setup makes in a map and in a minute](docs/pictures/maps.png)
+
 **Bag.** What everything is worth after the tax, and what's better sold now, going by how prices went last season.
 
 ![The Bag page: a card for everything, with what it's worth and whether to sell it](docs/pictures/bag.png)
 
 ![One item: what it cost last season, what it costs now, and whether to sell it](docs/pictures/price.png)
+
+**Prices.** Every price there is, by kind, and what's going up or down. Something nobody has a price for can get one from you.
+
+![The Prices page: every price, what you get after the tax, and how it went this week](docs/pictures/prices.png)
 
 **Builds.** Copy a build out of the game by pointing at its gear. When you open the crafter, their piece is next to it, with the lines you still need.
 

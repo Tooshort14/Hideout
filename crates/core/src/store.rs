@@ -23,6 +23,9 @@ pub struct PastSession {
     pub cost: f64,
     pub per_hour: Option<f64>,
     pub per_hour_plain: Option<f64>,
+    /// FE a minute inside maps. Nights from before 0.4 don't have it.
+    #[serde(default)]
+    pub per_minute: Option<f64>,
     /// The best lucky drop of the night: item, how many, FE.
     #[serde(default)]
     pub lucky: Option<(i64, i64, f64)>,
@@ -127,6 +130,13 @@ impl Store {
         Ok(rows.flatten().filter_map(|j| serde_json::from_str(&j).ok()).collect())
     }
 
+    /// Everything that was played since then, whole.
+    pub fn sessions_since(&self, start: i64) -> Result<Vec<Session>> {
+        let mut q = self.db.prepare("SELECT session FROM sessions WHERE start >= ?1").map_err(text)?;
+        let rows = q.query_map([start], |r| r.get::<_, String>(0)).map_err(text)?;
+        Ok(rows.flatten().filter_map(|j| serde_json::from_str(&j).ok()).collect())
+    }
+
     pub fn session(&self, id: i64) -> Result<Option<(PastSession, Session)>> {
         let row: Option<(String, String)> =
             self.db.query_row("SELECT summary, session FROM sessions WHERE id = ?1", [id], |r| Ok((r.get(0)?, r.get(1)?))).optional().map_err(text)?;
@@ -196,7 +206,7 @@ mod tests {
     fn survives_reopening() {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("deeper/hideout.db");
-        let past = |id| PastSession { id, start: id, end: id + 5, elapsed_ms: 5, maps: 1, profit: 2.0, loot: 3.0, cost: 1.0, per_hour: Some(4.0), per_hour_plain: None, lucky: None };
+        let past = |id| PastSession { id, start: id, end: id + 5, elapsed_ms: 5, maps: 1, profit: 2.0, loot: 3.0, cost: 1.0, per_hour: Some(4.0), per_hour_plain: None, per_minute: None, lucky: None };
         {
             let s = Store::open(&path).unwrap();
             s.keep("spot", &("a", 3)).unwrap();

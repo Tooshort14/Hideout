@@ -51,6 +51,9 @@ pub struct PriceBook {
     pub own: HashMap<i64, Own>,
     #[serde(default)]
     pub friends: HashMap<i64, Theirs>,
+    /// What you said one is worth. Only counts while nobody knows a price.
+    #[serde(default)]
+    pub typed: HashMap<i64, f64>,
     /// When the season began. What things cost before that counts for nothing.
     #[serde(default)]
     pub since: i64,
@@ -70,6 +73,8 @@ pub enum From {
     Own,
     Friend,
     Shared,
+    /// Your own guess.
+    Typed,
 }
 
 impl Shared {
@@ -108,6 +113,11 @@ impl Shared {
 impl PriceBook {
     /// The price of one, before tax, and where it's from.
     pub fn unit(&self, item: i64) -> Option<(f64, From)> {
+        self.seen(item).or_else(|| Some((*self.typed.get(&item)?, From::Typed)))
+    }
+
+    /// The same, but only what somebody saw it go for.
+    pub fn seen(&self, item: i64) -> Option<(f64, From)> {
         if item == FE {
             return Some((1.0, From::Fe));
         }
@@ -125,6 +135,7 @@ impl PriceBook {
     pub fn new_season(&mut self, season: u16, since: i64) {
         if self.shared.season != Some(season) {
             self.shared = Shared { season: Some(season), ..Shared::default() };
+            self.typed.clear();
         }
         self.own.retain(|_, o| o.at >= since);
         self.friends.retain(|_, f| f.at >= since);
@@ -146,7 +157,7 @@ impl Worth for PriceBook {
 
     fn buy(&self, item: i64) -> Option<f64> {
         let swapped = || self.swaps.get(&item).and_then(|(other, n)| Some(self.unit(*other)?.0 * n));
-        self.unit(item).map(|(p, _)| p).or_else(swapped)
+        self.seen(item).map(|(p, _)| p).or_else(swapped).or_else(|| self.typed.get(&item).copied())
     }
 }
 
@@ -222,6 +233,23 @@ mod tests {
         assert_eq!(b.unit(123), Some((9.0, From::Friend)), "an old one is still better than none");
         b.new_season(15, 1_700);
         assert_eq!((b.unit(123), b.friends.len()), (None, 0), "but not one from another season");
+    }
+
+    #[test]
+    fn your_guess_counts_when_nobody_knows() {
+        let mut b = book();
+        b.typed.insert(123, 40.0);
+        b.typed.insert(5028, 9.0);
+        assert_eq!((b.unit(123), b.unit(5028)), (Some((40.0, From::Typed)), Some((1.6, From::Shared))));
+        assert_eq!((b.sell(123), b.buy(123)), (Some(35.0), Some(40.0)));
+        b.swaps.insert(123, (5028, 2.0));
+        assert_eq!(b.buy(123), Some(3.2), "what it costs to get counts over a guess");
+        b.new_season(15, 1_700);
+        assert_eq!(b.unit(123), None);
+        // Said again, as at every start, it's still the same season.
+        b.typed.insert(123, 40.0);
+        b.new_season(15, 1_700);
+        assert_eq!(b.unit(123), Some((40.0, From::Typed)));
     }
 
     #[test]

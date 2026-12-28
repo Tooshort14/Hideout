@@ -113,7 +113,7 @@ function Enter({ gone }: { gone: boolean }) {
           <div class="row"><Do class="main" disabled={!group.trim() || !name.trim()} go={() => todo('friends.start', { group, name })}>Start it</Do></div>
         </section>
       </div>
-      <p class="dust" style={{ maxWidth: '42rem' }}>Friends in the group see your name, the FE you make each day, your lucky drops, the map you’re in, the prices you check and the builds you share. Nobody can look without an invite, except the friend who runs the server. You can hide your numbers and your price checks at any time, and leaving erases everything you shared.</p>
+      <p class="dust" style={{ maxWidth: '42rem' }}>Friends in the group see your name, the FE you make each day, your lucky drops, the map you’re in, the maps you run and what they make, the prices you check and the builds you share. Nobody can look without an invite, except the friend who runs the server. You can hide your numbers and your price checks at any time, and leaving erases everything you shared.</p>
     </>
   );
 }

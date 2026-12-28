@@ -62,6 +62,25 @@ export async function walk(p, { ok, shot, game }) {
     await p.getByText('No price for').waitFor();
     await p.getByRole('searchbox').fill('');
   });
+  await page('own-prices', async () => {
+    await to('Prices');
+    await h1('Prices');
+    await button('Your own prices').click();
+    const box = p.getByRole('dialog', { name: 'Your own prices' });
+    await box.getByLabel(/^What one .* is worth, in FE$/).first().fill('12');
+    await shot('own-prices-typing');
+    await box.getByRole('button', { name: 'Save' }).first().click();
+    await box.getByText('counts for 12.0 FE now').waitFor();
+    await box.getByRole('button', { name: /^Take back/ }).click();
+    await box.getByText('Taken back.').waitFor();
+    await p.keyboard.press('Escape');
+    await box.waitFor({ state: 'detached' });
+  });
+  await page('maps', async () => {
+    await to('Maps');
+    await h1('Which maps pay best');
+    ok(await p.getByRole('rowheader', { name: /^Glacial Abyss 8-0/ }).count() === 1, 'maps: all of the night\u2019s maps are one setup');
+  });
   await page('builds', async () => { await to('Builds'); await h1('Copy a build'); });
   await page('friends', async () => { await to('Friends'); await h1('Friends'); });
   await page('minigames', async () => {

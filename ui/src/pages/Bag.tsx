@@ -7,15 +7,16 @@ import type { Bag as BagView, Found, Priced, Tip } from '../types';
 import { ago, because, count, date, each, fe, loses, sell, some } from '../words';
 import { NewSeason, seasonIsNew, together, unheard } from './Farm';
 import { PriceBox, PriceHistory } from './History';
+import { OwnPrices } from './OwnPrices';
 
-interface Thing { id: number; name: string }
+export interface Thing { id: number; name: string }
 
 /** An item's name. Clicking it shows how its price went. */
-function Name({ of, look }: { of: Thing; look: (t: Thing) => void }) {
+export function Name({ of, look }: { of: Thing; look: (t: Thing) => void }) {
   return <button type="button" class="name" onClick={() => look({ id: of.id, name: of.name })}>{of.name}</button>;
 }
 
-function Advice({ tip }: { tip: Tip | null }) {
+export function Advice({ tip }: { tip: Tip | null }) {
   const day = bag.value?.season.day ?? null;
   return tip && <span class={`bold ${tip.sell ? 'look' : 'gain'}`} title={because(tip, day)}>{tip.sell ? sell(tip, day) : <>Keep<span class="more"> until day {tip.day}</span></>}</span>;
 }
@@ -52,6 +53,9 @@ export function PriceCredit() {
   );
 }
 
+/** Who saw it go for that. */
+export const seenBy = (f: Found): string => (f.from === 'typed' ? 'your own price' : f.from === 'own' ? 'you' : f.who ?? (f.players ? some(f.players, 'player') : ''));
+
 function Check({ text, look }: { text: string; look: (t: Thing) => void }) {
   const [found, setFound] = useState<Found[] | null>(null);
   useEffect(() => {
@@ -68,7 +72,7 @@ function Check({ text, look }: { text: string; look: (t: Thing) => void }) {
         <thead><tr><th class="l" scope="col">Item</th><th scope="col">Price each</th><th scope="col">You get</th><th scope="col">This week</th>{tips && <th scope="col">Sell or keep</th>}<th scope="col">Seen by</th></tr></thead>
         <tbody>{found.map((f) => (
           <tr key={f.id}><th class="l" scope="row"><Name of={f} look={look} /></th><td class="bold">{each(f.each)}</td><td>{each(f.sell)}</td><td><Trend change={f.week} /></td>{tips && <td><Advice tip={f.tip} /></td>}
-            <td class="dust">{f.from === 'own' ? 'you' : f.who ?? (f.players ? `${count(f.players)} players` : '')}</td></tr>
+            <td class="dust">{seenBy(f)}</td></tr>
         ))}</tbody>
       </table>
     </div>
@@ -79,6 +83,7 @@ export function Bag() {
   const [text, setText] = useState('');
   const [looking, look] = useState<Thing | null>(null);
   const [list, setList] = useState(kept);
+  const [typing, setTyping] = useState(false);
   const b = bag.value;
   if (!b) return null;
   const tips = b.items.some((i) => i.tip), first = b.sell[0] ?? b.up[0], full = b.items.length > 0 || b.unpriced.length > 0;
@@ -122,8 +127,10 @@ export function Bag() {
           )}
           {b.unpriced.length > 0 && (
             <details><summary>{some(b.unpriced.length, 'more thing')} without a price</summary>
-              <p class="dust" style={{ marginTop: '.5rem' }}>{b.unpriced.map((u) => `${u.name}${u.n > 1 ? `, ${count(u.n)}` : ''}`).join('; ')}</p></details>
+              <p class="dust" style={{ marginTop: '.5rem' }}>{b.unpriced.map((u) => `${u.name}${u.n > 1 ? `, ${count(u.n)}` : ''}`).join('; ')}</p>
+              <div class="row" style={{ marginTop: '.6rem' }}><button type="button" onClick={() => setTyping(true)}>Type in what they’re worth</button></div></details>
           )}
+          {typing && <OwnPrices close={() => setTyping(false)} />}
         </>
       )}
       <PriceCredit />
