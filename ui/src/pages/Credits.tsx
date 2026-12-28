@@ -10,7 +10,7 @@ const PARTS: [string, string, string, string][] = [
   ['Warden', 'arcasti', 'https://github.com/arcasti/tli-warden', 'The Tartarus helper'],
   ['TLI Blessing Helper', 'Apheliops', 'https://github.com/Apheliops/TLI-Blessing', 'How the Void Sea’s drops are worked out'],
   ['SmartTorch', 'lauhinsnsd-dotcom', 'https://github.com/lauhinsnsd-dotcom/SmartTorch', 'The numbers a Void Sea Whisper can have'],
-  ['Atkinson Hyperlegible Next', 'Braille Institute', 'https://www.brailleinstitute.org/freefont/', 'The letters you’re reading'],
+  ['Source Sans 3', 'Adobe', 'https://github.com/adobe-fonts/source-sans', 'The letters you’re reading'],
 ];
 
 export function Credits() {

@@ -15,8 +15,8 @@ export function Helper() {
   const byHand = m.path || m.day, a = m.advice;
   return (
     <div ref={ref} class={`panel helper ${byHand ? 'wide' : ''} ${m.busy ? 'busy' : ''}`} style={fits}>
-      <div class="spread grab" style={{ flexWrap: 'nowrap' }} onMouseDown={(e) => void drag(e)}>
-        <h2 class="dust">{m.name}</h2>
+      <div class="spread grab cap" style={{ flexWrap: 'nowrap' }} onMouseDown={(e) => void drag(e)}>
+        <h2>{m.name}</h2>
         <Do class="small" go={() => todo('minigame.close')}>Hide</Do>
       </div>
       {m.path && <Arcana p={m.path} />}

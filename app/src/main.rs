@@ -42,8 +42,8 @@ fn show_main(app: &AppHandle) {
             .title(APP_NAME)
             .inner_size(1280.0, 860.0)
             .min_inner_size(860.0, 600.0)
-            // The board's green, so nothing flashes white before the page is there.
-            .background_color(tauri::window::Color(31, 59, 54, 255))
+            // The page's own dark gray, so nothing flashes white before the page is there.
+            .background_color(tauri::window::Color(38, 39, 42, 255))
             .build()
             .ok()
     });

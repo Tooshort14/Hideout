@@ -17,6 +17,10 @@ A group of friends used a loot tracker, a build planner, a minigame helper and a
 - What leaves the PC: asking tlicompanion.com for prices, looking for a new version, and what the Friends page shows to your group, once you're in one. Nothing else.
 - Prices come with their credit and link, and at most once every ten minutes.
 
+## How it looks
+
+Like the game's own windows, so nobody has to learn it: dark gray, gold for where you are, light blue for what you gained or have, red for what it cost, and things on cards with a price under them. All colors are at the top of `ui/src/style.css`. The pictures on the cards (`ui/src/things.tsx`) are our own, one for each kind of thing: the game's belong to its makers. A card's color only says what kind of thing it is, not how rare.
+
 ## The game's log
 
 `TorchLight/Saved/Logs/UE_game.log`. It's off at every start of the game until somebody presses Enable Log (Esc, Other). `crates/core/src/log/reader.rs` turns it into events, `crates/core/src/track` counts them.

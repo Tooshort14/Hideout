@@ -9,7 +9,7 @@ const list = (...rows) => JSON.stringify({ currency: 'FE', items: rows.map(([id,
 const d = await desk({ now: OPENS - 10 * MIN, zone: 'America/Los_Angeles', env: { PRICES } });
 await d.game(...goodNight());
 const farm = await d.open('#/farm'), bag = await d.open('#/bag'), mini = await d.open('#/over/bar', { width: 700, height: 120 });
-const big = () => farm.locator('.big').first().innerText();
+const big = () => farm.locator('.big').first().innerText().then((t) => t.replace(/\s+/g, ' '));
 const refresh = async () => { try { await d.call('prices.refresh'); } catch { /* the page says it */ } await farm.waitForTimeout(700); };
 
 // Ten to six.
@@ -55,6 +55,7 @@ ok(/\?/.test(await row.innerText()), 'nobody knows yet what the beacon was worth
 // You look up what you have the most of.
 await d.game(['search', RESONANCE, [6, 6, 6.5]]);
 ok(/6\.0/.test(await row.locator('td').nth(1).innerText()), `now the beacon has a price too: ${await row.locator('td').nth(1).innerText()}`);
+await bag.getByRole('button', { name: 'List', exact: true }).click();
 ok(await bag.getByRole('row').filter({ hasText: 'Netherrealm resonance' }).count() === 1, 'and what you looked up is worth something in the bag');
 await farm.screenshot({ path: `${shots}/launch-6-maps.png` });
 await bag.screenshot({ path: `${shots}/launch-7-price-check.png` });

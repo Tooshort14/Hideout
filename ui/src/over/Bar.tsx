@@ -2,6 +2,7 @@ import type { ComponentChildren } from 'preact';
 import { useEffect } from 'preact/hooks';
 import { Do } from '../parts';
 import { lowText, since } from '../pages/Farm';
+import { Big as Total, Flame } from '../things';
 import { act, change, farm, settings, status } from '../store';
 import type { Farm, Session } from '../types';
 import { about, count, fe, gain, timer, tone, tonight } from '../words';
@@ -32,6 +33,7 @@ function Small({ f, s, show }: { f: Farm; s: Session | null; show: string[] }) {
   ].filter(Boolean);
   return (
     <>
+      <Flame />
       {status.value?.state === 'sort-bag' && <p><b class="look">Log in again, or sort your bag</b></p>}
       {all.length ? all : total}
       {s?.paused && <p><b class="look">paused</b></p>}
@@ -43,7 +45,7 @@ function Big({ f, s }: { f: Farm; s: Session | null }) {
   const tick = since(f), bad = short(), run = s?.runs[0], set = settings.value!;
   return (
     <>
-      <div><h1 class={s ? tone(s.profit) : ''}>{s ? gain(s.profit) : '0'} FE</h1><p class="dust">{tonight(s ? s.start : f.at).toLowerCase()}, after map costs{s?.paused ? ', paused' : ''}</p></div>
+      <div class="cap"><h1>{tonight(s ? s.start : f.at)}{s?.paused ? ', paused' : ''}</h1><Total>{s ? gain(s.profit) : '0'}</Total></div>
       {bad && <p class="note">{bad}, so nothing is counted.</p>}
       {!bad && status.value?.state === 'sort-bag' && <p class="note">Log in again in the game, or sort your bag once.</p>}
       <div class="lines">

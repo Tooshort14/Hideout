@@ -10,14 +10,11 @@ const todo = (cmd: string, args: object = {}) => act(cmd, args, 'friends');
 const date = (day: string) => { const [y, m, d] = day.split('-').map(Number); return new Date(y, m - 1, d); };
 const weekday = (day: string, how: 'short' | 'long') => date(day).toLocaleDateString('en-US', { weekday: how });
 
-/** A chalk circle around a number that had luck in it. */
-function Circled({ children }: { children: ComponentChildren }) {
-  return (
-    <span class="circled look bold">{children}
-      <svg viewBox="0 0 72 46" preserveAspectRatio="none" fill="none" stroke="var(--look)" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M60 9 C40 -2 8 4 5 22 C3 40 38 46 56 38 C74 29 70 10 46 5" /></svg>
-      <span class="unseen">, with a lucky drop</span>
-    </span>
-  );
+const Star = () => <svg class="star" viewBox="0 0 24 24" fill="var(--look)" aria-hidden="true"><path d="M12 1.5l2.8 7.7 7.7 2.8-7.7 2.8L12 22.5l-2.8-7.7L1.5 12l7.7-2.8z" /></svg>;
+
+/** A number that had luck in it. */
+function Lucky({ children }: { children: ComponentChildren }) {
+  return <span class="look bold" style={{ whiteSpace: 'nowrap' }}><Star />{children}<span class="unseen">, with a lucky drop</span></span>;
 }
 
 /** The days before the last three make room when there is little. */
@@ -25,7 +22,7 @@ const early = (i: number, all: number) => (i < all - 3 ? 'early' : '');
 
 function Cell({ d, last, class: cls }: { d: FriendDay | null; last: boolean; class: string }) {
   if (!d) return <td class={cls} />;
-  return <td class={`${cls} ${last && !d.lucky ? (d.fe < 0 ? 'cost bold' : 'gain bold') : ''}`}>{d.lucky ? <Circled>{tight(d.fe)}</Circled> : tight(d.fe)}</td>;
+  return <td class={`${cls} ${d.lucky ? 'had-luck' : ''} ${last && !d.lucky ? (d.fe < 0 ? 'cost bold' : 'gain bold') : ''}`}>{d.lucky ? <Lucky>{tight(d.fe)}</Lucky> : tight(d.fe)}</td>;
 }
 
 function Row({ m, days }: { m: Friend; days: number }) {
@@ -142,7 +139,7 @@ function Board({ g }: { g: Group }) {
           <tbody>{g.members.map((m) => <Row key={m.id} m={m} days={g.days.length} />)}</tbody>
         </table>
       </div>
-      {g.lucky.length > 0 && <p class="look bold" style={{ marginTop: '-.5rem' }}>Circled means a lucky drop. {g.lucky.map((l) => `${l.me ? 'You' : l.name} found ${l.what} ${when(l.day)}, worth ${whole(l.fe)} FE.`).join(' ')}</p>}
+      {g.lucky.length > 0 && <p class="look" style={{ marginTop: '-.5rem' }}><Star />A star means a lucky drop. {g.lucky.map((l) => `${l.me ? 'You' : l.name} found ${l.what} ${when(l.day)}, worth ${whole(l.fe)} FE.`).join(' ')}</p>}
       {g.members.length === 1 && <p>It’s only you so far. <button type="button" class="main small" onClick={() => setOpen('invite')}>Invite a friend</button></p>}
       <div class="pair" style={{ alignItems: 'flex-start' }}>
         <section>

@@ -87,7 +87,7 @@ ok(await until(() => has(p, 'Big Dan')), 'everyone shows up');
 const rows = await p.locator('table.week tbody tr').allInnerTexts();
 ok(/^Moose/.test(rows[0]) && /1,461$/.test(rows[0].trim()), `best week on top: ${JSON.stringify(rows[0])}`);
 ok(/Jules\s+Hidden/.test(rows[rows.length - 1]), 'hidden at the bottom');
-ok(await has(p, 'Circled means a lucky drop. Tay S found Memory of the Lost King on '), 'the lucky drop is explained');
+ok(await has(p, 'A star means a lucky drop. Tay S found Memory of the Lost King on '), 'the lucky drop is explained');
 ok(await has(p, 'Glacial Abyss') && await has(p, '164 an hour'), 'who is playing');
 ok(!(await p.locator('section', { hasText: 'Playing now' }).innerText()).includes('Riley'), 'not yourself');
 await p.screenshot({ path: `${shots}/friends.png` });

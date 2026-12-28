@@ -32,7 +32,7 @@ ok((await d.call('settings')).helpers.skip.includes('tartarus'), 'one minigame c
 await page.getByLabel('Tartarus').check();
 ok((await d.call('settings')).helpers.skip.length === 0, 'and put back');
 await page.getByLabel('Circle the best pick on your game screen').uncheck();
-ok((await d.call('settings')).helpers.rings === false && await page.getByText('A green circle goes around it, right on top of the game').isVisible(), 'the circles can be switched off, and it says what they are');
+ok((await d.call('settings')).helpers.rings === false && await page.getByText('A light blue circle goes around it, right on top of the game').isVisible(), 'the circles can be switched off, and it says what they are');
 await page.getByLabel('Circle the best pick on your game screen').check();
 
 const helper = await d.open('#/over/helper', { width: 620, height: 980 });

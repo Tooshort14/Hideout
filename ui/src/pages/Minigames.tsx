@@ -55,7 +55,7 @@ export function Minigames() {
   );
   return (
     <>
-      <div><h1>Minigames</h1><p class="under">Advice while you play. It opens by itself when a minigame does, or press {keys(set.keys.look)}.</p></div>
+      <div><h1>Minigames</h1><p class="under-it">Advice while you play. It opens by itself when a minigame does, or press {keys(set.keys.look)}.</p></div>
       <div class="set"><HelperSwitch /></div>
       <section class="headed">
         <h2>These read the board by themselves</h2>
@@ -68,7 +68,7 @@ export function Minigames() {
             </div>
           ))}
           <div><label class="row" style={{ gap: '.8rem' }}><input type="checkbox" checked={h.rings} disabled={!h.on} onChange={(e) => void change({ helpers: { rings: e.currentTarget.checked } })} />Circle the best pick on your game screen</label>
-            <span class="why">A green circle goes around it, right on top of the game. Without this, only the small window tells you.</span></div>
+            <span class="why">A light blue circle goes around it, right on top of the game. Without this, only the small window tells you.</span></div>
           <div><span>Text size of the advice</span><Size name="of the advice" value={h.text} set={(text) => change({ helpers: { text } })} /></div>
         </div>
       </section>

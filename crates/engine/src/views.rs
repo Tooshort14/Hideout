@@ -54,6 +54,10 @@ impl State {
         self.items.name(item)
     }
 
+    fn kind(&self, item: i64) -> &str {
+        self.items.get(item).map_or("other", |i| i.kind.as_str())
+    }
+
     pub(crate) fn runs(&self, s: &Session, sum: &Summary, prices: &PriceBook, now: i64) -> Vec<Value> {
         // What you're in now comes first, also when that is the story again.
         let in_story = |r: &&hideout_core::track::Run| r.is_story() && r.inside.is_some();
@@ -101,8 +105,7 @@ impl State {
             .low
             .iter()
             .map(|l| {
-                let kind = self.items.get(l.item).map_or("other", |i| i.kind.as_str());
-                json!({ "name": self.drop_name(l.item), "kind": kind, "left": l.left, "maps": l.maps })
+                json!({ "name": self.drop_name(l.item), "kind": self.kind(l.item), "left": l.left, "maps": l.maps })
             })
             .collect();
         let unpriced: Vec<Value> = sum.unpriced.iter().map(|(i, n)| json!({ "name": self.drop_name(*i), "n": n })).collect();
@@ -116,6 +119,7 @@ impl State {
                 "profit": sum.profit, "loot": sum.loot, "cost": sum.cost,
                 "perHour": sum.per_hour, "perHourPlain": sum.per_hour_plain,
                 "lucky": sum.lucky.iter().map(|l| json!({ "name": self.drop_name(l.item), "n": l.n, "worth": l.worth })).collect::<Vec<_>>(),
+                "drops": sum.drops.iter().map(|d| json!({ "id": d.item, "name": self.drop_name(d.item), "kind": self.kind(d.item), "n": d.n, "worth": d.worth })).collect::<Vec<_>>(),
                 "unsure": sum.unsure,
                 "runs": self.runs(s, &sum, &self.prices, now),
             },
@@ -134,7 +138,7 @@ impl State {
             };
             let worth = self.prices.sell(item).unwrap_or_default() * n as f64;
             total += worth;
-            rows.push((worth, json!({ "id": item, "name": self.drop_name(item), "n": n, "each": each, "worth": worth, "week": self.week(item, from), "from": from, "tip": self.seasons.tip(item, now).map(tip_view) })));
+            rows.push((worth, json!({ "id": item, "name": self.drop_name(item), "kind": self.kind(item), "n": n, "each": each, "worth": worth, "week": self.week(item, from), "from": from, "tip": self.seasons.tip(item, now).map(tip_view) })));
         }
         rows.sort_by(|a, b| b.0.total_cmp(&a.0));
         // Risers worth telling: something you have enough of for it to matter.

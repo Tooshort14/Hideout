@@ -28,6 +28,7 @@ export async function walk(p, { ok, shot, game }) {
     await to('Farming');
     await button('End session').waitFor();
     ok((await p.locator('.big').innerText()).startsWith('+'), 'farming: the night made something');
+    ok(await p.getByRole('list', { name: 'What dropped' }).getByRole('listitem').count() > 0, 'farming: what dropped is on cards');
     await button('Show all 31 maps').click();
     ok(await p.locator('tbody tr').count() === 31, 'farming: all 31 maps are there');
     await button('Show the last 6').click();
@@ -52,7 +53,11 @@ export async function walk(p, { ok, shot, game }) {
   await page('bag', async () => {
     await to('Bag');
     await h1('Your bag');
+    await p.getByRole('list', { name: 'In your bag' }).getByText('Flame Elementium').waitFor();
+    await button('List').click();
     await p.getByRole('rowheader', { name: 'Flame Elementium' }).waitFor();
+    await shot('bag-list');
+    await button('Cards').click();
     await p.getByRole('searchbox').fill('zzz nothing');
     await p.getByText('No price for').waitFor();
     await p.getByRole('searchbox').fill('');

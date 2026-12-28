@@ -26,18 +26,18 @@ export function Craft() {
   const see = picture || (p.all === 0 && !!p.picture);
   return (
     <div ref={ref} class="panel craft" style={fits}>
-      <div class="spread grab" style={{ flexWrap: 'nowrap', alignItems: 'flex-start' }} onMouseDown={(e) => void drag(e)}>
+      <div class="spread grab cap" style={{ flexWrap: 'nowrap', alignItems: 'flex-start' }} onMouseDown={(e) => void drag(e)}>
         <div><h1>{p.name ?? p.slot}</h1><p class="dust">From {whose(c.build.author, c.build.name)}</p></div>
         <Do go={() => act('craft.show', { on: false })}>Hide</Do>
       </div>
       <div class="slots" role="group" aria-label="Piece">
         {c.slots.map((s) => <button key={s.slot} type="button" aria-pressed={s.slot === c.slot} disabled={!s.there} onClick={() => { setPicture(false); void act('craft.slot', { slot: s.slot }); }}>{s.slot}</button>)}
       </div>
-      {p.all > 0 && <div class="row" style={{ gap: '1rem', borderTop: '2px solid var(--dust)', paddingTop: '.8rem' }}><Tally done={p.done} all={p.all} tall={44} /><p style={{ fontSize: '1.33rem', fontWeight: 700 }}>{p.done === p.all ? `All ${count(p.all)} done` : `${count(p.done)} of ${count(p.all)} done`}</p></div>}
+      {p.all > 0 && <div class="row" style={{ gap: '.8rem' }}><Tally done={p.done} all={p.all} /><p style={{ fontSize: '1.1rem', fontWeight: 700 }}>{p.done === p.all ? `All ${count(p.all)} done` : `${count(p.done)} of ${count(p.all)} done`}</p></div>}
       {see && p.picture ? <Picture id={p.picture} name={p.slot.toLowerCase()} /> : (
         <>
           {need.length > 0 && <div><h2 class="look">Still need</h2>{need.map((l) => <Line key={l.text} l={l} slot={p.slot} />)}</div>}
-          {got.length > 0 && <div><h2 class="gain">Already on yours</h2>{got.map((l) => <Line key={l.text} l={l} slot={p.slot} />)}</div>}
+          {got.length > 0 && <div><h2 style={{ color: 'var(--title)' }}>Already on yours</h2>{got.map((l) => <Line key={l.text} l={l} slot={p.slot} />)}</div>}
         </>
       )}
       {p.part && <p class="look">There’s more on this one. Open it in the game, click it and scroll down.</p>}

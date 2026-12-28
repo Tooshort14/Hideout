@@ -1,6 +1,8 @@
+import type { ComponentChildren } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { call } from '../bridge';
 import { Do } from '../parts';
+import { Big, Card } from '../things';
 import { act, farm, friends, nightsChanged, now, status } from '../store';
 import type { Farm as FarmState, Low, Named, Night, Run, Session } from '../types';
 import { about, count, fe, gain, kind, some, spell, timer, tone, tonight } from '../words';
@@ -38,7 +40,7 @@ export function RunTable({ runs, tick = 0, forget }: { runs: Run[]; tick?: numbe
           {runs.map((r) => {
             const lucky = r.best?.lucky;
             return (
-              <tr key={r.id}>
+              <tr key={r.id} class={lucky ? 'lucky' : ''}>
                 <th class="l" scope="row">{r.name}{r.tier && <span class="dust" style={{ fontWeight: 400 }}> {r.tier}</span>}{r.now && ', now'}</th>
                 <td>{timer(r.time + (r.inside ? tick : 0))}</td>
                 <td class="cost">{r.costUnknown ? <span title="Nobody has a price for some of what this map cost">{r.cost > 0 ? `${fe(r.cost)} + ?` : '?'}<span class="unseen"> not all of it has a price</span></span> : fe(r.cost)}</td>
@@ -58,20 +60,45 @@ export function RunTable({ runs, tick = 0, forget }: { runs: Run[]; tick?: numbe
   );
 }
 
+function Says({ n, children }: { n: string; children: ComponentChildren }) {
+  return <li><svg class="gem" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0l5 5-5 5-5-5z" fill="#6FD9EA" /></svg><span><b>{n}</b> {children}</span></li>;
+}
+
 function Numbers({ s, tick }: { s: Session; tick: number }) {
   const lucky = s.lucky.length;
   return (
-    <div class="pair">
-      <div>
-        <p class={`big ${tone(s.profit)}`}>{gain(s.profit)} FE</p>
-        <p class="under">after map costs, in {spell(s.elapsed + tick)}{s.paused ? ', paused' : s.idle ? ', on a break' : ''}</p>
+    <section class="box hero">
+      <div class="glow">
+        <h1>{tonight(s.start)}</h1>
+        <Big>{gain(s.profit)}</Big>
+        <p class="under-it">after map costs, in {spell(s.elapsed + tick)}{s.paused ? ', paused' : s.idle ? ', on a break' : ''}</p>
       </div>
-      <div class="lines">
-        <p><span>An hour, counting town</span><span class="n">{s.perHour === null ? 'Not yet' : fe(s.perHour)}</span></p>
-        {lucky > 0 && s.perHourPlain !== null && <p><span>An hour without your {lucky === 1 ? 'lucky drop' : `${lucky} lucky drops`}</span><span class="n">{fe(s.perHourPlain)}</span></p>}
-        <p><span>Maps{s.avgMap ? `, ${about(s.avgMap)} each` : ''}</span><span class="n">{count(s.maps)}</span></p>
+      <ul class="says">
+        {s.perHour !== null && <Says n={fe(s.perHour)}>FE an hour, counting town</Says>}
+        {lucky > 0 && s.perHourPlain !== null && <Says n={fe(s.perHourPlain)}>an hour without your {lucky === 1 ? 'lucky drop' : `${lucky} lucky drops`}</Says>}
+        {s.maps > 0 && <Says n={count(s.maps)}>{s.maps === 1 ? 'map' : 'maps'}{s.avgMap ? `, ${about(s.avgMap)}${s.maps === 1 ? '' : ' each'}` : ''}</Says>}
+      </ul>
+      <div class="row">
+        <Do class="main" go={() => act(s.paused ? 'farm.resume' : 'farm.pause', {}, 'farm')}>{s.paused ? 'Carry on' : 'Pause'}</Do>
+        <Do go={() => act('farm.end', {}, 'farm')}>End session</Do>
       </div>
-    </div>
+    </section>
+  );
+}
+
+/** The most cards before the rest waits for a click: two rows of them in the usual window. */
+const CARDS = 8;
+
+/** The night's loot on cards, and what's running low. */
+function Dropped({ s, low }: { s: Session; low: Low[] }) {
+  const [all, setAll] = useState(false);
+  const shown = all ? s.drops : s.drops.slice(0, CARDS);
+  return (
+    <section class="col wideish">
+      <div class="spread"><h2 id="dropped">What dropped</h2>{s.drops.length > CARDS && <button type="button" class="small" onClick={() => setAll(!all)}>{all ? 'Show the best' : `Show all ${count(s.drops.length)}`}</button>}</div>
+      {shown.length ? <ul class="things" aria-labelledby="dropped">{shown.map((d) => <Card key={d.id} of={d} />)}</ul> : <p class="dust">Nothing with a price yet. It shows up here as you pick it up.</p>}
+      {low.map((l) => <p key={l.name} class="note">{lowText(l)}</p>)}
+    </section>
   );
 }
 
@@ -136,18 +163,10 @@ export function Farm() {
   const shown = all ? s.runs : s.runs.slice(0, 6);
   return (
     <>
-      <div class="spread">
-        <h1>{tonight(s.start)}</h1>
-        <div class="row">
-          <Do class="main" go={() => act(s.paused ? 'farm.resume' : 'farm.pause', {}, 'farm')}>{s.paused ? 'Carry on' : 'Pause'}</Do>
-          <Do go={() => act('farm.end', {}, 'farm')}>End session</Do>
-        </div>
-      </div>
       <Warning />
-      <Numbers s={s} tick={tick} />
+      <div class="pair"><Numbers s={s} tick={tick} /><Dropped s={s} low={f.low ?? []} /></div>
       <RunTable runs={shown} tick={tick} forget={all ? (id) => act('farm.forget', { id }, 'farm') : undefined} />
       <div class="row" style={{ gap: '.8rem 1.1rem' }}>
-        {f.low?.map((l) => <p key={l.name} class="note">{lowText(l)}</p>)}
         {s.runs.length > 6 && <button type="button" onClick={() => setAll(!all)}>{all ? 'Show the last 6' : `Show all ${count(s.runs.length)} maps`}</button>}
         <a href="#/nights">Compare with another night</a>
       </div>

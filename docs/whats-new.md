@@ -1,3 +1,3 @@
-# 0.2.2
+# 0.3.0
 
-The first version for all of you. From now on new versions come by themselves, and Setup has a button that looks for one right away.
+A whole new look, like the game's own windows. What dropped tonight and what's in your bag are on cards now, with what they're worth. For all of it in a list, press List on the Bag page.

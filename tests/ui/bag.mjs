@@ -4,7 +4,7 @@ import { FE, desk, done, ok, samples, shots } from './desk.mjs';
 const PRICES = `${samples}/api/prices.json`;
 const things = [['new', 60 * 60000], ['give', 102, FE, 812], ['give', 103, 10200, 84], ['give', 103, 5011, 60], ['give', 103, 10250, 90], ['give', 103, 5028, 210], ['give', 103, 400007, 37], ['give', 103, 6118, 12], ['log', true], ['login', 'Riley'], ['town'], ['sort']];
 const bagOf = async (d) => { for (let i = 0; i < 60; i++) { const b = await d.call('bag'); if (b.season.day) return b; await new Promise((r) => setTimeout(r, 250)); } throw new Error('it never learned what day it is'); };
-const shown = async (p) => (await p.locator('.chart .key').innerText()).replace(/\s+/g, ' ');
+const shown = async (p) => (await p.getByRole('dialog').locator('.chart .key').innerText()).replace(/\s+/g, ' ');
 
 // Season 14, the first one Hideout knows: there's nothing to go by yet.
 {
@@ -32,6 +32,20 @@ await p.getByRole('heading', { name: 'Sell these first' }).waitFor();
 const list = (await p.locator('.headed .lines p').allInnerTexts()).map((t) => t.replace(/\s+/g, ' '));
 ok(list.length === 2 && /^Sandlord Compass about 3\d FE less in two weeks$/.test(list[0]) && /^Nightmare Compass about 1\d FE less in two weeks$/.test(list[1]), `first what costs you the most to keep: ${list}`);
 ok(await p.getByText('Day 10 of the season.').isVisible(), 'it says what day it is');
+const card = (name) => p.getByRole('list', { name: 'In your bag' }).getByRole('listitem').filter({ hasText: name });
+const on = async (name) => (await card(name).innerText()).replace(/\s+/g, ' ').trim();
+ok(await on('Nightmare Compass') === '84 Nightmare Compass 32.8 FE Sell' || /^84 Nightmare Compass [\d.]+ FE Sell$/.test(await on('Nightmare Compass')), `every thing has a card: ${await on('Nightmare Compass')}`);
+ok(/ Keep$/.test(await on('Elixir of Oblivion')), `with what to do with it: ${await on('Elixir of Oblivion')}`);
+ok(await p.locator('.side .chart').count() === 1 && await p.locator('.side').getByRole('heading', { name: 'Sandlord Compass' }).isVisible(), 'how the first one to sell went is there right away');
+await p.screenshot({ path: `${shots}/bag-cards.png` });
+await card('Nightmare Compass').getByRole('button').click();
+await p.getByRole('dialog', { name: 'Nightmare Compass' }).waitFor();
+ok(true, 'a card opens how its price went');
+await p.keyboard.press('Escape');
+await p.getByRole('button', { name: 'List', exact: true }).click();
+await p.reload();
+await p.getByRole('columnheader', { name: 'Price each' }).waitFor();
+ok(true, 'or all of it in a list, and it remembers that');
 const tip = async (name) => (await p.getByRole('row').filter({ has: p.getByRole('rowheader', { name }) }).locator('td').last().innerText()).trim();
 ok(await tip('Nightmare Compass') === 'Sell', 'sell what fell last season');
 ok(/^Keep until day 2\d$/.test(await tip('Elixir of Oblivion')), `keep what went up: ${await tip('Elixir of Oblivion')}`);
@@ -43,7 +57,7 @@ await p.getByRole('rowheader', { name: 'Nightmare Compass' }).getByRole('button'
 const box = p.getByRole('dialog', { name: 'Nightmare Compass' });
 await box.getByText(/^Sell\. Last season it lost 3\d% in the two weeks after this day\. It was worth the most around day 9: 0\.67 FE\.$/).waitFor();
 ok(/^Day 10, today This season [\d.]+ FE Last season 0\.69 FE$/.test(await shown(p)), `both seasons are named: ${await shown(p)}`);
-ok(await box.locator('path').count() === 2, 'and drawn');
+ok(await box.locator('path:not(.area)').count() === 2, 'and drawn');
 await p.screenshot({ path: `${shots}/history.png` });
 const plot = await box.locator('svg').boundingBox();
 await p.mouse.move(plot.x + plot.width / 2, plot.y + 60);
@@ -78,7 +92,7 @@ for (const [w, h] of [[640, 600], [860, 600], [1280, 860]]) {
     await d.call('settings.set', { text });
     await p.waitForTimeout(120);
     await p.getByRole('button', { name: 'Elixir of Oblivion' }).click();
-    await p.locator('.chart svg').waitFor();
+    await p.locator('dialog .chart svg').waitFor();
     await p.waitForTimeout(60);
     const out = await p.evaluate(() => {
       const box = document.querySelector('dialog'), b = box.getBoundingClientRect(), bad = [];

@@ -117,8 +117,8 @@ export function Setup() {
   return (
     <>
       <div>
-        <h1 style={{ fontSize: '2.44rem' }}>{done ? 'You’re set' : 'Three steps and you’re set'}</h1>
-        <p class="under">{done ? `If Enable Log is off again after a restart, ${NAME} tells you.` : 'Each one ticks itself off when it works.'}</p>
+        <h1>{done ? 'You’re set' : 'Three steps and you’re set'}</h1>
+        <p class="under-it">{done ? `If Enable Log is off again after a restart, ${NAME} tells you.` : 'Each one ticks itself off when it works.'}</p>
       </div>
       <ol class="steps">
         <Step state={found ? 'done' : 'now'} title="Find the game"><p class="dust">{found ? (s.chosen ? 'Using the folder you picked.' : 'Found it on this PC.') : 'It isn’t in the usual places. Pick its folder below.'}</p></Step>
@@ -135,7 +135,7 @@ export function Setup() {
       <div class="row"><button type="button" onClick={() => setStuck(true)}>It’s stuck, help me</button><FolderButton /></div>
       {stuck && <Stuck close={() => setStuck(false)} />}
 
-      <h2 style={{ fontSize: '1.5rem', marginTop: '1rem' }}>How it looks and works</h2>
+      <h2 style={{ fontSize: '1.35rem', marginTop: '.6rem' }}>How it looks and works</h2>
       <div class="set">
         <Mini help />
         <div><label class="row" style={{ gap: '.8rem' }}><input type="checkbox" checked={set.bar.locked} onChange={(e) => void change({ bar: { locked: e.currentTarget.checked } })} />Lock the mini window, so your clicks go to the game</label></div>

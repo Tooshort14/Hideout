@@ -1,8 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
-<rect x="32" y="32" width="960" height="960" rx="150" fill="#1F3B36"/>
-<rect x="66" y="66" width="892" height="892" rx="120" fill="none" stroke="#4A655F" stroke-width="16"/>
-<g stroke="#F5F8F3" stroke-width="76" stroke-linecap="round" fill="none">
-<path d="M296 270 L266 754"/><path d="M432 262 L406 762"/><path d="M572 270 L550 754"/><path d="M712 262 L692 762"/>
+<defs>
+<linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34363B"/><stop offset="1" stop-color="#141518"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE29C"/><stop offset="1" stop-color="#D3942B"/></linearGradient>
+<clipPath id="tile"><rect x="32" y="32" width="960" height="960" rx="120"/></clipPath>
+</defs>
+<g clip-path="url(#tile)">
+<rect x="32" y="32" width="960" height="960" fill="url(#ground)"/>
+<path d="M640 32h180L300 992H120z" fill="#FFFFFF" opacity=".05"/>
+<rect x="32" y="908" width="960" height="84" fill="url(#gold)"/>
 </g>
-<path d="M188 676 L836 356" stroke="#A6F0CB" stroke-width="76" stroke-linecap="round" fill="none"/>
+<g transform="translate(70 40) scale(36.8)">
+<path fill="url(#gold)" d="M12.5 1c.9 5 6.5 6.6 6.5 13a7 7 0 0 1-14 0c0-2.7 1.2-4.5 2.7-6 .2 2.3 1 3.4 2.2 3.8C9.2 7.6 10.2 4 12.5 1z"/>
+<path fill="#141518" d="M12.3 11.5c.3 2.2 2.7 3 2.7 5.2a3 3 0 0 1-6 0c0-1.9 1.6-2.5 3.3-5.2z"/>
+</g>
 </svg>

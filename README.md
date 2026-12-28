@@ -18,11 +18,13 @@ Then Hideout takes you through three steps: it finds the game, you press **Enabl
 
 **Bag.** What everything is worth after the tax, and what's better sold now, going by how prices went last season.
 
+![The Bag page: a card for everything, with what it's worth and whether to sell it](docs/pictures/bag.png)
+
 ![One item: what it cost last season, what it costs now, and whether to sell it](docs/pictures/price.png)
 
 **Builds.** Copy a build out of the game by pointing at its gear. When you open the crafter, their piece is next to it, with the lines you still need.
 
-<img src="docs/pictures/crafting.png" width="360" alt="The window next to the crafter: their sword, the lines you still need and the ones you have">
+<img src="docs/pictures/crafting.png" width="360" alt="The window next to the crafter: their amulet, the lines you still need and the ones you have">
 
 **Minigames.** Advice for Vorax, Tartarus, the Void Sea, Arcana and Mistville.
 

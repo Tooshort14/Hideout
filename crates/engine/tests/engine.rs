@@ -139,10 +139,15 @@ fn from_first_start_to_a_night_in_the_drawer() {
     assert_eq!(s["runs"][0]["name"], "Glacial Abyss");
     assert_eq!(s["runs"][1]["best"]["name"], "Netherrealm resonance");
     assert_eq!(farm["last"][0]["name"], "Flame Elementium");
+    // All of the night's loot, a kind of thing at a time, what's worth the most first.
+    let drops = farm["session"]["drops"].as_array().unwrap();
+    assert_eq!(drops.iter().map(|d| (d["id"].as_i64().unwrap(), d["n"].as_i64().unwrap())).collect::<Vec<_>>(), [(FE, 6), (RESONANCE, 3)]);
+    assert!((drops[1]["worth"].as_f64().unwrap() - 4.2).abs() < 1e-6 && drops[0]["name"] == "Flame Elementium" && drops[0]["kind"] == "currency", "{farm}");
 
     let bag = get(&e, "bag");
     assert!((bag["total"].as_f64().unwrap() - (1206.0 + 4.2 + 18.0 * 1.4)).abs() < 1e-6, "{bag}");
     assert_eq!(bag["items"][0]["name"], "Flame Elementium");
+    assert_eq!(bag["items"].as_array().unwrap().iter().map(|i| i["kind"].as_str().unwrap()).collect::<Vec<_>>(), ["currency", "beacon", "other"]);
 
     // Closed and opened again: nothing is counted twice, nothing is lost.
     e.stop();

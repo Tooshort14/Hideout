@@ -71,6 +71,8 @@ pub struct Summary {
     /// The same without the lucky drops; None when there were none.
     pub per_hour_plain: Option<f64>,
     pub lucky: Vec<Lucky>,
+    /// All there's a price for, a kind of thing at a time, what's worth the most first.
+    pub drops: Vec<BestDrop>,
     pub low: Vec<LowStock>,
     /// Items without a price, and how many of each.
     pub unpriced: Vec<(i64, i64)>,
@@ -139,6 +141,8 @@ pub fn summary(session: &Session, bag: Option<&Bag>, worth: &dyn Worth, now: i64
             }
         }
     }
+    s.drops = tally(session.runs.iter().flat_map(|r| r.loot.iter())).into_iter().filter_map(|(item, n)| Some(BestDrop { item, n, worth: worth.sell(item)? * n as f64 })).collect();
+    s.drops.sort_by(|a, b| b.worth.total_cmp(&a.worth));
     s.profit = s.loot - s.cost;
     s.unpriced = unpriced.into_iter().collect();
     s.cost_unknown = cost_unknown.into_iter().collect();

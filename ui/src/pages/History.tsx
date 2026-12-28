@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { call, words } from '../bridge';
 import { Dialog } from '../parts';
 import type { History, Season } from '../types';
@@ -32,6 +32,13 @@ function line(points: [number, number][], x: (day: number) => number, y: (price:
   }).join('');
 }
 
+/** The room under that line, down to `floor`, a piece for each stretch without a gap. */
+function area(points: [number, number][], x: (day: number) => number, y: (price: number) => number, floor: number): string {
+  const parts: [number, number][][] = [];
+  points.forEach((p, i) => { if (i === 0 || p[0] - points[i - 1]![0] > HOLE) parts.push([]); parts.at(-1)!.push(p); });
+  return parts.map((s) => `M${x(s[0]![0]).toFixed(1)} ${floor}${s.map(([d, p]) => `L${x(d).toFixed(1)} ${y(p).toFixed(1)}`).join('')}L${x(s.at(-1)![0]).toFixed(1)} ${floor}Z`).join('');
+}
+
 /** What it cost on a day, where the line is. None in its holes, and none on days still to come. */
 function price(s: Season, day: number): number | null {
   const before = s.points.filter(([d]) => d <= day).at(-1), after = s.points.find(([d]) => d >= day);
@@ -39,7 +46,8 @@ function price(s: Season, day: number): number | null {
   return before === after ? before[1] : before[1] + ((after[1] - before[1]) * (day - before[0])) / (after[0] - before[0]);
 }
 
-function Chart({ h }: { h: History }) {
+function Chart({ h, low }: { h: History; low?: boolean }) {
+  const id = useId();
   const box = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState<{ w: number; rem: number } | null>(null);
   const [at, setAt] = useState<number | null>(null);
@@ -59,7 +67,7 @@ function Chart({ h }: { h: History }) {
   const steps = scale(seasons), top = steps.at(-1)!;
   const said = seasons.map((s) => ({ s, p: price(s, day) })).reverse();
   const w = size?.w ?? 0, rem = size?.rem ?? 18;
-  const tall = 13.5 * rem, up = 0.8 * rem, down = 1.7 * rem, left = (Math.max(...steps.map((s) => mark.format(s).length)) * 0.52 + 0.7) * rem, right = 0.7 * rem;
+  const tall = (low ? 9 : 12.5) * rem, up = 0.8 * rem, down = 1.7 * rem, left = (Math.max(...steps.map((s) => mark.format(s).length)) * 0.52 + 0.7) * rem, right = 0.7 * rem;
   const x = (d: number) => left + ((d - 1) / Math.max(1, last - 1)) * (w - left - right);
   const y = (p: number) => up + (1 - p / top) * (tall - up - down);
   const follow = (e: { clientX: number; currentTarget: Element }) => {
@@ -77,11 +85,12 @@ function Chart({ h }: { h: History }) {
         onInput={(e) => setAt(Number(e.currentTarget.value))} onBlur={() => setAt(null)} />
       {size && (
         <svg width={w} height={tall} aria-hidden="true" onPointerMove={follow} onPointerDown={follow} onPointerLeave={() => setAt(null)}>
-          <defs><clipPath id="plot"><rect x={left - 4} y={0} width={w - left + 4} height={tall - down + 3} /></clipPath></defs>
+          <defs><clipPath id={`plot${id}`}><rect x={left - 4} y={0} width={w - left + 4} height={tall - down + 3} /></clipPath></defs>
           {steps.map((s) => <g key={s}><line x1={left} x2={w - right} y1={y(s)} y2={y(s)} class={s ? 'grid' : 'base'} /><text x={left - 0.45 * rem} y={y(s) + 0.3 * rem} text-anchor="end">{mark.format(s)}</text></g>)}
           {days(last).map((d, i, all) => (i > 0 && i < all.length - 1 && x(d) - x(1) < 3 * rem ? null : <text key={d} x={x(d)} y={tall - 0.35 * rem} text-anchor={i ? 'middle' : 'start'}>{i ? d : 'Day 1'}</text>))}
           <line x1={x(day)} x2={x(day)} y1={up * 0.4} y2={tall - down} class="at" />
-          <g clip-path="url(#plot)">
+          <g clip-path={`url(#plot${id})`}>
+            {on && <path class="area" d={area(on.points, x, y, tall - down)} />}
             {seasons.map((s) => <path key={s.season} d={line(s.points, x, y)} class={s.now ? 'now' : ''} />)}
             {said.map(({ s, p }) => p !== null && <circle key={s.season} cx={x(day)} cy={y(p)} r={s.now ? 5 : 4} class={s.now ? 'now' : ''} />)}
           </g>
@@ -100,8 +109,8 @@ function best(h: History): string {
   return `${when} was worth the most around day ${s.best[0]}: ${each(s.best[1])} FE.`;
 }
 
-/** How the price of one thing went over the season, this one and the ones before. */
-export function PriceHistory({ id, name, close }: { id: number; name: string; close: () => void }) {
+/** What the price of one thing did, once it's here. */
+function useHistory(id: number) {
   const [h, setH] = useState<History | null>(null);
   const [wrong, setWrong] = useState('');
   useEffect(() => {
@@ -109,6 +118,12 @@ export function PriceHistory({ id, name, close }: { id: number; name: string; cl
     call<History>('price.history', { id }).then((v) => { if (on) setH(v); }, (e) => { if (on) setWrong(words(e)); });
     return () => { on = false; };
   }, [id]);
+  return { h, wrong };
+}
+
+/** How the price of one thing went over the season, this one and the ones before. */
+export function PriceHistory({ id, name, close }: { id: number; name: string; close: () => void }) {
+  const { h, wrong } = useHistory(id);
   return (
     <Dialog title={name} close={close}>
       {wrong ? <p>{wrong}</p> : !h ? <p class="dust" role="status">Looking up its prices…</p> : (
@@ -119,5 +134,16 @@ export function PriceHistory({ id, name, close }: { id: number; name: string; cl
         </>
       )}
     </Dialog>
+  );
+}
+
+/** The same on the page itself, for what matters the most right now. */
+export function PriceBox({ id, name }: { id: number; name: string }) {
+  const { h } = useHistory(id);
+  return (
+    <section class="box wideish side">
+      <div class="cap"><h2>{name}</h2></div>
+      <div class="in">{h ? <Chart h={h} low /> : <p class="dust">Looking up its prices…</p>}</div>
+    </section>
   );
 }

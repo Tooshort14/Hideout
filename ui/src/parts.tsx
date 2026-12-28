@@ -21,14 +21,11 @@ export function Do({ go, children, class: cls, ...rest }: { go: () => Promise<un
   );
 }
 
-/** Chalk marks: one for each line, bright for the ones done. */
-export function Tally({ done, all, tall = 28 }: { done: number; all: number; tall?: number }) {
-  const step = tall * 0.36, w = tall * 0.14;
+/** A diamond for each line, full for the ones done. */
+export function Tally({ done, all }: { done: number; all: number }) {
   return (
-    <svg class="tally" viewBox={`0 0 ${step * all + w} ${tall}`} style={{ width: `${(step * all + w) / 18}rem`, height: `${tall / 18}rem` }} aria-hidden="true">
-      {Array.from({ length: all }, (_, i) => (
-        <line key={i} x1={w + step * i + tall * 0.11} y1={w / 2 + 1} x2={w + step * i} y2={tall - w / 2 - 1} stroke={i < done ? 'var(--chalk)' : '#5A756F'} stroke-width={w} stroke-linecap="round" />
-      ))}
+    <svg class="tally" viewBox={`0 0 ${all * 15} 16`} style={{ width: `${all * 0.75}rem`, height: '.8rem' }} fill="none" stroke-width="2" aria-hidden="true">
+      {Array.from({ length: all }, (_, i) => <path key={i} d={`M${i * 15 + 8} 2l6 6-6 6-6-6z`} fill={i < done ? '#6FD9EA' : 'none'} stroke={i < done ? '#6FD9EA' : 'var(--edge)'} />)}
     </svg>
   );
 }
@@ -54,7 +51,7 @@ export function Dialog({ title, close, children }: { title: string; close: () =>
   return (
     <dialog ref={ref} onClose={close} onMouseDown={(e) => { outside.current = e.target === ref.current; }} onClick={(e) => { if (outside.current && e.target === ref.current) ref.current?.close(); }} aria-label={title}>
       <div>
-        <div class="spread"><h2 style={{ fontSize: '1.5rem' }}>{title}</h2><button type="button" onClick={() => ref.current?.close()}>Close</button></div>
+        <div class="spread cap"><h2>{title}</h2><button type="button" onClick={() => ref.current?.close()}>Close</button></div>
         {children}
       </div>
     </dialog>

@@ -18,6 +18,7 @@ import { Minigames } from './pages/Minigames';
 import { Nights } from './pages/Nights';
 import { Setup } from './pages/Setup';
 import { Do } from './parts';
+import { Flame } from './things';
 import { later, settings, start, status, update } from './store';
 
 const PAGES: Record<string, { title: string; page: ComponentType; under?: string }> = {
@@ -53,7 +54,7 @@ function NewVersion() {
   return (
     <div class="note spread" role="status">
       <span>{NAME} {u.version} is ready. {u.notes} It closes, updates and opens again by itself.</span>
-      <span class="row"><Do class="dark" go={() => call('update.install')}>Update now</Do><button type="button" class="dark" onClick={() => { later.value = u.version; }}>Later</button></span>
+      <span class="row"><Do go={() => call('update.install')}>Update now</Do><button type="button" onClick={() => { later.value = u.version; }}>Later</button></span>
     </div>
   );
 }
@@ -65,12 +66,11 @@ function Main({ at }: { at: string }) {
   const Page = here.page;
   return (
     <div class="frame">
-      <div class="rail">
-        <p class="name">{NAME}</p>
-        <nav aria-label="Main">{Object.entries(PAGES).filter(([, p]) => !p.under).map(([k, p]) => <a key={k} href={`#/${k}`} aria-current={k === main ? 'page' : undefined}>{p.title}</a>)}</nav>
-        <State />
+      <header class="top"><Flame plain /><p class="name">{NAME}</p><State /></header>
+      <div class="under">
+        <nav class="menu" aria-label="Main">{Object.entries(PAGES).filter(([, p]) => !p.under).map(([k, p]) => <a key={k} href={`#/${k}`} aria-current={k === main ? 'page' : undefined}>{p.title}</a>)}</nav>
+        <main class="page"><NewVersion /><Page /></main>
       </div>
-      <main class="page"><NewVersion /><Page /></main>
     </div>
   );
 }

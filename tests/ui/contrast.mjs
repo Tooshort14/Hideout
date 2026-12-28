@@ -14,11 +14,20 @@ const contrast = (e) => {
   const light = ([r, g, b]) => [r, g, b].map((v) => { const x = v / 255; return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
   let back = null;
   for (let x = e; x && !back; x = x.parentElement) { const c = rgb(getComputedStyle(x).backgroundColor); if (c.length < 4 || c[3] > 0.5) back = c; }
-  const [a, b] = [light(rgb(getComputedStyle(e).color)), light(back ?? [31, 59, 54])].sort((x, y) => y - x);
+  const [a, b] = [light(rgb(getComputedStyle(e).color)), light(back ?? [38, 39, 42])].sort((x, y) => y - x);
   return (a + 0.05) / (b + 0.05);
 };
 const bad = new Set();
+/** Nothing is green anymore. Only a chest that is green in the game may be. */
+const green = () => [...document.querySelectorAll('body, #app *')].filter((e) => !e.closest('[class*="r-green"]') && e.getClientRects().length).flatMap((e) => {
+  const s = getComputedStyle(e);
+  return [s.color, s.backgroundColor, s.borderTopColor, s.fill, s.stroke].concat(s.backgroundImage.match(/rgba?\([^)]*\)/g) ?? []).filter((c) => {
+    const [r, g, b, a = 1] = (c.match(/[\d.]+/g) ?? [0, 0, 0, 0]).map(Number);
+    return a > 0.05 && g > r * 1.08 && g > b * 1.04;
+  }).map((c) => `${e.tagName}.${e.getAttribute('class') ?? ''} ${c}`);
+});
 async function look(page, where, box) {
+  for (const g of [...new Set(await page.evaluate(green))].slice(0, 4)) bad.add(`${where} still has green: ${g}`);
   for (const e of await page.locator(`${box} button:not(:disabled), ${box} a`).all()) {
     if (!await e.isVisible()) continue;
     const name = `${where}, "${(await e.innerText() || await e.getAttribute('aria-label') || '').replace(/\s+/g, ' ').slice(0, 30)}"`;
@@ -52,10 +61,10 @@ await p.evaluate(() => { location.hash = '#/farm'; });
 await p.waitForTimeout(200);
 await p.getByRole('link', { name: 'Bag' }).click();
 const [color, back] = await (await p.waitForFunction(() => {
-  const e = document.querySelector('.rail nav a[aria-current]');
+  const e = document.querySelector('nav a[aria-current]');
   return e?.textContent === 'Bag' && [getComputedStyle(e).color, getComputedStyle(e).backgroundColor];
 }, null, { polling: 'raf' })).jsonValue();
-ok(back === 'rgb(245, 248, 243)', `the page you pick is readable at once: ${color} on ${back}`);
+ok(back === 'rgb(240, 190, 87)', `the page you pick is readable at once: ${color} on ${back}`);
 ok(d.errors.length === 0, `no errors ${d.errors}`);
 await d.close();
 done();
