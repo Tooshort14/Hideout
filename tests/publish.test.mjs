@@ -132,3 +132,10 @@ test("it never says a version is out when it isn't", () => {
     assert.match(r.said, /isn't out/);
   }
 });
+
+test('the note is only about this version, not the ones before', () => {
+  const r = spawnSync('bash', ['tools/release.sh', 'note'], { cwd: here, encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  assert.ok(r.stdout.trim().length > 40);
+  assert.doesNotMatch(r.stdout, /# \d/);
+});

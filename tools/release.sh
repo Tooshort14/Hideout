@@ -2,21 +2,23 @@
 # A new version for everybody who has the app: the one in app/tauri.conf.json, with what's new from docs/whats-new.md.
 #
 #   KEY=<file with the project's private key> tools/release.sh build
+#   tools/release.sh note
 #   tools/release.sh next
 #   tools/release.sh publish <version>
 #
-# `build` makes out/Hideout-setup.exe and out/latest.json. Install that one on a real PC and look at it. `next` puts the
+# `note` says what people will read. `build` makes out/Hideout-setup.exe and out/latest.json. Install that one on a real PC and look at it. `next` puts the
 # same file on the branch "next", where it waits. `publish` gives it to everybody, within an hour: only after the project's
 # owner said yes to that very version. It's the same as pressing Run workflow on GitHub, under Actions, Publish.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 place=https://github.com/Tooshort14/Hideout
 version=$(python3 -I -c "import json; print(json.load(open('app/tauri.conf.json'))['version'])")
-# The first line says which version it's about. The rest is what people read.
+# The first line says which version it's about. What follows, up to an older version, is what people read.
 [ "$(head -1 docs/whats-new.md)" = "# $version" ] || { echo "docs/whats-new.md isn't about $version yet"; exit 1; }
-new=$(tail -n +2 docs/whats-new.md | tr '\n' ' ' | sed 's/  */ /g; s/^ //; s/ $//')
+new=$(awk 'NR > 1 && /^# /{exit} NR > 1' docs/whats-new.md | tr '\n' ' ' | sed 's/  */ /g; s/^ //; s/ $//')
 
 case ${1:-} in
+  note) echo "$new" ;;
   build)
     : "${KEY:?the file with the private key}"
     export HIDEOUT_FRIENDS=https://hideout-friends.familychristmas.workers.dev
