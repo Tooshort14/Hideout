@@ -2,7 +2,7 @@
 
 Cleaner pictures. The stray dots next to some things are gone, and a few dark or glittering things that had no picture get one now. Open your bag in the game once more, with the window as big as you usually play, and the pictures from before get cleaned up too.
 
-With the game's window maximised, the mini window no longer hides behind the taskbar.
+When the game's window reaches behind the taskbar, the mini window stays above it.
 
 # 0.4.1
 

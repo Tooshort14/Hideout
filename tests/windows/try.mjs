@@ -2,7 +2,7 @@
 // every page (tests/ui/walk.mjs) and takes pictures into out/windows. Only on GitHub's PC: it writes a pretend log where
 // the game's own would be.
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { done, goodNight, ok } from '../ui/desk.mjs';
@@ -64,6 +64,15 @@ try {
   const over = pc('over');
   pc('picture', file('over-the-game'));
   ok(over.split(/\s+/).filter(Boolean).length === 1, `while you play, the mini window shows over the game: ${over || 'nothing there'}`);
+  // The game in a window with a title bar, pulled down behind the taskbar.
+  const [, tall] = pc('size').split(' ').map(Number), free = Number(pc('free'));
+  writeFileSync(`${inGame}.window`, '');
+  await wait(3000);
+  const low = pc('over'), [left, top, , high] = low.split(',').map(Number);
+  pc('picture', file('behind-the-taskbar'));
+  ok(free < tall && left > 200 && top + high <= free, `with the game behind the taskbar at ${free} of ${tall}, the mini window stays above it: ${low || 'nothing there'}`);
+  rmSync(`${inGame}.window`);
+  await wait(2000);
   // Your bag, on the game's own screen: the pictures of what's in it.
   const [w, h] = pc('size').split(' ').map(Number);
   await game(['see', 103, 0, w, h, inGame]); await wait(1500);
