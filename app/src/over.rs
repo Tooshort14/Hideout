@@ -6,7 +6,7 @@ use parking_lot::Mutex;
 use serde_json::{json, Value};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
-use tauri::{AppHandle, Emitter, Manager, PhysicalPosition, PhysicalSize, WebviewUrl, WebviewWindow, WebviewWindowBuilder, WindowEvent};
+use tauri::{AppHandle, Emitter, Manager, Monitor, PhysicalPosition, PhysicalSize, WebviewUrl, WebviewWindow, WebviewWindowBuilder, WindowEvent};
 use tauri_plugin_global_shortcut::{GlobalShortcutExt, ShortcutState};
 
 /// When a short message goes again.
@@ -142,6 +142,22 @@ fn usual(label: &str, is: (i32, i32), area: Rect) -> (i32, i32) {
         // The crafter shows the gear you can put in on the right, and nothing on the left.
         "craft" => (area.x + area.h / 60, area.y + area.h / 10),
         _ => (area.right() - area.w / 40 - is.0, area.y + area.h / 10),
+    }
+}
+
+/// A screen without its taskbar.
+fn free(m: &Monitor) -> Rect {
+    let r = m.work_area();
+    Rect::new(r.position.x, r.position.y, r.size.width as i32, r.size.height as i32)
+}
+
+/// The part of the game you can see. `screens`: each whole, and without its taskbar.
+/// Only a game as big as the screen covers the taskbar. One with a title bar can reach down behind it.
+fn in_sight(game: Rect, screens: &[(Rect, Rect)]) -> Rect {
+    let most = screens.iter().filter_map(|s| Some((s.0.overlap(&game)?, s))).max_by_key(|(o, _)| i64::from(o.w) * i64::from(o.h));
+    match most {
+        Some((o, (whole, free))) if o != *whole => free.overlap(&game).unwrap_or(game),
+        _ => game,
     }
 }
 
@@ -377,14 +393,15 @@ impl Over {
         Some(stay)
     }
 
-    /// The game's picture, or the screen without the taskbar when there's no game to see.
+    /// What you can see of the game, or the screen without the taskbar when there's no game to see.
     fn area(&self, game: Option<GameWindow>) -> Rect {
-        game.map(|g| g.at).unwrap_or_else(|| {
+        let screens = || -> Vec<(Rect, Rect)> {
+            let all = self.app.available_monitors().unwrap_or_default();
+            all.iter().map(|m| (Rect::new(m.position().x, m.position().y, m.size().width as i32, m.size().height as i32), free(m))).collect()
+        };
+        game.map(|g| in_sight(g.at, &screens())).unwrap_or_else(|| {
             let screen = self.app.primary_monitor().ok().flatten();
-            screen.map_or(Rect::new(0, 0, 1920, 1080), |m| {
-                let r = m.work_area();
-                Rect::new(r.position.x, r.position.y, r.size.width as i32, r.size.height as i32)
-            })
+            screen.map_or(Rect::new(0, 0, 1920, 1080), |m| free(&m))
         })
     }
 
@@ -474,6 +491,8 @@ impl Over {
         });
         self.show("helper", on(helper, false), false, clear, |w| spot("helper", w));
         self.show("marks", on(marks, false), true, clear, |w| {
+            // They point at places in the game's whole picture.
+            let area = game.map_or(area, |g| g.at);
             let all = PhysicalSize::new(area.w.max(1) as u32, area.h.max(1) as u32);
             if w.inner_size().ok() != Some(all) {
                 let _ = w.set_size(all);
@@ -524,6 +543,21 @@ mod tests {
         assert_eq!(usual("bar", BIG, SCREEN), (24, 1440 - 24 - 479));
         // A game in a window, on a second screen.
         assert_eq!(usual("bar", SMALL, Rect::new(-1920, 200, 1600, 900)), (-1905, 200 + 900 - 15 - 82));
+    }
+
+    #[test]
+    fn the_mini_window_never_sits_behind_the_taskbar() {
+        let screens = [(SCREEN, Rect::new(0, 0, 3440, 1392)), (Rect::new(-1920, 0, 1920, 1080), Rect::new(-1920, 0, 1920, 1032))];
+        // As big as the screen, the game covers the taskbar.
+        assert_eq!(in_sight(SCREEN, &screens), SCREEN);
+        // With a title bar it doesn't, and it reaches down behind it, even off the screen.
+        assert_eq!(in_sight(Rect::new(0, 23, 3440, 1369), &screens), Rect::new(0, 23, 3440, 1369));
+        assert_eq!(in_sight(Rect::new(0, 23, 3440, 1440), &screens), Rect::new(0, 23, 3440, 1369));
+        assert_eq!(in_sight(Rect::new(-1920, 23, 1920, 1080), &screens), Rect::new(-1920, 23, 1920, 1009));
+        // A small window somewhere stays what it is, and so does one that no screen shows.
+        let small = Rect::new(1080, 360, 1280, 720);
+        assert_eq!(in_sight(small, &screens), small);
+        assert_eq!(in_sight(Rect::new(9000, 0, 1280, 720), &screens), Rect::new(9000, 0, 1280, 720));
     }
 
     #[test]
