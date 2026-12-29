@@ -134,6 +134,9 @@ fn the_thing_under_the_mouse_waits() {
     let e = d.open();
     assert!(within(10, || things(&e).as_object().unwrap().len() == BAG.len() - 1));
     assert!(things(&e).get(&first).is_none());
+    // Nothing else changes when the mouse goes away.
+    d.pc.point(None);
+    assert!(within(5, || things(&e).get(&first).is_some()));
 }
 
 #[test]
@@ -191,4 +194,26 @@ fn a_wrong_picture_doesnt_stay() {
     d.game.view("PCBag", true);
     d.write();
     assert!(within(10, || color() == Some(color_of(a))), "{:?}", color());
+}
+
+/// 0.4.1 left a few bright marks of the card next to some things.
+#[test]
+fn pictures_of_an_older_version_are_taken_again() {
+    let mut d = Desk::new();
+    d.pc.show(Some(d.the_bag(1920, 1080)));
+    d.game.view("PCBag", true);
+    d.write();
+    let e = d.open();
+    assert!(within(10, || things(&e).as_object().unwrap().len() == BAG.len()));
+    e.stop();
+    drop(e);
+    let mut p = picture(&things(&d.open())[FE.to_string()]);
+    let (wide, spot) = (p.w, (p.w * p.h - 3) * 4);
+    p.rgba[spot..spot + 4].copy_from_slice(&[200, 110, 20, 255]);
+    let store = hideout_core::store::Store::open(&d.dir.path().join("data/hideout.db")).unwrap();
+    store.save_picture(&format!("thing-{FE}"), &p.to_png().unwrap()).unwrap();
+    store.keep("things", &json!({ FE.to_string(): { "wide": wide, "behind": [1, 2, 3] } })).unwrap();
+    drop(store);
+    let e = d.open();
+    assert!(within(10, || picture(&things(&e)[FE.to_string()]).rgba[spot + 3] == 0));
 }

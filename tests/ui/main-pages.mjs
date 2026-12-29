@@ -196,7 +196,8 @@ for (const name of ['Maps', 'Prices']) {
 await p.goto(`${d.url}/#/farm`);
 await p.getByRole('button', { name: 'End session' }).click();
 await p.getByRole('heading', { name: 'No maps yet' }).waitFor();
-ok(await p.getByText('Last time, in 30 maps').isVisible(), 'the last night is mentioned');
+// It's looked up once the night is filed away, so it comes a moment after the heading.
+ok(await p.getByText('Last time, in 30 maps').waitFor({ timeout: 5000 }).then(() => true, () => false), 'the last night is mentioned');
 await shot(p, 'farm-after');
 await d.game(['now'], ['town'], ['pay', [[BEACON, 1]]], ['map', ABYSS, 'x1'], ['pick', [[FE, 6]]]);
 await p.goto(`${d.url}/#/nights`);
@@ -235,7 +236,9 @@ await p.getByText('You have the newest one').waitFor();
 ok(true, 'it says when there is none');
 await shot(p, 'setup-newest', { fullPage: true });
 waits = { version: '0.2.0', notes: 'The new season\u2019s minigame is in.' };
+// The answer goes away with the page, so the other page has to be there first.
 await p.goto(`${d.url}/#/farm`);
+await p.getByText('You have the newest one').waitFor({ state: 'detached' });
 await p.goto(`${d.url}/#/setup`);
 await p.getByRole('button', { name: 'Look for a new version' }).click();
 await p.getByText('Hideout 0.2.0 is ready.').waitFor();

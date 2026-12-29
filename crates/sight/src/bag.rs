@@ -46,7 +46,18 @@ pub fn picture(f: &Frame, card: &Card) -> (Frame, [u8; 3]) {
     // What looks like the card and can be reached from the outside is the card.
     const CARD: f32 = 46.0;
     let (w, h) = (out.w, out.h);
-    let off = |i: usize| (0..3).map(|c| (f32::from(out.rgba[i * 4 + c]) - rows[i / w][c]).powi(2)).sum::<f32>().sqrt();
+    // Low down it glows. How strongly differs, but it's always between the card's colour and the one at its foot.
+    let foot: [f32; 3] = [0, 1, 2].map(|c| {
+        let (y0, y1) = (card.at.y + card.at.h * 88 / 100, card.at.y + card.at.h * 94 / 100);
+        middle((y0..=y1).flat_map(|y| (card.at.x + edge..card.at.x + card.at.w * 2 / 5).map(move |x| (x, y))).map(|(x, y)| f32::from(f.px(x as usize, y as usize)[c])).collect())
+    });
+    let off = |i: usize| {
+        let (p, card) = ([0, 1, 2].map(|c| f32::from(out.rgba[i * 4 + c])), rows[i / w]);
+        let glow = [0, 1, 2].map(|c| foot[c] - card[c]);
+        let long: f32 = glow.iter().map(|g| g * g).sum();
+        let part = if i / w > h / 2 && long > 0.0 { ((0..3).map(|c| (p[c] - card[c]) * glow[c]).sum::<f32>() / long).clamp(0.0, 1.3) } else { 0.0 };
+        (0..3).map(|c| (p[c] - card[c] - part * glow[c]).powi(2)).sum::<f32>().sqrt()
+    };
     let mut open = vec![false; w * h];
     let mut next: Vec<usize> = (0..w * h).filter(|i| i % w == 0 || i % w == w - 1 || i / w == 0 || i / w == h - 1).collect();
     let mut clear = Vec::new();
@@ -63,14 +74,52 @@ pub fn picture(f: &Frame, card: &Card) -> (Frame, [u8; 3]) {
         out.rgba[i * 4 + 3] = (a * 255.0) as u8;
     }
     // The lock sits in the top right corner, the number starts below the thing.
-    let lock = (card.at.h as f32 * 0.2) as usize + 1 - (dy as usize).min((card.at.h as f32 * 0.2) as usize);
+    let lock = ((card.at.h as f32 * 0.225) as usize + 1).saturating_sub(dy as usize);
     let number = ((card.at.h as f32 * 0.79) as usize).saturating_sub(dy as usize);
     for i in 0..w * h {
-        if i / w >= number || (i / w < lock && i % w > w * 11 / 20) {
+        if i / w >= number || (i / w < lock && i % w > w * 9 / 20) {
             out.rgba[i * 4 + 3] = 0;
         }
     }
+    clear_corner(&mut out);
     (out, behind)
+}
+
+/// Every card has a few bright marks in its lower right corner. They aren't part of the thing: they're small and alone.
+fn clear_corner(p: &mut Frame) {
+    let (w, h) = (p.w, p.h);
+    let corner = |i: usize| (i % w) as f32 / w as f32 + (i / w) as f32 / h as f32 > 1.5;
+    let near = |i: usize| {
+        let (x, y) = (i % w, i / w);
+        (y.saturating_sub(1)..=(y + 1).min(h - 1)).flat_map(move |y| (x.saturating_sub(1)..=(x + 1).min(w - 1)).map(move |x| y * w + x))
+    };
+    let solid: Vec<bool> = (0..w * h).map(|i| p.rgba[i * 4 + 3] > 70).collect();
+    let mut thing = vec![false; w * h];
+    let mut been = vec![false; w * h];
+    for start in 0..w * h {
+        if been[start] || !solid[start] {
+            continue;
+        }
+        let (mut part, mut at) = (vec![start], 0);
+        been[start] = true;
+        while at < part.len() {
+            for i in near(part[at]) {
+                if solid[i] && !been[i] {
+                    been[i] = true;
+                    part.push(i);
+                }
+            }
+            at += 1;
+        }
+        if part.len() * 25 > w * h || !part.iter().all(|i| corner(*i)) {
+            part.iter().for_each(|i| thing[*i] = true);
+        }
+    }
+    for i in (0..w * h).filter(|i| corner(*i)) {
+        if !near(i).any(|n| thing[n]) {
+            p.rgba[i * 4 + 3] = 0;
+        }
+    }
 }
 
 /// How big a digit is once it's cut out, to compare it with others.
@@ -146,7 +195,8 @@ pub fn cards(f: &Frame) -> Vec<Card> {
 
 /// Where whole cards start in this column. A card has a colour from its top to its bottom, along both of its sides.
 fn column(f: &Frame, x: i32, wide: i32, tall: i32) -> Vec<i32> {
-    let edge = (wide / 14).max(1);
+    // Close to the edge: dark things reach nearly that far.
+    let edge = (wide / 28).max(1);
     let sides = [x + edge, x + edge * 2, x + wide - 1 - edge * 2, x + wide - 1 - edge];
     if x < 0 || x + wide > f.w as i32 {
         return Vec::new();
@@ -240,6 +290,11 @@ pub fn place(cards: &[Card], pages: &BTreeMap<i32, Page>) -> Option<(i32, usize)
     let best = all.first()?;
     let next = all.get(1).map_or(1.0, |n| n.2);
     (best.2 < 0.88 && next - best.2 > 0.08).then_some((best.0, best.1))
+}
+
+/// Which of these cards are certainly the things that the log puts there.
+pub fn sure(cards: &[Card], places: &Page, first: usize) -> Vec<bool> {
+    cards.iter().map(|c| places.get(&(((first + c.row) * ACROSS + c.col) as i32)).is_some_and(|n| n.to_string().len() == c.digits.len())).collect()
 }
 
 /// For when there are too few digits to compare.

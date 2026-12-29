@@ -1,6 +1,6 @@
 //! Finding out which card in the bag is which.
 
-use hideout_sight::bag::{cards, picture, place, Page};
+use hideout_sight::bag::{cards, picture, place, sure, Page};
 use hideout_sight::pretend::{bag, color_of};
 use hideout_sight::{Frame, Rect};
 use std::collections::BTreeMap;
@@ -130,6 +130,9 @@ fn the_picture_is_only_the_thing_itself() {
     assert_eq!(behind, [79, 69, 119]);
     let see = |x: usize, y: usize| p.rgba[(y * p.w + x) * 4 + 3];
     assert!((0..p.w * p.h).all(|i| p.luma(i % p.w, i / p.w) < 235 || see(i % p.w, i / p.w) == 0), "no white number in it");
+    let round = p.w as f32 * 0.4;
+    let stray: Vec<(usize, usize)> = (0..p.w * p.h).map(|i| (i % p.w, i / p.w)).filter(|(x, y)| see(*x, *y) > 0 && (*x as f32 - p.w as f32 / 2.0).hypot(*y as f32 - p.h as f32 / 2.0) > round).collect();
+    assert!(stray.is_empty(), "the lock or the marks in the corner are still there: {stray:?}");
     assert_eq!([see(0, 0), see(p.w - 1, p.h - 1), see(p.w / 2, p.h / 2)], [0, 0, 255], "the card behind it is gone, the thing isn't");
     assert!(Rect::new(0, 0, 1920, 1080).overlap(&c[0].at).is_some());
 }
@@ -152,4 +155,31 @@ fn the_real_bag() {
         assert!(c.len() >= least, "{name}: {}", c.len());
         assert_eq!(place(&c, &pages), Some((102, 0)), "{name}");
     }
+}
+
+/// The real bag again, in a big window: every whole card has its number.
+#[test]
+fn every_card_of_the_real_bag_is_told_apart() {
+    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../samples/pictures/bag");
+    let Ok(text) = std::fs::read_to_string(dir.join("pages.txt")) else { return };
+    let mut pages: BTreeMap<i32, Page> = BTreeMap::new();
+    for l in text.lines() {
+        let v: Vec<i64> = l.split(' ').map(|n| n.parse().unwrap()).collect();
+        pages.entry(v[0] as i32).or_default().insert(v[1] as i32, v[2]);
+    }
+    let mut wrong = Vec::new();
+    for (name, page, first, many) in [("full-103-top", 103, 0, 27), ("full-103-middle", 103, 3, 18), ("full-103-end", 103, 5, 14), ("full-102-middle", 102, 3, 18)] {
+        let f = Frame::from_png(&std::fs::read(dir.join(format!("{name}.png"))).unwrap()).unwrap();
+        let c = cards(&f);
+        if place(&c, &pages) != Some((page, first)) || c.len() != many {
+            wrong.push(format!("{name}: {:?}, {} cards", place(&c, &pages), c.len()));
+            continue;
+        }
+        for (card, sure) in c.iter().zip(sure(&c, &pages[&page], first)) {
+            if !sure {
+                wrong.push(format!("{name}: row {} col {}, {} digits", card.row, card.col, card.digits.len()));
+            }
+        }
+    }
+    assert!(wrong.is_empty(), "{wrong:#?}");
 }

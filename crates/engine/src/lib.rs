@@ -256,9 +256,9 @@ impl Engine {
         });
         let me = Arc::clone(self);
         spawn("pictures", move || {
-            let mut still = minigames::Still::default();
+            let mut seen = things::Seen::default();
             while !me.stop.load(Ordering::Relaxed) {
-                let wait = turn(|| me.things_step(&mut still)).unwrap_or(Duration::from_secs(2));
+                let wait = turn(|| me.things_step(&mut seen)).unwrap_or(Duration::from_secs(2));
                 std::thread::sleep(wait);
             }
         });

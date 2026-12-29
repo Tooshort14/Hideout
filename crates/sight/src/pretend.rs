@@ -157,6 +157,14 @@ pub fn bag(w: usize, h: usize, things: &[(i32, i64)], down: f32) -> Frame {
             let half = (r * r - (dy * dy) as f32).max(0.0).sqrt();
             part(mx - half, my + dy as f32, mx + half, my + dy as f32 + 1.0, color_of(*place));
         }
+        // Like in the game: a lock on some, and a few bright marks in the lower right corner.
+        if place % 5 == 0 {
+            part(x + (x1 - x) * 0.62, y, x1, y + (y1 - y) * 0.21, [205, 205, 205]);
+        }
+        for i in 0..3 {
+            let (mx, my) = (x1 - (0.004 + 0.003 * i as f32) * u, y + (0.0585 + 0.0015 * i as f32) * u);
+            part(mx - 0.0012 * u, my, mx + 0.0008 * u, my + 0.0018 * u, [200, 110, 20]);
+        }
         let dot = 0.00735 * u / 6.0;
         for (i, d) in n.to_string().bytes().rev().enumerate() {
             let left = x1 - 0.0045 * u - (i as f32 + 1.0) * 0.00735 * u;
